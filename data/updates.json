@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.30",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3830-home-dojo-link",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: the Dojo book points at its newer Library link.",
+        "detail": "The Dojo of the Dragon Spirits on the home page now opens, and shows the cover of, the link Ian gave on 2026-12-01.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.29",
     "staged_on": "2026-12-01",
     "entries": [
