@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.29",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3829-home-from-the-library",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: four books from the Library.",
+        "detail": "In place of testimonials, the home page shows the covers of The Strangers, The Released, Thundertree and The Dojo of the Dragon Spirits, four across (a sideways scroll on a phone), each opening its story.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.28",
     "staged_on": "2026-12-01",
     "entries": [

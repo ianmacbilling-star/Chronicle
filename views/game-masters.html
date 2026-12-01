@@ -210,6 +210,13 @@
 
     /* 12. the last word */
     .gm-final{text-align:center;padding:140px 0;background:radial-gradient(ellipse at center,rgba(192,57,43,0.18),transparent 65%),var(--page-bg);}
+    /* v3.8.29 -- FROM THE LIBRARY (Riley, via Ian 2026-12-01): four real books in place of testimonials. Four across;
+       on a narrow screen a sideways scroll. Each cover is the book's own page 1 (story-cover), title and all. */
+    .gm-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px;align-items:start;}
+    .gm-shelf-book{display:block;border-radius:6px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.55);border:1px solid rgba(var(--accent-rgb),0.25);transition:transform .25s,box-shadow .25s;}
+    .gm-shelf-book:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,0.65);}
+    .gm-shelf-book img{display:block;width:100%;height:auto;background:var(--panel-deep);}
+    @media (max-width:760px){ .gm-shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:4px 22px 18px;margin:30px -22px 0;-webkit-overflow-scrolling:touch;} .gm-shelf-book{flex:0 0 62%;scroll-snap-align:center;} }
     .gm-final .gm-h2{font-size:clamp(34px,5vw,66px);}
     .gm-final p{font-size:21px;line-height:1.7;margin:0 auto 6px;max-width:700px;}
     .gm-final .gm-cta-row{justify-content:center;}
@@ -477,6 +484,20 @@
       <div class="gm-card quote"><p><span class="gm-tbd">TESTIMONIAL NEEDED</span> For example: adding their own artwork, or the writing coach helping them improve.</p><div class="who"><i></i>Name &middot; their book</div></div>
     </div>
     <div style="margin-top:44px;"><a href="/library?genre=fantasy,thriller,scifi,horror,mystery#stories" class="gm-btn ghost">VIEW THEIR WORK</a><!-- v3.7.75 opens on Books --></div>
+  </div>
+</section>
+
+<!-- 7b. FROM THE LIBRARY (v3.8.29, Riley via Ian 2026-12-01): no testimonials yet, so four real books from the Library. -->
+<section class="gm-sec">
+  <div class="gm-wrap gm-center">
+    <h2 class="gm-h2">From the Library</h2>
+    <div class="gm-shelf">
+      <a class="gm-shelf-book" href="https://campaignia.com/library/story/s/Rt94ZvhN1r5RG8Exb5lAeV/the-strangers"><img src="https://campaignia.com/api/public/story-cover/s/Rt94ZvhN1r5RG8Exb5lAeV?v=1793920446404" alt="The Strangers, front cover" loading="lazy" data-fallback="https://images.campaignia.com/archives/arch-1793642396765-746a0995b6b85f21.png" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}"></a>
+      <a class="gm-shelf-book" href="https://campaignia.com/library/story/s/uhZttbHC2LA4z7W8sSieyn/the-released"><img src="https://campaignia.com/api/public/story-cover/s/uhZttbHC2LA4z7W8sSieyn?v=1793366972103" alt="The Released, front cover" loading="lazy"></a>
+      <a class="gm-shelf-book" href="https://campaignia.com/library/story/s/92Z8hD7APe2t8QDbXtxobf/thundertree"><img src="https://campaignia.com/api/public/story-cover/s/92Z8hD7APe2t8QDbXtxobf?v=1793273819408" alt="Thundertree, front cover" loading="lazy"></a>
+      <a class="gm-shelf-book" href="https://campaignia.com/library/story/s/z9TLnM24uYJVOrhfMw4sGE/the-dojo-of-the-dragon-spirits"><img src="https://campaignia.com/api/public/story-cover/s/z9TLnM24uYJVOrhfMw4sGE" alt="The Dojo of the Dragon Spirits, front cover" loading="lazy" data-fallback="https://images.campaignia.com/archives/arch-1786022327079-6c958cc39c077ef7.png" onerror="if(this.dataset.fallback&&this.src!==this.dataset.fallback){this.src=this.dataset.fallback;}"></a>
+    </div>
+    <div style="margin-top:44px;"><a href="/library?genre=fantasy,thriller,scifi,horror,mystery#stories" class="gm-btn ghost">SEE MORE IN THE LIBRARY</a></div>
   </div>
 </section>
 
