@@ -1,5 +1,89 @@
 [
   {
+    "version": "3.8.30",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3830-home-dojo-link",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: the Dojo book points at its newer Library link.",
+        "detail": "The Dojo of the Dragon Spirits on the home page now opens, and shows the cover of, the link Ian gave on 2026-12-01.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.29",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3829-home-from-the-library",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: four books from the Library.",
+        "detail": "In place of testimonials, the home page shows the covers of The Strangers, The Released, Thundertree and The Dojo of the Dragon Spirits, four across (a sideways scroll on a phone), each opening its story.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.28",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3828-home-reward-plain",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: the Reward lines are plain again.",
+        "detail": "Each line of the Reward list is one plain line in one colour, with no gap before the comma.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.27",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3827-home-punch-border",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: the last story box has a gold border.",
+        "detail": "The dark closing box in the story section now has a thin gold border, so it reads as a box on the dark background.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.26",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3826-home-riley-copy",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: Riley's wording.",
+        "detail": "Story headings one size; the Reward list in six two-part lines; the Adjusts section in Riley's words; Visual Consistency reworded and a new Leave Nothing Behind card in Your Arsenal.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.25",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3825-home-riley-clear",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: four of Riley's changes.",
+        "detail": "The icon bar under the hero is bigger with more space; the four story boxes come up one at a time; the Arsenal button sits below the grid; the last heading reads Campaignia Can Do It All.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.24",
     "staged_on": "2026-11-25",
     "entries": [
