@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.26",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3826-home-riley-copy",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: Riley's wording.",
+        "detail": "Story headings one size; the Reward list in six two-part lines; the Adjusts section in Riley's words; Visual Consistency reworded and a new Leave Nothing Behind card in Your Arsenal.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.25",
     "staged_on": "2026-12-01",
     "entries": [
