@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.28",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3828-home-reward-plain",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: the Reward lines are plain again.",
+        "detail": "Each line of the Reward list is one plain line in one colour, with no gap before the comma.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.27",
     "staged_on": "2026-12-01",
     "entries": [
