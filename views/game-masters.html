@@ -116,6 +116,12 @@
     .gm-ico{width:64px;height:64px;border-radius:50%;border:1.5px solid rgba(var(--accent-rgb),0.6);margin:0 auto 12px;display:flex;align-items:center;justify-content:center;color:var(--accent-bright);background:radial-gradient(circle at 50% 40%,rgba(var(--accent-rgb),0.12),transparent 70%);}   /* v3.7.56 -- gold outline icons (Ian) */
     .gm-ico svg{width:32px;height:32px;display:block;}
     .gm-fact{font-family:var(--font-label);font-weight:700;font-size:14px;letter-spacing:0.08em;color:var(--on-panel);text-transform:uppercase;}
+    /* v3.8.25 -- Riley (via Ian, 2026-12-01): the icon bar bigger, with more empty space. */
+    .gm-facts{padding:84px 0;}
+    .gm-facts .gm-wrap{gap:40px;max-width:1240px;}
+    .gm-facts .gm-ico{width:96px;height:96px;margin-bottom:20px;border-width:2px;}
+    .gm-facts .gm-ico svg{width:48px;height:48px;}
+    .gm-facts .gm-fact{font-size:16px;}
 
     /* 3. the story: dark picture behind, light boxes in front */
     .gm-story{background:linear-gradient(rgba(10,8,6,0.72),rgba(10,8,6,0.82)),url('/images/DM_Rolling_Dice.png') center/cover fixed;}
@@ -128,6 +134,10 @@
     .gm-box p{font-size:19px;line-height:1.65;margin:0;}
     .gm-box.punch{background:#2c1810;color:var(--accent-bright);text-align:center;}
     .gm-box.punch h3{color:var(--accent-bright);font-size:clamp(22px,2.6vw,30px);margin:0;}
+    /* v3.8.25 -- Riley: each story box comes up on its own. Room between them, so a tall screen does not show all four at once. */
+    .gm-story .gm-box{margin-bottom:16vh;}
+    .gm-story .gm-box.punch{margin-bottom:0;}
+    @media (max-width:900px){ .gm-story .gm-box{margin-bottom:10vh;} .gm-story .gm-box.punch{margin-bottom:0;} }
     @media (prefers-reduced-motion: reduce){ .gm-box{opacity:1;transform:none;} }
     @media (max-width:900px){ .gm-story{background-attachment:scroll;} .gm-box{padding:28px 24px;} }
 
@@ -179,7 +189,8 @@
     .gm-feat p{font-size:16.5px;line-height:1.55;margin:0;color:rgba(var(--on-panel-rgb),0.85);}
     @media (max-width:900px){
       .gm-sec{padding:76px 0;} .gm-wrap{padding:0 22px;}
-      .gm-facts .gm-wrap{grid-template-columns:repeat(2,1fr);row-gap:30px;}
+      .gm-facts{padding:60px 0;} .gm-facts .gm-ico{width:80px;height:80px;} .gm-facts .gm-ico svg{width:40px;height:40px;}
+      .gm-facts .gm-wrap{grid-template-columns:repeat(2,1fr);row-gap:44px;}
       .gm-book,.gm-groups{grid-template-columns:minmax(0,1fr);gap:40px;}
       .gm-cards.c4,.gm-cards.c3,.gm-feats{grid-template-columns:minmax(0,1fr);}
       .gm-feat{border-right:0;}
@@ -508,8 +519,8 @@
       <div class="gm-feat"><h3>Total Control</h3><p>All the tools in one place to edit every part of your book: rewrite the prose, retouch the pictures, rework the layout.</p></div>
       <div class="gm-feat"><h3>Writing Coach</h3><p>An honest verdict on any passage, suggested rewrites, and the better word when you need it.</p></div>
       <div class="gm-feat"><h3>Insert Your Art</h3><p>Illustrate as much of the book yourself as you want. Campaignia can also make outlines or coloring pages for players to fill in.</p><!-- v3.7.78 no TBD --></div>
-      <div class="gm-feat" style="display:flex;align-items:center;justify-content:center;"><a href="/login?signup" class="gm-btn">START FREE TRIAL</a></div>
     </div>
+    <div class="gm-center" style="margin-top:44px;"><a href="/login?signup" class="gm-btn">START FREE TRIAL</a></div><!-- v3.8.25 Riley: below the grid, not in it -->
   </div>
 </section>
 
@@ -651,7 +662,7 @@
 <!-- 12. THE LAST WORD -->
 <section class="gm-final">
   <div class="gm-wrap">
-    <h2 class="gm-h2">Campaignia Can Do It All. Or You Can.</h2>
+    <h2 class="gm-h2">Campaignia Can Do It All</h2><!-- v3.8.25 Riley -->
     <p>Every campaign has a moment the whole table will never forget.</p>
     <p>Campaignia lets you capture that moment as a PDF or a printed novel.</p>
     <p>Whether you&rsquo;re an artist, a writer, or neither &ndash; we&rsquo;ve got you covered.</p>
@@ -786,7 +797,11 @@ function cmpCloseNav(){var m=document.getElementById('mobileMenu');var b=documen
 (function(){
   var f=[].slice.call(document.querySelectorAll('.gm-box'));
   if(!('IntersectionObserver' in window)){f.forEach(function(x){x.classList.add('seen');});return;}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target);}});},{threshold:0.2});
+  // v3.8.25 -- Riley: one box at a time. A box that comes into view waits for the boxes above it, and each arrives
+  // at least 450ms after the one before, so two in view together still come up one after the other.
+  var due=[],busy=false;
+  function next(){if(busy)return;for(var i=0;i<f.length;i++){if(f[i].classList.contains('seen'))continue;if(due.indexOf(f[i])<0)return;busy=true;f[i].classList.add('seen');setTimeout(function(){busy=false;next();},450);return;}}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){due.push(e.target);io.unobserve(e.target);}});next();},{threshold:0.35,rootMargin:'0px 0px -10% 0px'});
   f.forEach(function(x){io.observe(x);});
 })();
 </script>

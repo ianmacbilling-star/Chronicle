@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.25",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3825-home-riley-clear",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: four of Riley's changes.",
+        "detail": "The icon bar under the hero is bigger with more space; the four story boxes come up one at a time; the Arsenal button sits below the grid; the last heading reads Campaignia Can Do It All.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.24",
     "staged_on": "2026-11-25",
     "entries": [
