@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.27",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3827-home-punch-border",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: the last story box has a gold border.",
+        "detail": "The dark closing box in the story section now has a thin gold border, so it reads as a box on the dark background.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.26",
     "staged_on": "2026-12-01",
     "entries": [
