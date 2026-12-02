@@ -1,5 +1,47 @@
 [
   {
+    "version": "3.8.34",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3834-memories-coins",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: bigger coins on the plan cards.",
+        "detail": "The Silver, Gold and Platinum coins on the Memories page plan cards are about two and a half times larger.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.33",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3833-memories-icons",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: Stress Free icons drawn.",
+        "detail": "The five placeholder circles under Stress Free Stories now hold line icons (book, truck, dollar sign, calendar, cancel) in sage circles with a thin black ring.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.32",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3832-memories-riley",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: Riley's changes.",
+        "detail": "Shorter opening story paragraphs; the editing-tools row becomes the line under Complete Control; Stress Free from Beginning to End becomes Stress Free Stories, Easy to Make, Print, and Give.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.31",
     "staged_on": "2026-12-01",
     "entries": [
