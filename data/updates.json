@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.51",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3851-memories-final-bigger",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: bottom picture bigger, shelf picture gone.",
+        "detail": "The finished-books picture at the bottom is cropped a little at the top and shown larger (final-books-2.jpg, up to 720px wide); the books picture above Start Your First Story Now is removed.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.50",
     "staged_on": "2026-12-02",
     "entries": [
