@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.34",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3834-memories-coins",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: bigger coins on the plan cards.",
+        "detail": "The Silver, Gold and Platinum coins on the Memories page plan cards are about two and a half times larger.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.33",
     "staged_on": "2026-12-01",
     "entries": [
