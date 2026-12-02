@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.45",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3845-covers-as-books",
+        "kind": "change",
+        "public": false,
+        "summary": "Home and Memories pages: Library covers look like books.",
+        "detail": "The Library books on the home page and the Memories page get the Library's spine shading down the left edge; on the Memories page the grey above and below each cover is gone.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.44",
     "staged_on": "2026-12-02",
     "entries": [
