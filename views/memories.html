@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>(function(){var P=['campaignia.com','www.campaignia.com'];if(P.indexOf(location.hostname)===-1){document.documentElement.classList.add('staging-env');}})();</script>
-  <title>Turn Cherished Memories Into Sharable Stories | So It Begins</title>
-  <meta name="description" content="So It Begins turns your notes, comments and photos into a real book: a punchy graphic novel or a leisurely hardback, printed and shipped to your door.">
+  <title>Turn Cherished Memories Into Sharable Stories | Rememoir</title>
+  <meta name="description" content="Rememoir turns your notes, comments and photos into a real book: a punchy graphic novel or a leisurely hardback, printed and shipped to your door.">
   <!-- v3.6.64 -- THE NEW STORY LANDING PAGE, IN PROGRESS (Ian, 2026-11-16; TD-1158). Built from Riley's plan
        (General_landing_Page_Campaignia_.docx) in a light, airy bookstore look. It will replace /story when it is
        done; until then it is not indexed and /story is untouched. Grey boxes are pictures still to come, with
@@ -87,12 +87,19 @@
     .hero-track-wrap{height:240vh;position:relative;}
     .hero-sticky{position:sticky;top:78px;height:calc(100vh - 78px);overflow:hidden;}
     .hero-track{display:flex;width:200%;height:100%;will-change:transform;}
-    .hero-slide{width:100%;height:100%;display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;max-width:1240px;margin:0 auto;padding:40px 32px;}
+    .hero-slide{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:60px;align-items:center;max-width:1400px;margin:0 auto;padding:20px max(32px,7vw) 84px 32px;}   /* v3.8.46 a wider right margin, the picture nearer the text */
     .hero-slide-outer{width:50%;display:flex;}
-    .hero-slide h2{font-size:clamp(52px,7.6vw,104px);line-height:1.0;}
-    .hero-slide .pic{height:min(62vh,560px);width:100%;aspect-ratio:auto;}
+    .hero-slide h2{font-size:clamp(40px,min(7.6vw,calc((min(100vw,1400px) - 92px - max(32px,7vw) - min(calc((100vh - 182px) * 0.99),851px)) / 4.8)),104px);line-height:1.0;transform:translateY(calc(min(calc((100vh - 182px) * 0.9),774px) * 21 / 22 * 0.05));}
+    /* v3.8.48 -- the heading never runs into the picture: at most 104px, smaller only when the picture leaves less room
+       (Cherished is about 4.5 times the font size). Moved down by half the picture's growth, so it stays centred on it. */
+    .hero-slide .pic{width:min(calc((100vh - 182px) * 0.99),851px);height:auto;aspect-ratio:22/21;justify-self:center;align-self:start;margin-top:calc(((100vh - 182px) - min(calc((100vh - 182px) * 0.9),774px) * 21 / 22) / 2);}
+    /* v3.8.48 Ian: 10% bigger, growing down and to the left: the top stays where v3.8.46 put it, and the right margin too. */
+    /* v3.8.44 Ian: the pictures as tall as the space allows, from under the menu bar to above the dots and Scroll hint
+       (78px bar + 20px top + 84px bottom). The text column takes what is left and stays centred on the picture. */
+    /* v3.8.43 Ian: the box keeps the shape it has on a full-height screen (about 502x558) and shrinks in proportion on a
+       short window, so the photograph and the book are never cut off (before, a short window made it squat). */
     .hero-slide .pic.has-img{padding:0;border:0;overflow:hidden;}
-    .hero-slide .pic.has-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;}
+    .hero-slide .pic.has-img img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;}
     .hero-dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;}
     .hero-dots i{width:34px;height:4px;border-radius:2px;background:rgba(0,0,0,0.18);transition:background .2s;}
     .hero-dots i.on{background:var(--m-ink);}
@@ -109,7 +116,7 @@
       .hero-track{flex-direction:column;width:100%;transform:none !important;}
       .hero-slide-outer{width:100%;}
       .hero-slide{width:100%;grid-template-columns:1fr;gap:30px;padding:60px 32px;}
-      .hero-slide .pic{height:auto;aspect-ratio:4/3;}
+      .hero-slide .pic{height:auto;width:100%;aspect-ratio:9/10;} .hero-slide .pic{margin-top:0;align-self:auto;} .hero-slide h2{transform:none;font-size:clamp(52px,7.6vw,104px);}   /* v3.8.48 phones as before; v3.8.43 the same shape on a phone (was 4:3) */
       .hero-dots,.hero-hint{display:none;}
     }
 
@@ -168,7 +175,8 @@
     .tile .pic.has-img{padding:0;border:0;overflow:hidden;background:#e5e6e1;font-size:0;}
     .tile .pic.has-img b{display:none;}
     .tile .pic.has-img img{width:100%;height:100%;object-fit:cover;display:block;}
-    .moment{max-width:860px;margin:0 0 22px;padding:16px 22px;background:var(--m-cream);border-radius:14px;font-size:17px;line-height:1.55;color:var(--m-ink);}
+    .moment{max-width:860px;margin:0 auto 22px;padding:16px 22px;background:var(--m-cream);border-radius:14px;font-size:17px;line-height:1.55;color:var(--m-ink);}
+    .style-row h3.row-center{text-align:center;}   /* v3.8.52 Ian: the narrative heading and The moment box centred */
     .moment b{display:block;font-size:12px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#55564f;margin-bottom:4px;}
     .ntile{flex:0 0 290px;}
     .npass{background:var(--m-white);border:1px solid var(--m-line);border-radius:18px;padding:22px;min-height:320px;box-sizing:border-box;color:var(--m-ink);line-height:1.5;white-space:pre-line;}
@@ -177,11 +185,12 @@
     .examples-head{text-align:center;max-width:820px;margin:0 auto 60px;}
     .examples-head p{font-size:20px;color:var(--m-muted);margin-top:18px;}
     .ex-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
-    .ex-card .pic{aspect-ratio:2/3;}
+    .ex-card .pic{aspect-ratio:auto;min-height:0;}   /* v3.8.45 Ian: the box takes the cover's own shape, no grey above and below */
     a.ex-card{text-decoration:none;color:inherit;display:block;}
     a.ex-card:hover h3{text-decoration:underline;text-underline-offset:4px;}
-    .ex-card .pic.has-img{padding:0;border:0;overflow:hidden;background:#e5e6e1;}
-    .ex-card .pic.has-img img{width:100%;height:100%;object-fit:contain;display:block;}
+    .ex-card .pic.has-img{padding:0;border:0;overflow:hidden;background:transparent;position:relative;border-radius:3px 6px 6px 3px;box-shadow:5px 6px 14px rgba(0,0,0,0.28);}
+    .ex-card .pic.has-img::after{content:'';position:absolute;top:0;bottom:0;left:0;width:6%;z-index:1;pointer-events:none;background:linear-gradient(90deg, rgba(0,0,0,0.5), rgba(255,255,255,0.18) 55%, rgba(0,0,0,0.15));}   /* v3.8.45 the Library's book look */
+    .ex-card .pic.has-img img{width:100%;height:auto;display:block;}
     .ex-card h3{margin-top:18px;font-size:20px;}
     .ex-card p{color:var(--m-muted);font-size:15px;}
     .center{text-align:center;margin-top:56px;}
@@ -262,6 +271,8 @@
     /* 9. final CTA: large, spacious, centered */
     .final{background:var(--m-cream);text-align:center;padding:150px 0;}
     .final .pic{min-height:0;max-width:760px;margin:0 auto 70px;aspect-ratio:16/9;background:rgba(255,255,255,0.6);}
+    .final .pic.has-img{aspect-ratio:auto;max-width:720px;padding:0;border:0;overflow:hidden;background:none;}   /* v3.8.50 Ian: the finished-books picture; v3.8.51 bigger, top cropped */
+    .final .pic.has-img img{display:block;width:100%;height:auto;}
     .final h2{font-size:clamp(40px,6vw,80px);}
     .final p.lead{font-size:22px;margin:24px auto 44px;max-width:640px;}
     .final .cta-row{justify-content:center;}
@@ -296,7 +307,7 @@
 
 <nav class="top">
   <div class="wrap">
-    <a href="/memories" class="logo">So It Begins</a>
+    <a href="/memories" class="logo">Rememoir</a>
     <div class="nav-links">
       <a href="#how" class="plain">How it works</a>
       <a href="/library" class="plain">Library</a>
@@ -338,7 +349,7 @@
 </section>
 <section class="hero-intro">
   <div class="wrap">
-    <div class="brandline">So It Begins</div>
+    <div class="brandline">Rememoir</div>
     <h1>AI Book Generator for Personal Use</h1>
     <div class="benefits"><span>Friendly Design</span><span>Pre-Prompted</span><span>Digital or Print</span></div>
     <div class="cta-row">
@@ -353,13 +364,13 @@
   <div class="wrap">
     <div class="pair">
       <div class="pic wide has-img torso"><img loading="lazy" decoding="async" src="/images/memories/bill-torso.jpg" alt="Bill, a real photograph from the 1940s"></div>
-      <div class="pic wide has-img ridge"><img loading="lazy" decoding="async" src="/images/memories/bill-ridge.jpg" alt="The same Bill drawn by So It Begins in a snowy foxhole at Elsenborn Ridge"></div>
+      <div class="pic wide has-img ridge"><img loading="lazy" decoding="async" src="/images/memories/bill-ridge.jpg" alt="The same Bill drawn by Rememoir in a snowy foxhole at Elsenborn Ridge"></div>
     </div>
     <div class="story-copy">
       <h2>You still talk about that day&hellip;</h2>
       <div>
         <p>&ldquo;The mishap.&rdquo; &ldquo;The find.&rdquo; &ldquo;The win.&rdquo; &ldquo;The first.&rdquo; There are some moments in life that change everything. <strong>And they deserve to be remembered and shared.</strong></p>
-        <p>So It Begins doesn&rsquo;t reinvent your experience. <strong>It just gets it written down.</strong> It takes your notes, comments, and photos &ndash; the things that are scattered &ndash; and turns them into a book.</p>
+        <p>Rememoir doesn&rsquo;t reinvent your experience. <strong>It just gets it written down.</strong> It takes your notes, comments, and photos &ndash; the things that are scattered &ndash; and turns them into a book.</p>
         <p><strong>Invite family and friends into the process</strong> and hold onto every detail. <strong>Or make it your own</strong> and pass it down to your kids. Whatever your story, print and ship something tangible you can see, share, and save as you retell the story again.</p>
       </div>
     </div>
@@ -373,26 +384,26 @@
     <h2>4 Steps to Your Own Custom Books</h2>
     <div class="steps">
       <div class="steps-pic" aria-hidden="true">
-        <div class="pic on has-img xfade" data-pic="0"><img src="/images/memories/steve-refs.jpg" alt="Old photographs of Steve added as his reference pictures"><img src="/images/memories/steve-sheet.jpg" alt="The character picture So It Begins drew of Steve from those photographs"></div>
-        <div class="pic has-img xfade" data-pic="1"><img src="/images/memories/pdf-page.jpg" alt="From this: an old typed page from the river trip, curled and hard to read"><img src="/images/memories/storyboard.jpg" alt="To this: the same trip as a storyboard of pictures and passages in So It Begins"></div>
+        <div class="pic on has-img xfade" data-pic="0"><img src="/images/memories/steve-refs.jpg" alt="Old photographs of Steve added as his reference pictures"><img src="/images/memories/steve-sheet.jpg" alt="The character picture Rememoir drew of Steve from those photographs"></div>
+        <div class="pic has-img xfade" data-pic="1"><img src="/images/memories/pdf-page.jpg" alt="From this: an old typed page from the river trip, curled and hard to read"><img src="/images/memories/storyboard.jpg" alt="To this: the same trip as a storyboard of pictures and passages in Rememoir"></div>
         <div class="pic has-img xfade" data-pic="2"><img src="/images/memories/shoes-before.jpg" alt="A storyboard panel: two boys in a motel room, one wearing shoes"><img src="/images/memories/shoes-after.jpg" alt="The same panel after a quick retouch: both boys barefoot, one pair of shoes on the floor"></div>
         <div class="pic has-vid" data-pic="3"><video src="/images/memories/down-the-river-2.mp4" poster="/images/memories/down-the-river-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Down the River, the finished book page by page, in the Optimize view" width="1000" height="570"></video></div>
       </div>
       <div>
         <div class="step on" data-step="0">
-          <div class="pic has-img xfade"><img src="/images/memories/steve-refs.jpg" alt="Old photographs of Steve added as his reference pictures"><img src="/images/memories/steve-sheet.jpg" alt="The character picture So It Begins drew of Steve from those photographs"></div>
+          <div class="pic has-img xfade"><img src="/images/memories/steve-refs.jpg" alt="Old photographs of Steve added as his reference pictures"><img src="/images/memories/steve-sheet.jpg" alt="The character picture Rememoir drew of Steve from those photographs"></div>
           <h3>1. Characters</h3>
-          <p>Add reference pictures of your characters and describe their personalities, quirks, and look. So It Begins keeps everyone visually consistent across every chapter.</p>
+          <p>Add reference pictures of your characters and describe their personalities, quirks, and look. Rememoir keeps everyone visually consistent across every chapter.</p>
         </div>
         <div class="step" data-step="1">
-          <div class="pic has-img xfade"><img src="/images/memories/pdf-page.jpg" alt="From this: an old typed page from the river trip, curled and hard to read"><img src="/images/memories/storyboard.jpg" alt="To this: the same trip as a storyboard of pictures and passages in So It Begins"></div>
+          <div class="pic has-img xfade"><img src="/images/memories/pdf-page.jpg" alt="From this: an old typed page from the river trip, curled and hard to read"><img src="/images/memories/storyboard.jpg" alt="To this: the same trip as a storyboard of pictures and passages in Rememoir"></div>
           <h3>2. Type, Paste or Upload Your Story</h3>
-          <p>Drop in the heart of the story &ndash; notes, emails, typed pages, even old documents that are faded and hard to read, or audio files of interviews and narration. Whatever you&rsquo;ve got, So It Begins builds your storyboard, selecting the key moments and generating a stunning panel for each one, with narrative prose woven between.</p>
+          <p>Drop in the heart of the story &ndash; notes, emails, typed pages, even old documents that are faded and hard to read, or audio files of interviews and narration. Whatever you&rsquo;ve got, Rememoir builds your storyboard, selecting the key moments and generating a stunning panel for each one, with narrative prose woven between.</p>
         </div>
         <div class="step" data-step="2">
           <div class="pic has-img xfade"><img src="/images/memories/shoes-before.jpg" alt="A storyboard panel: two boys in a motel room, one wearing shoes"><img src="/images/memories/shoes-after.jpg" alt="The same panel after a quick retouch: both boys barefoot, one pair of shoes on the floor"></div>
           <h3>3. Customize</h3>
-          <p>It&rsquo;s your memory, and you want So It Begins to get it right. Edit whole sections or minute details with the click of a button. All the tools are in one place to edit every part of your book.</p>
+          <p>It&rsquo;s your memory, and you want Rememoir to get it right. Edit whole sections or minute details with the click of a button. All the tools are in one place to edit every part of your book.</p>
         </div>
         <div class="step" data-step="3">
           <div class="pic has-vid"><video src="/images/memories/down-the-river-2.mp4" poster="/images/memories/down-the-river-2.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Down the River, the finished book page by page, in the Optimize view" width="1000" height="570"></video></div>
@@ -417,7 +428,7 @@
       <div class="scroller" id="artForms"></div>
     </div>
     <div class="style-row">
-      <h3>11 Narrative Formats, or write it in your own words</h3>
+      <h3 class="row-center">11 Narrative Formats, or write it in your own words</h3>
       <div class="moment"><b>The moment</b>At dusk, Sam walks up the path to a house with one lit window. Before Sam can knock, the door flies open, and Grandma stands there, flour on her hands. &ldquo;You came back,&rdquo; she says, and pulls Sam inside.</div>
       <div class="scroller" id="narrFormats"></div>
     </div>
@@ -449,17 +460,14 @@
 <!-- 5. FEATURES / BENEFITS -->
 <section class="features" id="features" style="padding-top:40px;">
   <div class="wrap">
-    <h2 class="has-sub">So It Begins Gives You Complete Control</h2>
-    <div class="sub">So It Begins combines over a dozen AI and editing tools into a harmonious, intuitive platform. Our tutorial walks you through every step so you can rewrite, retouch, and rework with ease.</div><!-- v3.8.32 Riley -->
+    <h2 class="has-sub">Rememoir Gives You Complete Control</h2>
+    <div class="sub">Rememoir combines over a dozen AI and editing tools into a harmonious, intuitive platform. Our tutorial walks you through every step so you can rewrite, retouch, and rework with ease.</div><!-- v3.8.32 Riley -->
     <div id="featList">
-      <div class="feat"><div class="pic wide has-vid"><video src="/images/memories/characters.mp4" poster="/images/memories/character-creator.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The character creator, two characters in a row: photos and a description become a consistent character" width="732" height="832"></video></div><p>Nail the character design with reference images and detailed descriptions. Once you get it right, So It Begins will make sure the character shows up the same in every scene.</p></div>
+      <div class="feat"><div class="pic wide has-vid"><video src="/images/memories/characters.mp4" poster="/images/memories/character-creator.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The character creator, two characters in a row: photos and a description become a consistent character" width="732" height="832"></video></div><p>Nail the character design with reference images and detailed descriptions. Once you get it right, Rememoir will make sure the character shows up the same in every scene.</p></div>
       <div class="feat"><div class="pic wide has-img"><img loading="lazy" decoding="async" src="/images/memories/childs-drawing.jpg" alt="A book page with Maggie&rsquo;s crayon drawing of the carousel set beside the story" width="602" height="615"></div><p>Eager to keep it intimate and familiar? Use real family photos, a child&rsquo;s drawings, your own artwork. Upload them and place them right in the story, surrounded by AI-generated narrative.</p></div>
-      <div class="feat"><div class="pic wide has-img"><img loading="lazy" decoding="async" src="/images/memories/storyboard-prose.jpg" alt="Two storyboard pictures from a rafting trip, each with its passage of prose beneath" width="1246" height="756"></div><p>So It Begins turns your bullet points into prose &ndash; opening scenes, smooth transitions, surprise twists &ndash; so it reads like a real novel. Tinker with multiple narrative styles, lengths, and points of view to hit that sweet spot.</p></div>
-      <div class="feat"><div class="pic wide has-vid"><video src="/images/memories/scene-edit.mp4" poster="/images/memories/scene-edit.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Editing a single scene: retouching the picture and its words" width="634" height="832"></video></div><p>Reprompt with precision. Every sentence, character, background, and minute detail can be edited without destroying your hard work. Keep what you like and change what you need to match reality.</p></div>
+      <div class="feat"><div class="pic wide has-img"><img loading="lazy" decoding="async" src="/images/memories/storyboard-prose.jpg" alt="Two storyboard pictures from a rafting trip, each with its passage of prose beneath" width="1246" height="756"></div><p>Rememoir turns your bullet points into prose &ndash; opening scenes, smooth transitions, surprise twists &ndash; so it reads like a real novel. Tinker with multiple narrative styles, lengths, and points of view to hit that sweet spot.</p></div>
+      <div class="feat"><div class="pic wide has-vid"><video src="/images/memories/scene-edit-2.mp4" poster="/images/memories/scene-edit.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Editing a single scene: retouching the picture and its words" width="634" height="832"></video></div><p>Reprompt with precision. Every sentence, character, background, and minute detail can be edited without destroying your hard work. Keep what you like and change what you need to match reality.</p></div>
       <div class="feat"><div class="pic wide has-vid"><video src="/images/memories/writing-coach.mp4" poster="/images/memories/writing-coach.jpg" autoplay muted loop playsinline preload="metadata" aria-label="The writing coach giving feedback on a passage" width="720" height="900"></video></div><p>Want to keep the story in your own words? Our digital coach gives helpful and honest feedback on any passage. It edits, offers suggestions, and helps you communicate your vision.</p></div>
-    </div>
-    <div class="shelf">
-      <div class="pic wide has-img"><img loading="lazy" decoding="async" src="/images/story-books.jpg" alt="Finished picture books lying open on a table"></div>
     </div>
     <div class="center"><a href="/login?signup" class="btn btn-lg">Start Your First Story Now <span class="arr">&rarr;</span></a></div>
   </div>
@@ -494,7 +502,7 @@
 
     <div class="p-extra">
       <div class="tg-root tg-open-wrap"><button type="button" id="tg-open-btn" class="tg-open">Compare the Tiers</button></div>
-      <a href="/gift?from=/memories" class="tg-open" id="gift-open-wrap" style="display:none;">Give So It Begins as a Gift</a>
+      <a href="/gift?from=/memories" class="tg-open" id="gift-open-wrap" style="display:none;">Give Rememoir as a Gift</a>
     </div>
   </div>
 </section>
@@ -526,14 +534,14 @@
   <div class="wrap">
     <h2>Addressing Your Concerns</h2>
     <details><summary>Are you saving photos of my kids?</summary><p><span class="tbd">TBD</span> Wording to settle. Photos you upload are kept in your account so your book can use them; they are never shared, distributed, or used for anything but your own stories.</p></details>
-    <details><summary>Are you using my photos to train your AI model?</summary><p>No. We use <span class="tbd">TBD</span> models from <span class="tbd">TBD</span>, which are already trained, coded, and prompted. The version you are using is not improved through your use. Neither So It Begins nor our AI providers ever train AI models on your stories or art.</p></details>
+    <details><summary>Are you using my photos to train your AI model?</summary><p>No. We use <span class="tbd">TBD</span> models from <span class="tbd">TBD</span>, which are already trained, coded, and prompted. The version you are using is not improved through your use. Neither Rememoir nor our AI providers ever train AI models on your stories or art.</p></details>
     <details><summary>How long does it take to print and ship my story?</summary><p>About two weeks from the day you order: about a week to print your book and about a week to ship it to your door.</p></details>
     <details><summary>How much does a printed book cost?</summary><p>Roughly 50 cents a page, plus shipping. You see the exact price before you pay.</p></details>
     <details><summary>What do I need to paste in?</summary><p>Anything goes &ndash; your notes, a voice-to-text recording, emails, a chat thread, or what you typed up afterwards. The more detail, the richer the output.</p></details>
-    <details><summary>How does the AI know which moments matter?</summary><p>So It Begins finds the turning points, the surprises and the emotional beats automatically. You can also give it director&rsquo;s notes &ndash; tell it exactly which scenes you want included.</p></details>
-    <details><summary>Can I use So It Begins for any kind of story?</summary><p>Absolutely. A holiday, a birthday, a school year, a road trip, the bedtime saga you have been telling for years &ndash; anything with a story worth telling.</p></details>
+    <details><summary>How does the AI know which moments matter?</summary><p>Rememoir finds the turning points, the surprises and the emotional beats automatically. You can also give it director&rsquo;s notes &ndash; tell it exactly which scenes you want included.</p></details>
+    <details><summary>Can I use Rememoir for any kind of story?</summary><p>Absolutely. A holiday, a birthday, a school year, a road trip, the bedtime saga you have been telling for years &ndash; anything with a story worth telling.</p></details>
     <details><summary>What does the exported PDF look like?</summary><p>A print-ready storybook with a cover page, AI-illustrated panels, narrative prose, and your character cast. Four layout styles, and you preview before you print.</p></details>
-    <details><summary>Can I use my own photos, or my own writing?</summary><p>Yes. Family photos, children&rsquo;s drawings or your own art can go right into the story, and a story you&rsquo;ve already written stays word for word while So It Begins adds the pictures.</p></details>
+    <details><summary>Can I use my own photos, or my own writing?</summary><p>Yes. Family photos, children&rsquo;s drawings or your own art can go right into the story, and a story you&rsquo;ve already written stays word for word while Rememoir adds the pictures.</p></details>
     <details><summary>Can I cancel anytime?</summary><p>Yes, always. Cancel anytime and keep access through your billing period. Your stories and chapters are always accessible &ndash; they don&rsquo;t disappear.</p></details>
   </div>
 </section>
@@ -541,9 +549,9 @@
 <!-- 9. FINAL CTA -->
 <section class="final">
   <div class="wrap">
-    <div class="pic"><b>Picture</b>The book open, next to photo albums</div>
+    <div class="pic has-img"><img loading="lazy" decoding="async" src="/images/memories/final-books-2.jpg" alt="Finished Rememoir books open on a table under a lamp" width="896" height="866"></div>
     <h2>Every Story Starts Somewhere</h2>
-    <p class="lead">If you&rsquo;ve got a story to tell, let So It Begins help you tell it.</p>
+    <p class="lead">If you&rsquo;ve got a story to tell, let Rememoir help you tell it.</p>
     <div class="cta-row"><a href="/login?signup" class="btn btn-lg">Begin Your Story <span class="arr">&rarr;</span></a></div>
     <div class="cta-note">30 day free trial</div>
   </div>

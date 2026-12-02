@@ -1,5 +1,159 @@
 [
   {
+    "version": "3.8.52",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3852-memories-moment-centred",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: narrative heading and The moment centred.",
+        "detail": "The 11 Narrative Formats heading and The moment box above the narrative examples are centred on the page.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.51",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3851-memories-final-bigger",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: bottom picture bigger, shelf picture gone.",
+        "detail": "The finished-books picture at the bottom is cropped a little at the top and shown larger (final-books-2.jpg, up to 720px wide); the books picture above Start Your First Story Now is removed.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.50",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3850-memories-final-picture",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: picture of finished books at the bottom.",
+        "detail": "The empty picture box above Every Story Starts Somewhere now shows finished books open on a table (final-books.jpg).",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.49",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3849-memories-rememoir",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: the product is called Rememoir.",
+        "detail": "Every mention of So It Begins as the product on the Memories page now reads Rememoir (the proposed name for the Story product). The footer keeps So It Begins, LLC.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.48",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3848-memories-hero-grow",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: opening pictures 10% bigger.",
+        "detail": "The two opening pictures grow 10% down and to the left (top and right margin unchanged); the heading stays centred on them and shrinks only when the picture leaves it too little room.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.47",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3847-home-book-glow",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: a soft glow behind the Library books.",
+        "detail": "A faint gold glow behind each book in From the Library, so the dark covers' edges show against the page.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.46",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3846-memories-hero-crop",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: opening pictures cropped and moved in.",
+        "detail": "The two opening pictures lose a little more off the top and bottom (photo and book still in view) and sit nearer the heading, with a wider right margin.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.45",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3845-covers-as-books",
+        "kind": "change",
+        "public": false,
+        "summary": "Home and Memories pages: Library covers look like books.",
+        "detail": "The Library books on the home page and the Memories page get the Library's spine shading down the left edge; on the Memories page the grey above and below each cover is gone.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.44",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3844-memories-hero-bigger",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: bigger opening pictures.",
+        "detail": "The two opening pictures fill the height between the menu bar and the Scroll hint (718px tall on a 900px-high window, was 558), with the heading centred on them.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.43",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3843-memories-hero-shape",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: opening pictures keep their shape.",
+        "detail": "The two opening pictures keep the shape they have on a full-height screen and shrink in proportion on short windows and phones, so the photograph and the book are no longer cut off.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.42",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3842-memories-reprompt-faster",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: faster Reprompt clip.",
+        "detail": "The Reprompt with Precision clip plays the typing four times faster and cuts most of the wait for the picture (28 seconds down to 13), as scene-edit-2.mp4.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.41",
     "staged_on": "2026-12-02",
     "entries": [
