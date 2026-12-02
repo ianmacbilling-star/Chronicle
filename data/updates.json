@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.54",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3854-story-says-rememoir",
+        "kind": "change",
+        "public": false,
+        "summary": "Story brand: the product is called Rememoir.",
+        "detail": "Under the Story brand, the gift, sign-in, redeem and Library pages and the app say Rememoir where they said Campaignia, and show the name in letters in place of the Campaignia logo. Addresses and people's own words are untouched; Campaignia is unchanged. Emails come later.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.53",
     "staged_on": "2026-12-02",
     "entries": [
