@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.53",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3853-memories-tbds",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: last TBDs filled.",
+        "detail": "More Product Details is shown with the book details (size, bindings, interior, paper, cover, printer, price, delivery, PDF), and the two FAQ answers about kids photos and AI training are written.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.52",
     "staged_on": "2026-12-02",
     "entries": [
