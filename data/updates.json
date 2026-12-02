@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.50",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3850-memories-final-picture",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: picture of finished books at the bottom.",
+        "detail": "The empty picture box above Every Story Starts Somewhere now shows finished books open on a table (final-books.jpg).",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.49",
     "staged_on": "2026-12-02",
     "entries": [

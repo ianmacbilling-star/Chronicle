@@ -270,6 +270,8 @@
     /* 9. final CTA: large, spacious, centered */
     .final{background:var(--m-cream);text-align:center;padding:150px 0;}
     .final .pic{min-height:0;max-width:760px;margin:0 auto 70px;aspect-ratio:16/9;background:rgba(255,255,255,0.6);}
+    .final .pic.has-img{aspect-ratio:auto;max-width:560px;padding:0;border:0;overflow:hidden;background:none;}   /* v3.8.50 Ian: the finished-books picture */
+    .final .pic.has-img img{display:block;width:100%;height:auto;}
     .final h2{font-size:clamp(40px,6vw,80px);}
     .final p.lead{font-size:22px;margin:24px auto 44px;max-width:640px;}
     .final .cta-row{justify-content:center;}
@@ -549,7 +551,7 @@
 <!-- 9. FINAL CTA -->
 <section class="final">
   <div class="wrap">
-    <div class="pic"><b>Picture</b>The book open, next to photo albums</div>
+    <div class="pic has-img"><img loading="lazy" decoding="async" src="/images/memories/final-books.jpg" alt="Finished Rememoir books open on a table under a lamp" width="896" height="940"></div>
     <h2>Every Story Starts Somewhere</h2>
     <p class="lead">If you&rsquo;ve got a story to tell, let Rememoir help you tell it.</p>
     <div class="cta-row"><a href="/login?signup" class="btn btn-lg">Begin Your Story <span class="arr">&rarr;</span></a></div>
