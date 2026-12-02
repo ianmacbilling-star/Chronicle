@@ -213,10 +213,10 @@
     /* v3.8.29 -- FROM THE LIBRARY (Riley, via Ian 2026-12-01): four real books in place of testimonials. Four across;
        on a narrow screen a sideways scroll. Each cover is the book's own page 1 (story-cover), title and all. */
     .gm-shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:40px;align-items:start;}
-    .gm-shelf-book{display:block;position:relative;border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,0.55);transition:transform .25s,box-shadow .25s;}
+    .gm-shelf-book{display:block;position:relative;border-radius:3px 6px 6px 3px;overflow:hidden;box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.12),0 0 34px rgba(var(--accent-rgb),0.20),0 14px 40px rgba(0,0,0,0.55);transition:transform .25s,box-shadow .25s;}   /* v3.8.47 Ian: a faint gold glow so the dark covers' edges show */
     /* v3.8.45 Ian: the Library's book look -- the spine's shading down the cover's left edge, corners rounded a hair. */
     .gm-shelf-book::after{content:'';position:absolute;top:0;bottom:0;left:0;width:6%;z-index:1;pointer-events:none;background:linear-gradient(90deg, rgba(0,0,0,0.5), rgba(255,255,255,0.18) 55%, rgba(0,0,0,0.15));}
-    .gm-shelf-book:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(0,0,0,0.65);}
+    .gm-shelf-book:hover{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(var(--accent-rgb),0.2),0 0 44px rgba(var(--accent-rgb),0.30),0 22px 50px rgba(0,0,0,0.65);}
     .gm-shelf-book img{display:block;width:100%;height:auto;background:var(--panel-deep);}
     @media (max-width:760px){ .gm-shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:18px;padding:4px 22px 18px;margin:30px -22px 0;-webkit-overflow-scrolling:touch;} .gm-shelf-book{flex:0 0 62%;scroll-snap-align:center;} }
     .gm-final .gm-h2{font-size:clamp(34px,5vw,66px);}

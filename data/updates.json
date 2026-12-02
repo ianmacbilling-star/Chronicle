@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.47",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3847-home-book-glow",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: a soft glow behind the Library books.",
+        "detail": "A faint gold glow behind each book in From the Library, so the dark covers' edges show against the page.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.46",
     "staged_on": "2026-12-02",
     "entries": [
