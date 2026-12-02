@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.32",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3832-memories-riley",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: Riley's changes.",
+        "detail": "Shorter opening story paragraphs; the editing-tools row becomes the line under Complete Control; Stress Free from Beginning to End becomes Stress Free Stories, Easy to Make, Print, and Give.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.31",
     "staged_on": "2026-12-01",
     "entries": [
