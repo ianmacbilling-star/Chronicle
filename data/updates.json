@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.38",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3838-home-retouch-faster",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: faster Customize clip.",
+        "detail": "The Customize clip on the home page plays the typing four times faster (38 seconds down to 29), as gm-retouch-3.mp4.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.37",
     "staged_on": "2026-12-02",
     "entries": [
