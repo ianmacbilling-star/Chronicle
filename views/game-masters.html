@@ -815,15 +815,20 @@ function cmpCloseNav(){var m=document.getElementById('mobileMenu');var b=documen
   window.addEventListener('scroll',tick,{passive:true});tick();
 })();
 // 3. the story boxes arrive as they scroll into view
+// v3.8.40 (Ian, 2026-12-02) -- each box is brightest at the middle of the screen and fades as it
+// moves away, so only one is in focus at a time. Replaces v3.8.25's one-after-another arrival. Reduced motion: all shown.
 (function(){
   var f=[].slice.call(document.querySelectorAll('.gm-box'));
-  if(!('IntersectionObserver' in window)){f.forEach(function(x){x.classList.add('seen');});return;}
-  // v3.8.25 -- Riley: one box at a time. A box that comes into view waits for the boxes above it, and each arrives
-  // at least 450ms after the one before, so two in view together still come up one after the other.
-  var due=[],busy=false;
-  function next(){if(busy)return;for(var i=0;i<f.length;i++){if(f[i].classList.contains('seen'))continue;if(due.indexOf(f[i])<0)return;busy=true;f[i].classList.add('seen');setTimeout(function(){busy=false;next();},450);return;}}
-  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){due.push(e.target);io.unobserve(e.target);}});next();},{threshold:0.35,rootMargin:'0px 0px -10% 0px'});
-  f.forEach(function(x){io.observe(x);});
+  if(!f.length)return;
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  f.forEach(function(x){x.classList.add('seen');x.style.transition='opacity .15s linear';});
+  if(still)return;
+  var queued=false;
+  function paint(){queued=false;var vh=window.innerHeight||800,mid=vh/2;
+    f.forEach(function(x){var r=x.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mid)/mid;
+      var o=d<0.25?1:Math.max(0.08,1-(d-0.25)/0.55);x.style.opacity=o.toFixed(3);});}
+  function ask(){if(!queued){queued=true;requestAnimationFrame(paint);}}
+  window.addEventListener('scroll',ask,{passive:true});window.addEventListener('resize',ask);paint();
 })();
 </script>
 <script src="/js/book-gallery.js?v=3.3.00" defer></script>

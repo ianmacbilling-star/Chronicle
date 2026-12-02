@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.40",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3840-home-story-focus",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: story boxes fade with the scroll.",
+        "detail": "Each of the four story boxes is brightest at the middle of the screen and fades as it scrolls away, so one is in focus at a time.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.39",
     "staged_on": "2026-12-02",
     "entries": [
