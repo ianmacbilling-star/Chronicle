@@ -90,7 +90,9 @@
     .hero-slide{width:100%;height:100%;display:grid;grid-template-columns:1.1fr 0.9fr;gap:60px;align-items:center;max-width:1240px;margin:0 auto;padding:40px 32px;}
     .hero-slide-outer{width:50%;display:flex;}
     .hero-slide h2{font-size:clamp(52px,7.6vw,104px);line-height:1.0;}
-    .hero-slide .pic{height:min(62vh,560px);width:100%;aspect-ratio:auto;}
+    .hero-slide .pic{height:min(62vh,560px);width:auto;aspect-ratio:9/10;justify-self:center;}
+    /* v3.8.43 Ian: the box keeps the shape it has on a full-height screen (about 502x558) and shrinks in proportion on a
+       short window, so the photograph and the book are never cut off (before, a short window made it squat). */
     .hero-slide .pic.has-img{padding:0;border:0;overflow:hidden;}
     .hero-slide .pic.has-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block;}
     .hero-dots{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;gap:10px;}
@@ -109,7 +111,7 @@
       .hero-track{flex-direction:column;width:100%;transform:none !important;}
       .hero-slide-outer{width:100%;}
       .hero-slide{width:100%;grid-template-columns:1fr;gap:30px;padding:60px 32px;}
-      .hero-slide .pic{height:auto;aspect-ratio:4/3;}
+      .hero-slide .pic{height:auto;width:100%;aspect-ratio:9/10;}   /* v3.8.43 the same shape on a phone (was 4:3) */
       .hero-dots,.hero-hint{display:none;}
     }
 
