@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.52",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3852-memories-moment-centred",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: narrative heading and The moment centred.",
+        "detail": "The 11 Narrative Formats heading and The moment box above the narrative examples are centred on the page.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.51",
     "staged_on": "2026-12-02",
     "entries": [
