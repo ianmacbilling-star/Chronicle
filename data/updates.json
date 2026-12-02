@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.46",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3846-memories-hero-crop",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: opening pictures cropped and moved in.",
+        "detail": "The two opening pictures lose a little more off the top and bottom (photo and book still in view) and sit nearer the heading, with a wider right margin.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.45",
     "staged_on": "2026-12-02",
     "entries": [
