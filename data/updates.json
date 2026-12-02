@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.36",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3836-home-library-order",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: Library books reordered.",
+        "detail": "The Dojo of the Dragon Spirits is now third and Thundertree fourth in the From the Library row.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.35",
     "staged_on": "2026-12-02",
     "entries": [
