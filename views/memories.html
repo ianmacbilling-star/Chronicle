@@ -89,8 +89,11 @@
     .hero-track{display:flex;width:200%;height:100%;will-change:transform;}
     .hero-slide{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:60px;align-items:center;max-width:1400px;margin:0 auto;padding:20px max(32px,7vw) 84px 32px;}   /* v3.8.46 a wider right margin, the picture nearer the text */
     .hero-slide-outer{width:50%;display:flex;}
-    .hero-slide h2{font-size:clamp(52px,7.6vw,104px);line-height:1.0;}
-    .hero-slide .pic{width:min(calc((100vh - 182px) * 0.9),774px);height:auto;aspect-ratio:22/21;justify-self:center;}   /* v3.8.46 Ian: same width, about 7% more cropped top and bottom */
+    .hero-slide h2{font-size:clamp(40px,min(7.6vw,calc((min(100vw,1400px) - 92px - max(32px,7vw) - min(calc((100vh - 182px) * 0.99),851px)) / 4.8)),104px);line-height:1.0;transform:translateY(calc(min(calc((100vh - 182px) * 0.9),774px) * 21 / 22 * 0.05));}
+    /* v3.8.48 -- the heading never runs into the picture: at most 104px, smaller only when the picture leaves less room
+       (Cherished is about 4.5 times the font size). Moved down by half the picture's growth, so it stays centred on it. */
+    .hero-slide .pic{width:min(calc((100vh - 182px) * 0.99),851px);height:auto;aspect-ratio:22/21;justify-self:center;align-self:start;margin-top:calc(((100vh - 182px) - min(calc((100vh - 182px) * 0.9),774px) * 21 / 22) / 2);}
+    /* v3.8.48 Ian: 10% bigger, growing down and to the left: the top stays where v3.8.46 put it, and the right margin too. */
     /* v3.8.44 Ian: the pictures as tall as the space allows, from under the menu bar to above the dots and Scroll hint
        (78px bar + 20px top + 84px bottom). The text column takes what is left and stays centred on the picture. */
     /* v3.8.43 Ian: the box keeps the shape it has on a full-height screen (about 502x558) and shrinks in proportion on a
@@ -113,7 +116,7 @@
       .hero-track{flex-direction:column;width:100%;transform:none !important;}
       .hero-slide-outer{width:100%;}
       .hero-slide{width:100%;grid-template-columns:1fr;gap:30px;padding:60px 32px;}
-      .hero-slide .pic{height:auto;width:100%;aspect-ratio:9/10;}   /* v3.8.43 the same shape on a phone (was 4:3) */
+      .hero-slide .pic{height:auto;width:100%;aspect-ratio:9/10;} .hero-slide .pic{margin-top:0;align-self:auto;} .hero-slide h2{transform:none;font-size:clamp(52px,7.6vw,104px);}   /* v3.8.48 phones as before; v3.8.43 the same shape on a phone (was 4:3) */
       .hero-dots,.hero-hint{display:none;}
     }
 

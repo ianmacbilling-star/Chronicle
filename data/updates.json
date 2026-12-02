@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.48",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3848-memories-hero-grow",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: opening pictures 10% bigger.",
+        "detail": "The two opening pictures grow 10% down and to the left (top and right margin unchanged); the heading stays centred on them and shrinks only when the picture leaves it too little room.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.47",
     "staged_on": "2026-12-02",
     "entries": [
