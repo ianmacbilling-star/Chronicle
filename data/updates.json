@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.49",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3849-memories-rememoir",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: the product is called Rememoir.",
+        "detail": "Every mention of So It Begins as the product on the Memories page now reads Rememoir (the proposed name for the Story product). The footer keeps So It Begins, LLC.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.48",
     "staged_on": "2026-12-02",
     "entries": [
