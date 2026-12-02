@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.44",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3844-memories-hero-bigger",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: bigger opening pictures.",
+        "detail": "The two opening pictures fill the height between the menu bar and the Scroll hint (718px tall on a 900px-high window, was 558), with the heading centred on them.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.43",
     "staged_on": "2026-12-02",
     "entries": [
