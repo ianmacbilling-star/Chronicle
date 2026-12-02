@@ -125,24 +125,112 @@ async function run(db, doMove, now) {
 
 function mb(n) { return ((n || 0) / 1048576).toFixed(1) + ' MB'; }
 const FOLDER_LABELS = { uploads: 'pictures', archives: 'archived pictures', optimized: 'saved books and covers', story: 'story PDFs', print: 'print PDFs' };
-function folderLines(o) {
-  const b = o.byFolder || {};
-  return FOLDER_NAMES.filter(function (k) { return b[k]; }).map(function (k) { const f = b[k];
-    return '  ' + FOLDER_LABELS[k] + ' (' + k + '/): orphaned ' + f.unused + ' (' + mb(f.unusedBytes) + ')' + (o.mode === 'hold' ? (f.skipped ? '   LEFT ALONE: over 85% looked orphaned' : ('   moved ' + f.moved)) : ''); }).join(String.fromCharCode(10));
+// v3.8.35 -- the email says what happened this run, where things stand now, and what the next run will do (Ian,
+// 2026-12-02: "I'm having a hard time telling what the current state is and what actually happened"). The monitor
+// email shows this in a box about 64 characters wide, so every line stays under that.
+const TABLE_LABELS = { uploads: 'Pictures', archives: 'Archived pictures', optimized: 'Saved books, covers', story: 'Story PDFs', print: 'Print PDFs' };
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function num(n) { return String(Math.round(n || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+function mbc(n) { const s = ((n || 0) / 1048576).toFixed(1).split('.'); return num(+s[0]) + '.' + s[1] + ' MB'; }
+function day(t) { const d = new Date(t); return isNaN(d) ? '?' : (d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()] + ' ' + d.getUTCFullYear()); }
+function dayShort(t) { const d = new Date(t); return isNaN(d) ? '?' : (d.getUTCDate() + ' ' + MONTHS[d.getUTCMonth()]); }
+// The monthly run happens on the 1st (from 09:00 UTC): the next one after `now`.
+function nextRunAt(now) { const d = new Date(now); return Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1, 9, 0, 0); }
+// What is in holding after this run, and what the next run will delete. Reads the holding bucket; moves nothing.
+async function holdingNow(now) {
+  const ok = holdingOk(); if (!ok.ok) return { error: ok.why };
+  const h = await held();
+  const next = nextRunAt(now), cut = next - HOLD_DAYS * 86400000;
+  const out = { count: h.length, bytes: 0, oldest: null, byFolder: {}, nextRun: next, dueCount: 0, dueBytes: 0, firstDue: null };
+  h.forEach(function (o) {
+    out.bytes += o.size || 0;
+    out.byFolder[o.folder] = (out.byFolder[o.folder] || 0) + 1;
+    const t = Date.parse(o.heldSince || '');
+    if (!isNaN(t)) {
+      if (out.oldest == null || t < out.oldest) out.oldest = t;
+      if (t <= cut) { out.dueCount++; out.dueBytes += o.size || 0; }
+      else if (out.firstDue == null || t + HOLD_DAYS * 86400000 < out.firstDue) out.firstDue = t + HOLD_DAYS * 86400000;
+    }
+  });
+  return out;
 }
+async function addHolding(o, now) { try { o.holding = await holdingNow(now || Date.now()); } catch (e) { o.holding = { error: (e && e.message) || 'could not read the holding bucket' }; } return o; }
+function dots(label, w) { label = '  ' + label + ' '; while (label.length < w) label += '.'; return label + ' '; }   // label column, dotted out to w
+function row(label, count, bytes) {
+  let s = dots(label, 30) + pad(num(count), 6) + ' files';
+  if (bytes != null) s += pad(mbc(bytes), 14);
+  return s;
+}
+function pad(s, w, left) { s = String(s); while (s.length < w) s = left ? (s + ' ') : (' ' + s); return s; }
 function summaryText(o) {
-  const NL = String.fromCharCode(10);
-  return ['Storage clean-up (' + (o.mode === 'hold' ? 'move to holding' : 'report') + ') on ' + o.env + ', bucket ' + o.bucket + ', ' + o.at, '',
-    'Files in storage: ' + o.listed + ' (' + mb(o.listedBytes) + ')',
-    'In use: ' + o.inUse + '   too new (30 days; print PDFs 90): ' + o.tooNew + (o.putBackBefore ? ('   put back before, kept: ' + o.putBackBefore) : '') + '   saved books opened: ' + (o.savedBooks || 0),
-    'Orphaned: ' + o.unused + ' (' + mb(o.unusedBytes) + ')',
-    folderLines(o),
-    o.mode === 'hold' ? ('Moved to holding (' + o.holdBucket + '): ' + o.moved + ' (' + mb(o.movedBytes) + ')   started being used, kept: ' + o.nowInUse + '   failed: ' + o.failed + NL + 'Nothing is deleted. Dashboard > Tools > Manage holding bucket to put back or delete.')
-      : 'Report only: nothing moved. Turn the Monthly job On (Dashboard > Tools > Monthly clean-up) to move them each month.',
-    o.refused ? ('NOT MOVED: ' + o.refused) : '',
-    o.emptied ? ('Held over ' + o.emptied.days + ' days, deleted for good: ' + o.emptied.deleted + ' (' + mb(o.emptied.deletedBytes) + ')   failed: ' + o.emptied.failed) : ''].join(NL);
+  const NL = String.fromCharCode(10), L = [], hold = o.mode === 'hold', H = o.holding || null;
+  const envName = String(o.env || '').charAt(0).toUpperCase() + String(o.env || '').slice(1);
+  const at = new Date(o.at);
+  L.push(envName + ', ' + day(o.at) + ', ' + (isNaN(at) ? '' : (('0' + at.getUTCHours()).slice(-2) + ':' + ('0' + at.getUTCMinutes()).slice(-2) + ' UTC')));
+  L.push('Main storage: ' + o.bucket);
+  L.push('Holding: ' + o.holdBucket);
+  L.push('');
+  L.push('THIS RUN' + (hold ? '' : ' (report only: nothing was moved)'));
+  if (hold) {
+    L.push(row('Moved to holding', o.moved, o.movedBytes));
+    if (o.emptied) {
+      if (o.emptied.failed === -1) L.push(dots('Deleted for good', 30) + 'could not check holding');
+      else L.push(row('Deleted for good', o.emptied.deleted, o.emptied.deletedBytes));
+      L.push('    (only files held ' + HOLD_DAYS + '+ days are deleted)');
+    }
+    L.push(dots('Skipped, in use again', 30) + pad(num(o.nowInUse), 6));
+    L.push(dots('Failed', 30) + pad(num(o.failed + (o.emptied && o.emptied.failed > 0 ? o.emptied.failed : 0)), 6));
+    if (o.skippedFolders && o.skippedFolders.length) L.push('  Left alone (over 85% looked unused): ' + o.skippedFolders.map(function (k) { return TABLE_LABELS[k] || k; }).join(', '));
+  } else {
+    L.push(row('Would move to holding', o.unused, o.unusedBytes));
+    L.push('  Turn the Monthly job On (Dashboard > Tools) to move them.');
+  }
+  if (o.refused) { L.push('  NOT MOVED: ' + o.refused); }
+  L.push('');
+  L.push('WHERE THINGS STAND NOW');
+  const left = (o.listed || 0) - (o.moved || 0);
+  L.push(row('Main storage', left, (o.listedBytes || 0) - (o.movedBytes || 0)));
+  L.push('  ' + dots('In use', 28) + pad(num(o.inUse), 6));
+  L.push('  ' + dots('Not used yet, too new', 28) + pad(num(o.tooNew), 6));
+  L.push('      (moved if still unused at 30 days; print PDFs 90)');
+  if (o.putBackBefore) L.push('  ' + dots('Put back before, kept', 28) + pad(num(o.putBackBefore), 6));
+  const rest = left - (o.inUse || 0) - (o.tooNew || 0) - (o.putBackBefore || 0);
+  if (rest > 0) L.push('  ' + dots('Unused, not moved', 28) + pad(num(rest), 6));
+  if (H && !H.error) {
+    L.push(row('Holding', H.count, H.bytes));
+    if (H.oldest != null) L.push('  ' + dots('Oldest held since', 28) + day(H.oldest));
+    L.push('    Put back or delete: Dashboard > Tools >');
+    L.push('    Manage holding bucket');
+  } else L.push(dots('Holding', 30) + 'could not be read' + (H && H.error ? (': ' + H.error) : ''));
+  L.push('');
+  L.push('NEXT RUN, about ' + day(H && H.nextRun ? H.nextRun : nextRunAt(Date.parse(o.at) || Date.now())));
+  if (!hold) L.push('  The Monthly job is Off: nothing is moved or deleted.');
+  else {
+    if (H && !H.error) {
+      L.push(row('Will be deleted for good', H.dueCount, H.dueBytes));
+      if (!H.dueCount && H.firstDue) L.push('    (nothing reaches ' + HOLD_DAYS + ' days in holding until ' + dayShort(H.firstDue) + ')');
+      else L.push('    (held ' + HOLD_DAYS + ' days by then)');
+    }
+    L.push(dots('May be moved to holding', 30) + 'up to ' + num(o.tooNew));
+    L.push('    (any still unused and old enough by then)');
+  }
+  L.push('');
+  const b = o.byFolder || {}, ks = FOLDER_NAMES.filter(function (k) { return b[k] || (H && H.byFolder && H.byFolder[k]); });
+  L.push(pad('BY FOLDER', 22, true) + pad('Unused', 8) + pad(hold ? 'Moved' : '', 8) + pad('Held now', 10));
+  let tu = 0, tm = 0, th = 0;
+  ks.forEach(function (k) {
+    const f = b[k] || { unused: 0, moved: 0 }, hn = H && H.byFolder ? (H.byFolder[k] || 0) : 0;
+    tu += f.unused || 0; tm += f.moved || 0; th += hn;
+    L.push(pad('  ' + TABLE_LABELS[k], 22, true) + pad(num(f.unused), 8) + pad(hold ? (f.skipped ? 'skipped' : num(f.moved)) : '', 8) + pad(H && !H.error ? num(hn) : '?', 10));
+  });
+  L.push(pad('  Total', 22, true) + pad(num(tu), 8) + pad(hold ? num(tm) : '', 8) + pad(H && !H.error ? num(th) : '?', 10));
+  return L.join(NL);
 }
-async function mail(o) { try { await require('../routes/email').sendAlertEmail('Storage clean-up: ' + (o.mode === 'hold' ? (o.moved + ' moved to holding') : (o.unused + ' unused')) + ' on ' + o.env, summaryText(o)); } catch (e) {} }
+function subjectLine(o) {
+  if (o.mode !== 'hold') return 'Storage clean-up on ' + o.env + ': report only, ' + num(o.unused) + ' could move';
+  return 'Storage clean-up on ' + o.env + ': ' + num(o.moved) + ' moved to holding, ' + num(o.emptied ? Math.max(0, o.emptied.deleted) : 0) + ' deleted';
+}
+async function mail(o) { try { await require('../routes/email').sendAlertEmail(subjectLine(o), summaryText(o)); } catch (e) {} }
 
 // One background job at a time (a run, a put back, or emptying holding), with progress.
 function startJob(phase, fn) {
@@ -157,7 +245,7 @@ function startJob(phase, fn) {
 
 // The Dashboard's Run now.
 async function runNow(db, doMove) {
-  startJob('checking', async function () { const o = await run(db, !!doMove); S.last = o; await mail(o); });
+  startJob('checking', async function () { const o = await run(db, !!doMove); await addHolding(o); S.last = o; await mail(o); });
   return status(db);
 }
 
@@ -181,6 +269,7 @@ async function maybeMonthly(db, nowDate) {
     if (fal) o.fal = { found: fal.found, copied: fal.copied, gone: fal.gone.length, failed: fal.failed.length };
     if (mode === 'hold' && holdingOk().ok) { try { S.phase = 'emptying holding'; o.emptied = await emptyOld(HOLD_DAYS, now.getTime()); } catch (e) { o.emptied = { days: HOLD_DAYS, deleted: 0, deletedBytes: 0, tooRecent: 0, failed: -1 }; }
       await setSetting(db, 'storage_cleanup_last', JSON.stringify(o)); }
+    await addHolding(o, now.getTime());   // v3.8.35 -- what is in holding after the run, for the email
     S.last = o; S.phase = 'finished'; await mail(o); return o;
   }
   finally { S.running = false; S.finishedAt = new Date().toISOString(); }

@@ -1,5 +1,103 @@
 [
   {
+    "version": "3.8.41",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3841-home-library-below-ai",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: From the Library moved below the AI section.",
+        "detail": "The four Library books now sit under Human-Centered AI and Protecting Creativity instead of above it.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.40",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3840-home-story-focus",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: story boxes fade with the scroll.",
+        "detail": "Each of the four story boxes is brightest at the middle of the screen and fades as it scrolls away, so one is in focus at a time.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.39",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3839-home-gubuk-no-pause",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: Gubuk clip without the pause.",
+        "detail": "The Gubuk character-build clip on the home page no longer pauses at the reference pictures (11 seconds down to 9), as gm-character-build-3.mp4.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.38",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3838-home-retouch-faster",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: faster Customize clip.",
+        "detail": "The Customize clip on the home page plays the typing four times faster (38 seconds down to 29), as gm-retouch-3.mp4.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.37",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3837-memories-plan-headings",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: plan headings centred.",
+        "detail": "Got a project? Get a pass. and In it for the long haul? Subscribe. are centred on the Memories page.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.36",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3836-home-library-order",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: Library books reordered.",
+        "detail": "The Dojo of the Dragon Spirits is now third and Thundertree fourth in the From the Library row.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.35",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3835-storage-email",
+        "kind": "change",
+        "public": false,
+        "summary": "Storage clean-up email: clearer layout.",
+        "detail": "The monthly storage clean-up email now has three parts: what this run moved and deleted, where things stand now (main storage and the holding bucket), and what the next run will do, with a table by folder.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.34",
     "staged_on": "2026-12-01",
     "entries": [
