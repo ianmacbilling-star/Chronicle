@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.39",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3839-home-gubuk-no-pause",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: Gubuk clip without the pause.",
+        "detail": "The Gubuk character-build clip on the home page no longer pauses at the reference pictures (11 seconds down to 9), as gm-character-build-3.mp4.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.38",
     "staged_on": "2026-12-02",
     "entries": [
