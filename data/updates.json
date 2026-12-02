@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.35",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3835-storage-email",
+        "kind": "change",
+        "public": false,
+        "summary": "Storage clean-up email: clearer layout.",
+        "detail": "The monthly storage clean-up email now has three parts: what this run moved and deleted, where things stand now (main storage and the holding bucket), and what the next run will do, with a table by folder.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.34",
     "staged_on": "2026-12-01",
     "entries": [
