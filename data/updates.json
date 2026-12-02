@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.31",
+    "staged_on": "2026-12-01",
+    "entries": [
+      {
+        "id": "3831-home-human-centered",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: Human-Centered card reworded.",
+        "detail": "The Human-Centered card in Your Arsenal now reads as Ian set it from Riley's wording.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.30",
     "staged_on": "2026-12-01",
     "entries": [
