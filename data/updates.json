@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.41",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3841-home-library-below-ai",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: From the Library moved below the AI section.",
+        "detail": "The four Library books now sit under Human-Centered AI and Protecting Creativity instead of above it.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.40",
     "staged_on": "2026-12-02",
     "entries": [
