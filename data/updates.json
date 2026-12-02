@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.42",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3842-memories-reprompt-faster",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: faster Reprompt clip.",
+        "detail": "The Reprompt with Precision clip plays the typing four times faster and cuts most of the wait for the picture (28 seconds down to 13), as scene-edit-2.mp4.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.41",
     "staged_on": "2026-12-02",
     "entries": [
