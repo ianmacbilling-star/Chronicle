@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.63",
+    "staged_on": "2026-12-03",
+    "entries": [
+      {
+        "id": "3863-tokens-faq",
+        "kind": "change",
+        "public": false,
+        "summary": "Home and Rememoir pages: a \"What are tokens for?\" FAQ.",
+        "detail": "A short FAQ after the printed-book price on both landing pages: tokens pay for the AI work, mostly illustrations, plus writing and laying out the story; your own art costs nothing; every plan and pass comes with tokens and the cost always shows first.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.62",
     "staged_on": "2026-12-03",
     "entries": [
