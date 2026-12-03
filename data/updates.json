@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.56",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3856-home-picture-zoom",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: second opening picture zoomed out.",
+        "detail": "The book picture at the top of the gamer home page is shown about 15% smaller so the tops of the players' heads are in view; on wide screens it sits at the left and fades into the page on the right.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.55",
     "staged_on": "2026-12-02",
     "entries": [
