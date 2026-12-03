@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.61",
+    "staged_on": "2026-12-03",
+    "entries": [
+      {
+        "id": "3861-seo-batch",
+        "kind": "change",
+        "public": false,
+        "summary": "Search: matching titles, share tags and structured data on the public pages.",
+        "detail": "Home page: one title for the tab, search and shared links, and one description; structured data for the organisation, the site and the FAQ. Our Story gets a canonical and share tags. The Library's search title now matches its heading, The Public Library. Shared links use the new book picture.",
+        "td": [951, 952]
+      }
+    ]
+  },
+  {
     "version": "3.8.60",
     "staged_on": "2026-12-03",
     "entries": [
