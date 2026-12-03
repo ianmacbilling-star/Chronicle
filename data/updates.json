@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.60",
+    "staged_on": "2026-12-03",
+    "entries": [
+      {
+        "id": "3860-video-test-models",
+        "kind": "change",
+        "public": false,
+        "summary": "Video: MiniMax H3 and Kling 3.0 Pro added as test models.",
+        "detail": "Admins can pick MiniMax H3 (Keyframes and Reference, 768p) and Kling 3.0 Pro (Keyframes; its Reference mode is Kling O3 Pro), the models fal suggested for keeping characters the same across shots. Seedance 2.5 Reference was already there.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.59",
     "staged_on": "2026-12-02",
     "entries": [

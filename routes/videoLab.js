@@ -259,6 +259,31 @@ const MODELS = {
     durationValue: function (d) { return Number(d); }, price: 0.1229, priceSound: 0.1229,
     extra: { resolution: '1080p', aspect_ratio: VIDEO_ASPECT }, promptRequired: true, maxRefs: 9, maxScene: 5, maxPrompt: 20000,
     audioField: null, tag: function (n) { return '<IMAGE_REF_' + (n - 1) + '>'; }
+  },
+  // v3.8.60 (Ian, 2026-12-03: "add the other models you mentioned to the video options"): fal support suggested these for
+  // consistent characters across shots (claude/FAL_WRITTEN_ANSWER_2026_12_03.md). Test models, admins only. Read from fal's
+  // pages on 2026-12-03. MiniMax H3 (not Max): the same fields as H3 Max, resolutions 480P/768P/2K/4K, sent at 768P, $0.06 a
+  // second; Reference: the first 5 pictures are free, each one after costs $0.08 a take, so priced a little higher. Kling 3.0
+  // Pro: the same fields as Kling 3.0 Standard (Keyframes only; its Reference twin is Kling O3 Pro), $0.112 a second, $0.168
+  // with sound. Seedance 2.5 reference-to-video, the third suggestion, has been here since v3.6.39 (seedance25ref).
+  h3: {
+    label: 'MiniMax H3', group: 'keyframes', test: true, pair: 'h3ref', endpoint: 'minimax/h3/image-to-video',
+    start: 'image_url', end: 'end_image_url', durations: ['2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15'], defDuration: '5',
+    durationValue: function (d) { return Number(d); }, price: 0.06, priceSound: 0.06,
+    extra: { resolution: '768P', prompt_expansion_mode: 'disabled' }, promptRequired: true, audioField: null
+  },
+  h3ref: {
+    label: 'MiniMax H3', group: 'reference', test: true, pair: 'h3', endpoint: 'minimax/h3/reference-to-video', reference: true,
+    durations: ['2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15'], defDuration: '5',
+    durationValue: function (d) { return Number(d); }, price: 0.08, priceSound: 0.08,
+    extra: { resolution: '768P', aspect_ratio: VIDEO_ASPECT, prompt_expansion_mode: 'disabled' }, promptRequired: true, maxRefs: 9, maxScene: 5,
+    audioField: null, refsField: 'reference_image_urls', tag: function (n) { return 'Image ' + n; }
+  },
+  kling3pro: {
+    label: 'Kling 3.0 Pro', group: 'keyframes', test: true, pair: 'klingo3proref', endpoint: 'fal-ai/kling-video/v3/pro/image-to-video',
+    start: 'start_image_url', end: 'end_image_url', durations: ['3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15'], defDuration: '5',
+    durationValue: function (d) { return String(d); }, price: 0.112, priceSound: 0.168,
+    extra: {}, promptRequired: true
   }
 };
 const REF_MAX_IMAGES = 9;      // fal: up to 9 reference images
