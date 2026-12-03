@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.55",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3855-home-hero-pictures",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: new opening pictures.",
+        "detail": "The two opening pictures on the gamer home page are new art with a blonde player in place of the hooded figure (Player_Scoring_a_Critical_Hit_2.png, Campaignia_Book_Payoff3.png); the share preview uses the new book picture.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.54",
     "staged_on": "2026-12-02",
     "entries": [
