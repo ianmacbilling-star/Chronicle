@@ -19,16 +19,25 @@
   var WORDS = {
     brand2: [['campaign', 'campaigns', 'story', 'stories'], ['session', 'sessions', 'chapter', 'chapters']]
   };
+  // v3.8.54 (Ian, 2026-12-02: "Rememoir isn't final but it's definitely not going to be story") -- the brand's product name.
+  // Campaignia becomes this name on screen, in titles and tooltips; web and email addresses (campaignia.com) are left alone,
+  // and so is anything in KEEP. The Campaignia logo pictures become the name in letters (doLogo below).
+  var NAMES = { brand2: 'Rememoir' };
 
   var brand = null;
   try { var m = document.cookie.match(/(?:^|;\s*)cmp_brand=([^;]+)/); brand = m ? decodeURIComponent(m[1]) : null; } catch (e) { brand = null; }
   var list = brand && Object.prototype.hasOwnProperty.call(WORDS, brand) ? WORDS[brand] : null;
-  if (!list || !list.length) return;
+  var NAME = brand && Object.prototype.hasOwnProperty.call(NAMES, brand) ? NAMES[brand] : null;
+  if ((!list || !list.length) && !NAME) return;
+  list = list || [];
 
   var MAP = {}; var keys = [];
   list.forEach(function (w) { MAP[w[0]] = w[2]; MAP[w[1]] = w[3]; keys.push(w[1], w[0]); });
-  var RX = new RegExp('\\b(' + keys.join('|') + ')\\b', 'gi');
-  var TEST = new RegExp('\\b(' + keys.join('|') + ')\\b', 'i');
+  var RX = keys.length ? new RegExp('\\b(' + keys.join('|') + ')\\b', 'gi') : /(?!)/g;
+  var TEST = keys.length ? new RegExp('\\b(' + keys.join('|') + ')\\b', 'i') : /(?!)/;
+  // The name: Campaignia or CAMPAIGNIA as a word, not inside an address (campaignia.com, support@campaignia.com, /campaignia/).
+  var NRX = /(^|[^@.\/\w-])(Campaignia|CAMPAIGNIA)(?![\w@-]|\.\w)/g, NTEST = /(^|[^@.\/\w-])(Campaignia|CAMPAIGNIA)(?![\w@-]|\.\w)/;
+  function has(s) { return TEST.test(s) || (!!NAME && NTEST.test(s)); }
   // v3.4.80 -- a swap can double a word where the text already named both ("session/chapter" -> "chapter/chapter",
   // "campaign story" -> "story story"); DUP folds such a pair of the brand's own words back into one.
   var TO = []; list.forEach(function (w) { TO.push(w[3], w[2]); });
@@ -39,7 +48,9 @@
       if (hit === hit.toUpperCase()) return to.toUpperCase();
       if (hit.charAt(0) === hit.charAt(0).toUpperCase()) return to.charAt(0).toUpperCase() + to.slice(1);
       return to;
-    }).replace(DUP, '$1');
+    }).replace(DUP, '$1').replace(NRX, function (m, pre, hit) {
+      return NAME ? pre + (hit === 'CAMPAIGNIA' ? NAME.toUpperCase() : NAME) : m;
+    });
   }
 
   var SKIP_TAGS = { SCRIPT: 1, STYLE: 1, TEXTAREA: 1, INPUT: 1, CODE: 1, PRE: 1, NOSCRIPT: 1, SELECT: 1, OPTION: 1 };
@@ -64,7 +75,7 @@
     return !!(el && el.closest && el.closest(KEEP));
   }
   function doText(t) {
-    var v = t.nodeValue; if (!v || !TEST.test(v)) return;
+    var v = t.nodeValue; if (!v || !has(v)) return;
     var p = t.parentElement; if (!p) return;
     if (kept(p)) {
       if (p.matches && p.matches('.breadcrumb-link,.breadcrumb-current') && CRUMB.test(v) && !p.closest('[data-no-words]')) t.nodeValue = swap(v);
@@ -77,19 +88,35 @@
     if (kept(el) && !(el.tagName === 'INPUT' || el.tagName === 'TEXTAREA')) return;
     if ((el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') && el.parentElement && el.parentElement.closest(KEEP)) return;
     for (var i = 0; i < ATTRS.length; i++) {
-      var a = el.getAttribute(ATTRS[i]); if (a && TEST.test(a)) el.setAttribute(ATTRS[i], swap(a));
+      var a = el.getAttribute(ATTRS[i]); if (a && has(a)) el.setAttribute(ATTRS[i], swap(a));
     }
-    if (el.tagName === 'INPUT' && (el.type === 'button' || el.type === 'submit') && el.value && TEST.test(el.value)) el.value = swap(el.value);
+    if (el.tagName === 'INPUT' && (el.type === 'button' || el.type === 'submit') && el.value && has(el.value)) el.value = swap(el.value);
+  }
+  // v3.8.54 -- a Campaignia logo picture that is showing becomes the brand's name in letters (the mark alone, its first letter).
+  var LOGO = /\/images\/Campaignia_(Logo|Wordmark_White|Wordmark|Mark_White)\.png/;
+  function doLogo(img) {
+    if (!NAME || img.getAttribute('data-rm') || !LOGO.test(img.getAttribute('src') || '')) return;
+    img.setAttribute('data-rm', '1');
+    var cs = getComputedStyle(img); if (cs.display === 'none' || cs.visibility === 'hidden') return;
+    if (img.parentNode && img.parentNode.querySelector('[class*="logo-text"],[class*="logo-name"],[class*="logo-label"]')) { img.style.display = 'none'; return; }   // the name is already written beside it
+    var h = parseFloat(cs.height) || img.height || 32, mark = /Mark_White/.test(img.getAttribute('src')), blk = cs.display === 'block';
+    var s = document.createElement('span'); s.className = 'rm-wordmark'; s.setAttribute('data-no-words', '');
+    s.textContent = mark ? NAME.charAt(0) : NAME;
+    s.style.cssText = 'display:' + (blk ? 'block' : 'inline-block') + ';font-family:var(--font-display,Manrope,"Helvetica Neue",Arial,sans-serif);' +
+      'font-weight:600;letter-spacing:-0.01em;line-height:1.1;white-space:nowrap;color:inherit;text-align:center;vertical-align:middle;' +
+      'font-size:' + Math.max(18, Math.min(34, Math.round(h * (mark ? 0.8 : 0.6)))) + 'px;margin:' + (blk ? cs.marginTop + ' auto ' + cs.marginBottom : cs.margin) + ';';
+    img.style.display = 'none'; img.parentNode.insertBefore(s, img.nextSibling);
   }
   function walk(root) {
     if (!root) return;
     if (root.nodeType === 3) { doText(root); return; }
     if (root.nodeType !== 1 && root.nodeType !== 9 && root.nodeType !== 11) return;
-    if (root.nodeType === 1) { if (SKIP_TAGS[root.tagName] && root.tagName !== 'INPUT' && root.tagName !== 'TEXTAREA') return; doAttrs(root); }
+    if (root.nodeType === 1) { if (SKIP_TAGS[root.tagName] && root.tagName !== 'INPUT' && root.tagName !== 'TEXTAREA') return; doAttrs(root); if (root.tagName === 'IMG') doLogo(root); }
     var w = document.createTreeWalker(root, 5, null); var n;   // 5 = elements and text
     while ((n = w.nextNode())) {
       if (n.nodeType === 3) doText(n);
       else if (n.nodeType === 1) {
+        if (n.tagName === 'IMG') doLogo(n);
         if (n.tagName === 'INPUT' || n.tagName === 'TEXTAREA') doAttrs(n);
         else if (!SKIP_TAGS[n.tagName]) doAttrs(n);
       }
@@ -98,7 +125,7 @@
 
   function start() {
     walk(document.body);
-    var title = document.title; if (title && TEST.test(title)) document.title = swap(title);
+    var title = document.title; if (title && has(title)) document.title = swap(title);
     new MutationObserver(function (recs) {
       for (var i = 0; i < recs.length; i++) {
         var r = recs[i];

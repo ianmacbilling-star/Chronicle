@@ -20,11 +20,11 @@
   <meta property="og:url" content="https://campaignia.com" />
   <meta property="og:title" content="Campaignia for Game Masters — You make it legendary. We make it forever." />
   <meta property="og:description" content="Turn your TTRPG sessions into stunning graphic novels. Paste your transcript, AI generates your storyboard and images, export a print-ready PDF." />
-  <meta property="og:image" content="https://campaignia.com/images/Campaignia_Book_Payoff2.png" />
+  <meta property="og:image" content="https://campaignia.com/images/Campaignia_Book_Payoff4.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Campaignia for Game Masters — You make it legendary. We make it forever." />
   <meta name="twitter:description" content="Turn your TTRPG sessions into stunning graphic novels with AI." />
-  <meta name="twitter:image" content="https://campaignia.com/images/Campaignia_Book_Payoff2.png" />
+  <meta name="twitter:image" content="https://campaignia.com/images/Campaignia_Book_Payoff4.png" />
   <link rel="icon" type="image/png" href="/images/Campaignia_Tab_Icon.png" />
   <link rel="apple-touch-icon" href="/images/Campaignia_App_Icon_v3_180.png" />
   <!-- v3.0.891 -- TD-767. Compare the Tiers. Its own stylesheet ON PURPOSE: this is the file a
@@ -85,6 +85,8 @@
     .gm-hero-pics .gm-pic img{object-position:50% 30%;}
     .gm-hero-pics .gm-pic.b{opacity:0;}
     .gm-hero.second .gm-hero-pics .gm-pic.b{opacity:1;}
+    /* v3.8.57 (Ian): the second picture stays the same size as the first; its crop sits higher so the tops of their heads show (replaces the v3.8.56 zoom-out) */
+    .gm-hero-pics .gm-pic.b img{object-position:50% 8%;}
     .gm-hero-pics::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--page-bg));pointer-events:none;}
     .gm-hero-text{display:flex;flex-direction:column;justify-content:center;padding:40px 56px;position:relative;}
     /* v3.8.08: the big line rides the scroll. The first slides up out of this box, the second rises into it; everything else stays still */
@@ -337,9 +339,9 @@
     <div class="gm-hero-sticky">
       <div class="gm-hero-pics">
         <!-- Riley: everyone at the table having fun, imagining the adventure above them (this is today's art until that one is made) -->
-        <div class="gm-pic has-img a"><img src="/images/Player_Scoring_a_Critical_Hit.png" alt="Players cheering around a game table as the dice land"></div>
+        <div class="gm-pic has-img a"><img src="/images/Player_Scoring_a_Critical_Hit_3.png" alt="Players cheering around a game table as the dice land"></div>
         <!-- Riley: one of the players reading the book alone with a smile, imagining the same scene above them (today's art until then) -->
-        <div class="gm-pic has-img b"><img src="/images/Campaignia_Book_Payoff2.png" alt="Players reading their campaign as a printed Campaignia book"></div>
+        <div class="gm-pic has-img b"><img src="/images/Campaignia_Book_Payoff4.png" alt="Players reading their campaign as a printed Campaignia book"></div>
       </div>
       <div class="gm-hero-text">
         <div class="gm-hero-lines">
@@ -466,7 +468,7 @@
   <div class="gm-wrap gm-center">
     <h2 class="gm-h2">Campaignia Adjusts to Your Time, Skill, and Needs</h2>
     <div class="gm-cards c4" style="text-align:left;">
-      <div class="gm-card"><h3 class="gm-h3">Copy and Paste</h3><p>Paste in the session notes. Campaignia writes the prose and illustrates the key moments, start to finish.</p></div>
+      <div class="gm-card"><h3 class="gm-h3">Copy and Paste</h3><p>Paste in the session notes. Campaignia writes the prose and illustrates the key moments, start to finish.</p><p style="margin-top:12px;">Get the whole session in less time than a combat encounter!</p></div>
       <div class="gm-card"><h3 class="gm-h3">Edit and Perfect</h3><p>Spend hours editing characters, images, prompts. Regenerate entire sections or tiny details until Campaignia delivers a story that matches your imagination.</p></div>
       <div class="gm-card"><h3 class="gm-h3">Do it Yourself</h3><p>Artist? Create your own art and let Campaignia write the story around it. Aspiring author? Flex your skills or enjoy our writing coach features while Campaignia adds images.</p></div>
       <div class="gm-card"><h3 class="gm-h3">Build Together</h3><p>Invite your players for free. Each can make their own version of a session, compare it with yours, and share pictures and ideas. Allow everyone&rsquo;s strengths to contribute.</p></div>

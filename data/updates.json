@@ -1,5 +1,103 @@
 [
   {
+    "version": "3.8.59",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3859-copy-paste-line",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: a line added to the Copy and Paste card.",
+        "detail": "The Copy and Paste card under Campaignia Adjusts to Your Time, Skill, and Needs now also says: Get the whole session in less time than a combat encounter!",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.58",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3858-home-pictures-no-candles",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: opening pictures without the candles.",
+        "detail": "The two opening pictures on the gamer home page are the same art with the candles taken out (Player_Scoring_a_Critical_Hit_3.png, Campaignia_Book_Payoff4.png); the share preview uses the new book picture.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.57",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3857-home-picture-crop",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: second opening picture full size again, cropped higher.",
+        "detail": "The book picture at the top of the gamer home page fills the same space as the first picture again, with the crop moved up so the tops of the players' heads show.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.56",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3856-home-picture-zoom",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: second opening picture zoomed out.",
+        "detail": "The book picture at the top of the gamer home page is shown about 15% smaller so the tops of the players' heads are in view; on wide screens it sits at the left and fades into the page on the right.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.55",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3855-home-hero-pictures",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: new opening pictures.",
+        "detail": "The two opening pictures on the gamer home page are new art with a blonde player in place of the hooded figure (Player_Scoring_a_Critical_Hit_2.png, Campaignia_Book_Payoff3.png); the share preview uses the new book picture.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.54",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3854-story-says-rememoir",
+        "kind": "change",
+        "public": false,
+        "summary": "Story brand: the product is called Rememoir.",
+        "detail": "Under the Story brand, the gift, sign-in, redeem and Library pages and the app say Rememoir where they said Campaignia, and show the name in letters in place of the Campaignia logo. Addresses and people's own words are untouched; Campaignia is unchanged. Emails come later.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.53",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3853-memories-tbds",
+        "kind": "change",
+        "public": false,
+        "summary": "Memories page: last TBDs filled.",
+        "detail": "More Product Details is shown with the book details (size, bindings, interior, paper, cover, printer, price, delivery, PDF), and the two FAQ answers about kids photos and AI training are written.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.52",
     "staged_on": "2026-12-02",
     "entries": [
