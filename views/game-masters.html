@@ -85,11 +85,8 @@
     .gm-hero-pics .gm-pic img{object-position:50% 30%;}
     .gm-hero-pics .gm-pic.b{opacity:0;}
     .gm-hero.second .gm-hero-pics .gm-pic.b{opacity:1;}
-    /* v3.8.56 (Ian): the second picture zoomed out 15% so the tops of their heads show; it sits at the left and its right edge fades into the page */
-    @media (min-width:901px) and (prefers-reduced-motion: no-preference){
-      .gm-hero-pics .gm-pic.b{background:var(--page-bg);}
-      .gm-hero-pics .gm-pic.b img{width:85%;align-self:flex-start;object-position:50% 8%;-webkit-mask-image:linear-gradient(to right,#000 78%,transparent);mask-image:linear-gradient(to right,#000 78%,transparent);}
-    }
+    /* v3.8.57 (Ian): the second picture stays the same size as the first; its crop sits higher so the tops of their heads show (replaces the v3.8.56 zoom-out) */
+    .gm-hero-pics .gm-pic.b img{object-position:50% 8%;}
     .gm-hero-pics::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,transparent 60%,var(--page-bg));pointer-events:none;}
     .gm-hero-text{display:flex;flex-direction:column;justify-content:center;padding:40px 56px;position:relative;}
     /* v3.8.08: the big line rides the scroll. The first slides up out of this box, the second rises into it; everything else stays still */

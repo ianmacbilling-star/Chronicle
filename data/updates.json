@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.57",
+    "staged_on": "2026-12-02",
+    "entries": [
+      {
+        "id": "3857-home-picture-crop",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: second opening picture full size again, cropped higher.",
+        "detail": "The book picture at the top of the gamer home page fills the same space as the first picture again, with the crop moved up so the tops of the players' heads show.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.56",
     "staged_on": "2026-12-02",
     "entries": [
