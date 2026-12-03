@@ -625,7 +625,7 @@
           <img src="/images/Sliver_Pieces.png" style="width:101px;height:101px;object-fit:contain;flex-shrink:0;" alt="Silver" />
           <div class="tier-info">
             <div class="tier-name-row">SILVER</div>
-            <div class="tier-perks">3 campaigns · unlimited sessions · unlimited characters · more free tokens · more moments · more styling options · multiple versions · writing coach</div>
+            <div class="tier-perks"><span data-tg="silver:campaigns" data-unit="campaigns" data-one="campaign">3 campaigns</span> · unlimited sessions and characters · <span data-tg="silver:tokens">50</span> tokens a month · up to <span data-tg="silver:moments">15</span> moments a session · multiple versions · writing coach · recording transcription</div>
           </div>
           <div class="tier-price-tag" data-tier="silver">$15<small>per month</small></div>
           <a href="/login?signup&amp;plan=silver" class="btn-tier">GET SILVER</a>
@@ -635,7 +635,7 @@
           <img src="/images/Gold_Pieces.png" style="width:101px;height:101px;object-fit:contain;flex-shrink:0;" alt="Gold" />
           <div class="tier-info">
             <div class="tier-name-row">GOLD</div>
-            <div class="tier-perks">unlimited campaigns · unlimited sessions · unlimited characters · even more free tokens · even more moments · all the styling options, including custom art styles · multiple versions · writing coach</div>
+            <div class="tier-perks">Everything in Silver, plus <span data-tg="gold:campaigns" data-unit="campaigns" data-one="campaign">unlimited campaigns</span> · <span data-tg="gold:tokens">70</span> tokens a month · up to <span data-tg="gold:moments">18</span> moments a session · every style, including your own custom art style · Image Builder and Title Builder</div>
           </div>
           <div class="tier-price-tag" data-tier="gold">$22<small>per month</small></div>
           <a href="/login?signup&amp;plan=gold" class="btn-tier">GET GOLD</a>
@@ -756,6 +756,19 @@
         if(tk&&Number(p.tokens)>0) tk.textContent=Number(p.tokens)+' tokens';
       });
     }
+  }).catch(function(){});
+})();
+(function(){
+  // v3.8.64 (Ian, 2026-12-03): the plan cards' numbers come from the settings, the same source as Compare the Tiers,
+  // so the cards cannot drift from the plans again. An empty limit means unlimited. The typed numbers stay if this fails.
+  fetch('/api/public/tier-grid').then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.tiers) return;
+    document.querySelectorAll('[data-tg]').forEach(function(el){
+      var p=el.getAttribute('data-tg').split(':'), t=d.tiers[p[0]]; if(!t) return;
+      if(p[1]==='campaigns'){ var c=t.max_campaigns; el.textContent=(c===null||c===undefined)?('unlimited '+el.getAttribute('data-unit')):(c+' '+(Number(c)===1?el.getAttribute('data-one'):el.getAttribute('data-unit'))); }
+      else if(p[1]==='tokens'){ if(t.tokens&&Number(t.tokens.total)>0) el.textContent=String(t.tokens.total); }
+      else if(p[1]==='moments'){ if(typeof t.max_panels==='number'&&t.max_panels>0) el.textContent=String(t.max_panels); }
+    });
   }).catch(function(){});
 })();
 </script>

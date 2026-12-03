@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.64",
+    "staged_on": "2026-12-03",
+    "entries": [
+      {
+        "id": "3864-plan-cards-from-settings",
+        "kind": "change",
+        "public": false,
+        "summary": "Home and Rememoir pages: plan cards reworded, numbers from the settings.",
+        "detail": "The Silver and Gold cards now list stories or campaigns, tokens a month and moments from the plan settings (the same source as Compare the Tiers), so they match the plans. Gold reads Everything in Silver, plus. No more free tokens.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.63",
     "staged_on": "2026-12-03",
     "entries": [
