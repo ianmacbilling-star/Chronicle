@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.62",
+    "staged_on": "2026-12-03",
+    "entries": [
+      {
+        "id": "3862-lighter-home-share-pic",
+        "kind": "change",
+        "public": false,
+        "summary": "Home page: lighter pictures and a wide link-preview picture.",
+        "detail": "The three big home page pictures are JPGs (about 1.8 MB each before, about 270 KB now) and the hidden old logo no longer downloads. Links to the home page, the Library and Our Story show a new wide picture made for Discord and X, with no dice in it. Styles to Match says up to 15 narrative styles; Gen-AI is capitalised.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.61",
     "staged_on": "2026-12-03",
     "entries": [

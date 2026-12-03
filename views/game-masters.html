@@ -20,11 +20,13 @@
   <meta property="og:url" content="https://campaignia.com" />
   <meta property="og:title" content="Campaignia — Turn Your TTRPG Campaign into a Graphic Novel" />
   <meta property="og:description" content="Campaignia helps Game Masters and storytellers turn their TTRPG campaigns into graphic novels: your notes or transcript in, a real printed book out." />
-  <meta property="og:image" content="https://campaignia.com/images/Campaignia_Book_Payoff4.png" />
+  <meta property="og:image" content="https://campaignia.com/images/Campaignia_Share.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" /><!-- v3.8.62: a wide picture made for link previews (Discord, X), no dice in it -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Campaignia — Turn Your TTRPG Campaign into a Graphic Novel" />
   <meta name="twitter:description" content="Campaignia helps Game Masters and storytellers turn their TTRPG campaigns into graphic novels: your notes or transcript in, a real printed book out." />
-  <meta name="twitter:image" content="https://campaignia.com/images/Campaignia_Book_Payoff4.png" />
+  <meta name="twitter:image" content="https://campaignia.com/images/Campaignia_Share.jpg" />
   <!-- v3.8.61 -- TD-952 (Ian, 2026-12-03): what search engines and AI search read about the site: who we are, the site, and
        the FAQ below as questions and answers. KEEP THE FAQ HERE WORD FOR WORD THE SAME AS THE FAQ SECTION ON THE PAGE: Google
        ignores (or penalises) FAQ markup that does not match what a visitor sees. No plans or prices: this page is a plain file,
@@ -133,7 +135,7 @@
     .gm-facts .gm-fact{font-size:16px;}
 
     /* 3. the story: dark picture behind, light boxes in front */
-    .gm-story{background:linear-gradient(rgba(10,8,6,0.72),rgba(10,8,6,0.82)),url('/images/DM_Rolling_Dice.png') center/cover fixed;}
+    .gm-story{background:linear-gradient(rgba(10,8,6,0.72),rgba(10,8,6,0.82)),url('/images/DM_Rolling_Dice.jpg') center/cover fixed;}
     .gm-story .gm-wrap{max-width:880px;}
     .gm-box{background:#f3ead6;color:#1d140c;border-radius:12px;padding:38px 44px;margin-bottom:26px;box-shadow:0 18px 50px rgba(0,0,0,0.5);opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s;}
     .gm-box.seen{opacity:1;transform:none;}
@@ -314,7 +316,7 @@
 <!-- NAV -->
 <nav>
   <a href="/" class="nav-logo">
-    <img class="nav-logo-old" src="/images/Campaignia_Logo.png" alt="Campaignia" />
+    <img class="nav-logo-old" src="/images/Campaignia_Logo.png" alt="Campaignia" loading="lazy" /><!-- v3.8.62: hidden on Campaignia; lazy so a hidden logo (690 KB) is not downloaded -->
     <img class="nav-logo-new" src="/images/Campaignia_Wordmark_White.png" alt="Campaignia" />
     <span class="nav-logo-text">Campaignia</span>
   </a>
@@ -346,9 +348,9 @@
     <div class="gm-hero-sticky">
       <div class="gm-hero-pics">
         <!-- Riley: everyone at the table having fun, imagining the adventure above them (this is today's art until that one is made) -->
-        <div class="gm-pic has-img a"><img src="/images/Player_Scoring_a_Critical_Hit_3.png" alt="Players cheering around a game table as the dice land"></div>
+        <div class="gm-pic has-img a"><img src="/images/Player_Scoring_a_Critical_Hit_3.jpg" alt="Players cheering around a game table as the dice land"></div>
         <!-- Riley: one of the players reading the book alone with a smile, imagining the same scene above them (today's art until then) -->
-        <div class="gm-pic has-img b"><img src="/images/Campaignia_Book_Payoff4.png" alt="Players reading their campaign as a printed Campaignia book"></div>
+        <div class="gm-pic has-img b"><img src="/images/Campaignia_Book_Payoff4.jpg" alt="Players reading their campaign as a printed Campaignia book"></div>
       </div>
       <div class="gm-hero-text">
         <div class="gm-hero-lines">
@@ -539,9 +541,9 @@
   <div class="gm-wrap">
     <div class="gm-center"><div class="gm-eyebrow">Your Arsenal</div><h2 class="gm-h2">Campaignia Gives You Complete Control</h2></div>
     <div class="gm-feats">
-      <div class="gm-feat"><h3>Human-Centered</h3><p>Campaignia uses pre-trained AI Models that do not train on user data, with controls to limit gen-ai output.</p></div><!-- v3.8.31 Ian, from Riley -->
+      <div class="gm-feat"><h3>Human-Centered</h3><p>Campaignia uses pre-trained AI Models that do not train on user data, with controls to limit Gen-AI output.</p><!-- v3.8.62 Ian: capitals only --></div><!-- v3.8.31 Ian, from Riley -->
       <div class="gm-feat"><h3>Image Generation</h3><p><!-- key moments, not every panel -->Bring the key moments to life with illustrations. You control the prompts, you control the scenes. <a href="/library?genre=fantasy,thriller,scifi,horror,mystery" style="color:var(--accent);text-decoration:underline;">See what others have made</a></p></div><!-- v3.7.77 gallery link -->
-      <div class="gm-feat"><h3>Styles to Match</h3><p>Pick from 11 art styles and 11 narrative styles to match the feel of your campaign, or build a custom art style all your own.</p><!-- all your own --></div><!-- v3.7.76 custom art styles -->
+      <div class="gm-feat"><h3>Styles to Match</h3><p>Pick from 11 art styles and up to 15 narrative styles to match the feel of your campaign, or build a custom art style all your own.</p><!-- all your own --></div><!-- v3.7.76 custom art styles -->
       <div class="gm-feat"><h3>Built-in Structure</h3><p>Storyboards take you from the opening scene, through every twist, to the closing chapter.</p></div>
       <div class="gm-feat"><h3>Point of View</h3><p>Tinker with narrative styles, lengths and points of view until the story reads the way your table remembers it.</p></div>
       <div class="gm-feat"><h3>Narrative Prose</h3><p>Campaignia turns chaotic session notes into prose that reads like a real novel.</p></div>
@@ -706,7 +708,7 @@
 <!-- FOOTER -->
 <footer>
   <div class="footer-top">
-    <div class="footer-logo"><img class="footer-logo-old" src="/images/Campaignia_Logo.png" alt="Campaignia" /><img class="footer-logo-new" src="/images/Campaignia_Wordmark_White.png" alt="Campaignia" /></div>
+    <div class="footer-logo"><img class="footer-logo-old" src="/images/Campaignia_Logo.png" alt="Campaignia" loading="lazy" /><img class="footer-logo-new" src="/images/Campaignia_Wordmark_White.png" alt="Campaignia" /></div>
     <div class="footer-links">
       <a href="/login" class="footer-link">Sign In</a>
       <a href="/library?genre=fantasy,thriller,scifi,horror,mystery" class="footer-link">Public Library</a>
