@@ -342,7 +342,8 @@ app.get('/fonts/:file', function (req, res) {
 // which would otherwise hand out public/index.html for /.
 function homeFile(req) {
   // v3.8.04: the Story brand's home is the Memories page, not the old Campaignia home in the Story look (Ian, 2026-11-23).
-  if (req.brand && req.brand !== 'campaignia') return path.join(__dirname, 'views', 'memories.html');
+  var BR = require('./services/brands').BRANDS;   // v3.8.71: only a brand whose home is the Memories page (Rememoir); the look-only Campaignia options keep this page
+  if (req.brand && BR[req.brand] && BR[req.brand].home === 'memories') return path.join(__dirname, 'views', 'memories.html');
   return path.join(__dirname, 'views', 'game-masters.html');
 }
 app.get(['/', '/index.html'], function (req, res) {

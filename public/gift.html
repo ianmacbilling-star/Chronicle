@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="/images/Campaignia_Tab_Icon.png" />
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">
-<script>/* v3.4.69 -- the page's brand (services/brands.js). The server names it in the cmp_brand cookie, and never for Campaignia; any other brand's theme sheet is laid over Campaignia's here, before the first paint, and the toolbar takes its page color. */(function(){var m=document.cookie.match(/(?:^|;\s*)cmp_brand=([a-z0-9-]+)/);if(!m||m[1]==='campaignia')return;document.write('<link rel="stylesheet" href="/css/themes/'+m[1]+'.css">');document.documentElement.setAttribute('data-brand',m[1]);document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('meta[name="theme-color"]'),c=getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim();if(t&&c)t.setAttribute('content',c);});})();</script>
+<script>/* v3.4.69 -- the page's brand (services/brands.js). The server names it in the cmp_brand cookie, and never for Campaignia; any other brand's theme sheet is laid over Campaignia's here, before the first paint, and the toolbar takes its page color. */(function(){var m=document.cookie.match(/(?:^|;\s*)cmp_brand=([a-z0-9-]+)/);if(!m||m[1]==='campaignia')return;document.write('<link rel="stylesheet" href="/css/themes/'+m[1]+'.css">');document.documentElement.setAttribute(/^campaignia\d/.test(m[1])?'data-look':'data-brand',m[1]);/* v3.8.71: a look-only Campaignia option keeps every Campaignia rule */document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('meta[name="theme-color"]'),c=getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim();if(t&&c)t.setAttribute('content',c);});})();</script>
 <!-- v3.1.46 -- TD-934 step 2. THE GIFT PAGE. Spec: claude/GIFT_CERTIFICATES_SPEC.md section 3.
      Every price and every rule is the server's: this page reads /api/gifts/catalog and posts to
      /api/gifts/checkout, which re-reads the catalog by id and refuses anything it does not like. -->
@@ -21,10 +21,10 @@
   .box { position: relative; z-index: 1; background: rgba(var(--panel-rgb),0.94); border: 1px solid rgba(var(--accent-rgb),0.25); border-radius: 16px;
     padding: 30px; width: 100%; max-width: 620px; box-sizing: border-box; box-shadow: 0 8px 40px rgba(0,0,0,0.6); color: var(--accent-pale); align-self: flex-start; }
   .logo { display: block; height: 64px; margin: 0 auto 14px; }
-  h1 { font-family: 'Cinzel', Georgia, serif; font-size: 22px; font-weight: 400; color: var(--accent); text-align: center; letter-spacing: 1px; margin: 0 0 6px; }
+  h1 { font-family: var(--cmp-display, 'Cinzel', Georgia, serif); font-size: 22px; font-weight: 400; color: var(--accent); text-align: center; letter-spacing: 1px; margin: 0 0 6px; }
   .sub { font-size: 14px; color: rgba(var(--accent-pale-rgb),0.75); text-align: center; margin: 0 0 22px; line-height: 1.5; }
   .divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb),0.3), transparent); margin: 22px 0; }
-  h2 { font-family: 'Cinzel', Georgia, serif; font-size: 14px; font-weight: 400; color: var(--accent); letter-spacing: 1px; margin: 0 0 12px; }
+  h2 { font-family: var(--cmp-display, 'Cinzel', Georgia, serif); font-size: 14px; font-weight: 400; color: var(--accent); letter-spacing: 1px; margin: 0 0 12px; }
   .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
   .item { position: relative; border: 1px solid rgba(var(--accent-rgb),0.28); border-radius: 10px; padding: 12px; cursor: pointer; background: rgba(255,255,255,0.02); }
   .item input { position: absolute; opacity: 0; pointer-events: none; }
@@ -33,7 +33,7 @@
   .item-kicker { font-size: 11px; letter-spacing: 1px; color: rgba(var(--accent-rgb),0.75); text-transform: uppercase; }
   .item-name { font-size: 15px; color: var(--on-panel); margin: 4px 0 2px; }
   .item-detail { font-size: 12px; color: rgba(var(--accent-pale-rgb),0.7); }
-  .item-price { font-family: 'Cinzel', Georgia, serif; font-size: 18px; color: var(--accent); margin-top: 6px; }
+  .item-price { font-family: var(--cmp-display, 'Cinzel', Georgia, serif); font-size: 18px; color: var(--accent); margin-top: 6px; }
   /* v3.1.54 -- brighter field labels (Ian: "brighten up the Name, email and message labels"); same cream as the Send it now choices. */
   label.f { display: block; font-size: 14px; color: var(--accent-pale); margin: 12px 0 5px; }
   .in { width: 100%; box-sizing: border-box; background: rgba(255,255,255,0.05); border: 1px solid rgba(var(--accent-rgb),0.2); color: var(--accent-pale); border-radius: 8px; padding: 10px 12px; font-size: 15px; font-family: inherit; }
@@ -45,7 +45,7 @@
   .when label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
   .note { font-size: 13px; line-height: 1.6; color: rgba(var(--accent-pale-rgb),0.75); margin: 10px 0 0; }
   .btn-go { display: block; width: 100%; margin-top: 18px; background: var(--accent); color: var(--surface-ink-text); border: 1px solid var(--accent); border-radius: 8px; padding: 13px;
-    font-family: 'Cinzel', Georgia, serif; font-size: 14px; letter-spacing: 1px; cursor: pointer; white-space: normal; }
+    font-family: var(--cmp-display, 'Cinzel', Georgia, serif); font-size: 14px; letter-spacing: 1px; cursor: pointer; white-space: normal; }
   .btn-go:hover { background: var(--highlight-fill); } .btn-go[disabled] { opacity: 0.6; cursor: default; }
   .err { background: rgba(var(--danger-rgb),0.3); border: 1px solid rgba(var(--error-light-line-rgb),0.4); color: var(--error-light); padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-top: 14px; line-height: 1.5; }
   .ok { background: rgba(var(--accent-rgb),0.12); border: 1px solid rgba(var(--accent-rgb),0.45); color: var(--on-panel); padding: 16px; border-radius: 10px; font-size: 15px; line-height: 1.6; }
@@ -53,7 +53,7 @@
   .sub a { color: var(--accent); } /* v3.1.55 -- the Back to Campaignia link beside Want to send another? */
   .hidden { display: none !important; }
   /* v3.7.25 -- a Back button at the top of the box (Ian, 2026-11-19); it goes where the Back link at the bottom goes. */
-  .back-btn { position: absolute; top: 18px; left: 20px; z-index: 2; font-family: 'Cinzel', Georgia, serif; font-size: 13px; letter-spacing: 1px; color: var(--accent); text-decoration: none; border: 1px solid rgba(var(--accent-rgb),0.45); border-radius: 999px; padding: 6px 14px; }
+  .back-btn { position: absolute; top: 18px; left: 20px; z-index: 2; font-family: var(--cmp-display, 'Cinzel', Georgia, serif); font-size: 13px; letter-spacing: 1px; color: var(--accent); text-decoration: none; border: 1px solid rgba(var(--accent-rgb),0.45); border-radius: 999px; padding: 6px 14px; }
   .back-btn:hover { background: rgba(var(--accent-rgb),0.12); }
   @media (max-width: 520px) { .box { padding: 22px 18px; } .two { grid-template-columns: 1fr; } }
   /* v3.7.24 -- THE STORY LOOK (Ian, 2026-11-19: the gift page matches the brand's style sheet). Only under the Story
@@ -91,7 +91,7 @@
 /* v3.7.58 -- THE GIFT PAGE IN THE NEW STYLE (Ian, 2026-11-22): Campaignia only (html:not([data-brand])); the Story
    brand keeps its own look above. The lettering, the gold outline Back button and the red button to pay, as on the
    new Game Masters page. */
-html:not([data-brand]) .box{border-radius:14px;border-color:rgba(var(--accent-rgb),0.35);padding:38px 34px;font-family:'Crimson Text',Georgia,serif;font-size:17px;}
+html:not([data-brand]) .box{border-radius:14px;border-color:rgba(var(--accent-rgb),0.35);padding:38px 34px;font-family:var(--cmp-body,'Crimson Text',Georgia,serif);font-size:17px;}
 html:not([data-brand]) label.f,html:not([data-brand]) .when{font-size:16px;}
 html:not([data-brand]) .note,html:not([data-brand]) .item-detail{font-size:15px;}
 html:not([data-brand]) h1{font-weight:700;font-size:clamp(24px,3.4vw,32px);letter-spacing:0.02em;color:var(--accent-bright);line-height:1.15;margin-bottom:10px;}
@@ -99,8 +99,8 @@ html:not([data-brand]) .sub{font-size:18px;}
 html:not([data-brand]) h2{font-weight:700;font-size:13px;letter-spacing:0.16em;text-transform:uppercase;}
 html:not([data-brand]) .item{border-radius:12px;background:var(--page-bg);border-color:rgba(var(--accent-rgb),0.35);padding:14px;}
 html:not([data-brand]) .item.sel{border-color:var(--accent-bright);background:rgba(var(--accent-rgb),0.1);box-shadow:0 0 0 1px var(--accent-bright) inset;}
-html:not([data-brand]) .item-kicker{font-family:'Cinzel',Georgia,serif;font-weight:700;letter-spacing:0.14em;color:var(--accent);}
-html:not([data-brand]) .item-name{font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:16px;}
+html:not([data-brand]) .item-kicker{font-family:var(--cmp-display,'Cinzel',Georgia,serif);font-weight:700;letter-spacing:0.14em;color:var(--accent);}
+html:not([data-brand]) .item-name{font-family:var(--cmp-display,'Cinzel',Georgia,serif);font-weight:700;font-size:16px;}
 html:not([data-brand]) .item-price{font-weight:700;font-size:22px;color:#ffffff;}
 html:not([data-brand]) .in{border-radius:6px;}
 html:not([data-brand]) .btn-go{background:var(--button-cta);border:2px solid var(--button-cta);color:#ffffff;border-radius:6px;font-weight:700;font-size:16px;letter-spacing:0.1em;padding:16px;box-shadow:0 6px 20px rgba(192,57,43,0.35);transition:transform .15s,box-shadow .15s;}

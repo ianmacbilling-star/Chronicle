@@ -27,7 +27,12 @@
 
 const BRANDS = {
   campaignia: { key: 'campaignia', name: 'Campaignia', live: true, hosts: ['campaignia.com', 'www.campaignia.com'], landing: ['/', '/game-masters'], sheet: '/css/themes/campaignia.css' },
-  brand2:     { key: 'brand2',     name: 'Rememoir',   live: true,  hosts: ['rememoir.com', 'www.rememoir.com'],     landing: ['/story', '/memories', '/rememoir'], sheet: '/css/themes/brand2.css' }   // v3.6.64: /memories, the new Story page (TD-1158)
+  brand2:     { key: 'brand2',     name: 'Rememoir',   live: true,  hosts: ['rememoir.com', 'www.rememoir.com'],     landing: ['/story', '/memories', '/rememoir'], sheet: '/css/themes/brand2.css', home: 'memories' },   // v3.8.71: home = the page / serves on this brand
+  // v3.8.71 -- TRIAL LOOKS FOR CAMPAIGNIA (Ian, 2026-12-04: Wade's two brand options, picked like a brand). lookOnly: everything is Campaignia
+  // (words, logos, home page, emails, Library shelf) except the colours and fonts in the brand's sheet. Pages lay the sheet over
+  // campaignia.css but do not set data-brand (keys starting campaignia + a digit), so every Campaignia-only rule still applies.
+  campaignia2: { key: 'campaignia2', name: 'Campaignia Option 2', live: false, lookOnly: true, hosts: [], landing: [], sheet: '/css/themes/campaignia2.css' },
+  campaignia3: { key: 'campaignia3', name: 'Campaignia Option 3', live: false, lookOnly: true, hosts: [], landing: [], sheet: '/css/themes/campaignia3.css' }   // v3.6.64: /memories, the new Story page (TD-1158)
 };
 const DEFAULT_BRAND = 'campaignia';
 const PROD_HOSTS = ['campaignia.com', 'www.campaignia.com', 'rememoir.com', 'www.rememoir.com'];   // v3.8.65: Rememoir's own address (Ian, 2026-12-04)   // the same list as server.js PROD_HOSTS
@@ -200,7 +205,7 @@ async function emailBrand(getDb, to) {
   var db = await getDb();
   var u = await db.prepare('SELECT home_brand FROM users WHERE LOWER(email) = LOWER(?)').get(to.trim());
   var k = (u && allowed(u.home_brand, prod)) ? u.home_brand : defaultFor(prod);   // v3.4.85: a brand switched off falls back to the default
-  return (k !== DEFAULT_BRAND) ? k : null;   // v3.4.82: words (if the brand has them) and look
+  return (k !== DEFAULT_BRAND && !BRANDS[k].lookOnly) ? k : null;   // v3.4.82: words (if the brand has them) and look; v3.8.71: a look-only brand gets Campaignia's emails
 }
 // v3.4.82 -- TD-1105. THE LOOK OF AN EMAIL for an account on another brand (Ian, 2026-11-06: option B). Emails are
 // built with Campaignia's colors (routes/email.js reads them through services/themeColors.js); for another brand

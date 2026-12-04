@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.71",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3871-campaignia-option-looks",
+        "kind": "change",
+        "public": false,
+        "summary": "Two trial looks for Campaignia: Option 2 and Option 3.",
+        "detail": "Wade's two brand guides as brands you pick on My Account (Brand Theme) or ?brand=campaignia2 / campaignia3 on staging: Option 2 black, orange buttons, yellow lines, Cormorant Unicase and Simonetta; Option 3 burgundy, amber lines, parchment text, Grenze and Crimson Pro. Only colours and fonts change; logos, words, home page and emails stay Campaignia. Off on production unless ticked on the Dashboard.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.70",
     "staged_on": "2026-12-04",
     "entries": [
