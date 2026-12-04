@@ -23,6 +23,8 @@
   // Campaignia becomes this name on screen, in titles and tooltips; web and email addresses (campaignia.com) are left alone,
   // and so is anything in KEEP. The Campaignia logo pictures become the name in letters (doLogo below).
   var NAMES = { brand2: 'Rememoir' };
+  // v3.8.66 -- the brand's stand-in logo in letters (Ian, 2026-12-04: Rememoir in caps, RE in terracotta, until Wade's logo).
+  var MARKS = { brand2: { html: '<span class="re">Re</span>memoir', solo: '<span class="re">R</span>', css: "@font-face{font-family:'RememoirLogo';src:url('/fonts/brand2/rememoir-logo.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;}html[data-brand] .rm-mark{font-family:'RememoirLogo','Cormorant Garamond',Georgia,serif;font-weight:600;text-transform:uppercase;letter-spacing:0.28em;margin-right:-0.28em;position:relative;display:inline-block;line-height:1.15;padding-bottom:0.24em;white-space:nowrap;}html[data-brand] .rm-mark::after{content:'';position:absolute;left:calc(50% - 0.14em);bottom:0;width:1.3em;height:1px;background:#b0603c;transform:translateX(-50%);}html[data-brand] .rm-mark .re{color:#b0603c;}html[data-brand] .rm-mark.solo{margin-right:0;letter-spacing:0;padding-bottom:0;}html[data-brand] .rm-mark.solo::after{display:none;}html[data-brand] .rm-mark *{font-family:inherit;}html[data-brand] .rm-mark{color:#111111;text-shadow:none;}" } };
 
   var brand = null;
   try { var m = document.cookie.match(/(?:^|;\s*)cmp_brand=([^;]+)/); brand = m ? decodeURIComponent(m[1]) : null; } catch (e) { brand = null; }
@@ -94,17 +96,23 @@
   }
   // v3.8.54 -- a Campaignia logo picture that is showing becomes the brand's name in letters (the mark alone, its first letter).
   var LOGO = /\/images\/Campaignia_(Logo|Wordmark_White|Wordmark|Mark_White)\.png/;
+  function markCss() {
+    var mk = brand && Object.prototype.hasOwnProperty.call(MARKS, brand) ? MARKS[brand] : null; if (!mk) return false;
+    if (!document.getElementById('rm-mark-css')) { var st = document.createElement('style'); st.id = 'rm-mark-css'; st.textContent = mk.css; (document.head || document.documentElement).appendChild(st); }
+    return true;
+  }
   function doLogo(img) {
     if (!NAME || img.getAttribute('data-rm') || !LOGO.test(img.getAttribute('src') || '')) return;
     img.setAttribute('data-rm', '1');
     var cs = getComputedStyle(img); if (cs.display === 'none' || cs.visibility === 'hidden') return;
-    if (img.parentNode && img.parentNode.querySelector('[class*="logo-text"],[class*="logo-name"],[class*="logo-label"]')) { img.style.display = 'none'; return; }   // the name is already written beside it
+    var lbl = img.parentNode && img.parentNode.querySelector('[class*="logo-text"],[class*="logo-name"],[class*="logo-label"]');
+    if (lbl) { img.style.display = 'none'; if (markCss()) { lbl.innerHTML = '<span class="rm-mark" data-no-words>' + MARKS[brand].html + '</span>'; } return; }   // the name is already written beside it: write it as the logo
     var h = parseFloat(cs.height) || img.height || 32, mark = /Mark_White/.test(img.getAttribute('src')), blk = cs.display === 'block';
     var s = document.createElement('span'); s.className = 'rm-wordmark'; s.setAttribute('data-no-words', '');
-    s.textContent = mark ? NAME.charAt(0) : NAME;
-    s.style.cssText = 'display:' + (blk ? 'block' : 'inline-block') + ';font-family:var(--font-display,Manrope,"Helvetica Neue",Arial,sans-serif);' +
-      'font-weight:600;letter-spacing:-0.01em;line-height:1.1;white-space:nowrap;color:inherit;text-align:center;vertical-align:middle;' +
-      'font-size:' + Math.max(18, Math.min(34, Math.round(h * (mark ? 0.8 : 0.6)))) + 'px;margin:' + (blk ? cs.marginTop + ' auto ' + cs.marginBottom : cs.margin) + ';';
+    if (markCss()) { s.className += ' rm-mark' + (mark ? ' solo' : ''); s.innerHTML = mark ? MARKS[brand].solo : MARKS[brand].html; } else s.textContent = mark ? NAME.charAt(0) : NAME;
+    s.style.cssText = 'display:' + (blk ? 'block' : 'inline-block') + ';' + (MARKS[brand] ? '' : 'font-family:var(--font-display,Manrope,"Helvetica Neue",Arial,sans-serif);') +
+      (MARKS[brand] ? '' : 'font-weight:600;letter-spacing:-0.01em;line-height:1.1;') + 'white-space:nowrap;color:inherit;text-align:center;vertical-align:middle;' +
+      'font-size:' + Math.max(16, Math.min(30, Math.round(h * (mark ? 0.8 : (MARKS[brand] ? 0.5 : 0.6))))) + 'px;margin:' + (blk ? cs.marginTop + ' auto ' + cs.marginBottom : cs.margin) + ';';
     img.style.display = 'none'; img.parentNode.insertBefore(s, img.nextSibling);
   }
   function walk(root) {

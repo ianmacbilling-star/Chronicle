@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.66",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3866-rememoir-wordmark",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir: a stand-in logo in letters.",
+        "detail": "REMEMOIR in widely spaced Cormorant Garamond capitals, RE and a thin rule in terracotta, in the Memories page header and brand line and where the Campaignia logo was on the Rememoir sign-in, gift, redeem, Library and app pages. Until the real logo.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.65",
     "staged_on": "2026-12-04",
     "entries": [
