@@ -1,5 +1,33 @@
 [
   {
+    "version": "3.8.68",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3868-memories-anchor-links",
+        "kind": "fix",
+        "public": false,
+        "summary": "Rememoir page: See Plans and the menu links land on their section.",
+        "detail": "The page grew as lazy pictures loaded during the smooth scroll, so links stopped short. They now check again once the scroll settles and finish, below the sticky top bar.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.67",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3867-rememoir-logo-cache",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir logo: centred on sign-in, and the new script actually loads.",
+        "detail": "The Rememoir pages loaded brand-words.js under the v3.8.54 address, so browsers kept the old copy and showed the plain name. The address now carries 3.8.67. The logo is centred when it has a line of its own (sign-in).",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.66",
     "staged_on": "2026-12-04",
     "entries": [

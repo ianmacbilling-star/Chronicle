@@ -106,7 +106,7 @@
     img.setAttribute('data-rm', '1');
     var cs = getComputedStyle(img); if (cs.display === 'none' || cs.visibility === 'hidden') return;
     var lbl = img.parentNode && img.parentNode.querySelector('[class*="logo-text"],[class*="logo-name"],[class*="logo-label"]');
-    if (lbl) { img.style.display = 'none'; if (markCss()) { lbl.innerHTML = '<span class="rm-mark" data-no-words>' + MARKS[brand].html + '</span>'; } return; }   // the name is already written beside it: write it as the logo
+    if (lbl) { img.style.display = 'none'; if (markCss()) { lbl.innerHTML = '<span class="rm-mark" data-no-words>' + MARKS[brand].html + '</span>'; if (getComputedStyle(lbl).display === 'block') lbl.style.textAlign = 'center'; } return; }   // v3.8.67: a label on its own line (sign-in) is centred   // the name is already written beside it: write it as the logo
     var h = parseFloat(cs.height) || img.height || 32, mark = /Mark_White/.test(img.getAttribute('src')), blk = cs.display === 'block';
     var s = document.createElement('span'); s.className = 'rm-wordmark'; s.setAttribute('data-no-words', '');
     if (markCss()) { s.className += ' rm-mark' + (mark ? ' solo' : ''); s.innerHTML = mark ? MARKS[brand].solo : MARKS[brand].html; } else s.textContent = mark ? NAME.charAt(0) : NAME;
