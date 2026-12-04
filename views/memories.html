@@ -730,5 +730,21 @@ function memCloseNav(){document.getElementById('mobileMenu').classList.remove('o
   });
 })();
 </script>
+<script>
+// v3.8.68 -- IN-PAGE LINKS LAND WHERE THEY POINT (Ian, 2026-12-04: "when i hit the see plans... it doesn't take me to the plans").
+// The pictures between a button and its section load lazily, so the page grows while it smooth-scrolls and the browser stops
+// short of the section. After the scroll settles, check again and finish, allowing for the sticky top bar.
+(function(){
+  function bar(){var n=document.querySelector('nav.top');return n?n.getBoundingClientRect().height:0;}
+  function go(el,smooth){var y=el.getBoundingClientRect().top+window.pageYOffset-bar()-8;window.scrollTo({top:y,behavior:smooth?'smooth':'auto'});}
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;
+    var id=a.getAttribute('href').slice(1);if(!id)return;var el=document.getElementById(id);if(!el)return;
+    e.preventDefault();if(history.replaceState)history.replaceState(null,'','#'+id);
+    go(el,true);
+    [700,1400,2200].forEach(function(t){setTimeout(function(){if(Math.abs(el.getBoundingClientRect().top-bar()-8)>24)go(el,false);},t);});
+  });
+})();
+</script>
 </body>
 </html>
