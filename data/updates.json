@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.72",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3872-option2-heading-size",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia Option 2: headings one size bigger.",
+        "detail": "Cormorant Unicase is drawn at 118% wherever Option 2 uses it, to match the size of Cinzel.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.71",
     "staged_on": "2026-12-04",
     "entries": [
