@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.69",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3869-campaignia-option-2-colours",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia: trying Wade's Option 2 colours and fonts.",
+        "detail": "Film black, Darkroom Yellow lines and titles, Darkroom Orange buttons, Metal Gray; headings in Cormorant Unicase, text in Simonetta (Google Fonts served from our site). Tavern background kept; logo unchanged for now. The previous gold look is restored by undo_v3_8_69.sh.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.68",
     "staged_on": "2026-12-04",
     "entries": [

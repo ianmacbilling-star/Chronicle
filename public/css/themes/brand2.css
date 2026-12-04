@@ -325,3 +325,5 @@ html[data-brand="brand2"] .moment-options .moment-prom-select{background:#ffffff
 html[data-brand="brand2"] .moment-options .review-cast-badge{background:rgba(122,140,184,0.18);color:#243663;}
 html[data-brand="brand2"] .moment-options .review-cast-badge.is-custom{background:#e5e6e1;color:#111111;}
 html[data-brand="brand2"] .moment-options .moment-opts-hint,html[data-brand="brand2"] .moment-options .moment-opts-note,html[data-brand="brand2"] .moment-options .moment-opts-loading,html[data-brand="brand2"] .moment-options .review-none{color:#55564f;}
+/* v3.8.69 -- Campaignia's own heading and text names (sign-in, Library, gift, redeem) stay Cinzel and Crimson Text on this brand, as before. */
+:root{--cmp-display:'Cinzel',Georgia,serif;--cmp-body:'Crimson Text',Georgia,serif;}
