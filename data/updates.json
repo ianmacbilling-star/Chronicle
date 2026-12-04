@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.70",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3870-undo-3-8-69",
+        "kind": "change",
+        "public": false,
+        "summary": "Undo of v3.8.69.",
+        "detail": "Campaignia goes back to its gold look and Cinzel and Crimson Text.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.69",
     "staged_on": "2026-12-04",
     "entries": [
