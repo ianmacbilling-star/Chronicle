@@ -27,10 +27,10 @@
 
 const BRANDS = {
   campaignia: { key: 'campaignia', name: 'Campaignia', live: true, hosts: ['campaignia.com', 'www.campaignia.com'], landing: ['/', '/game-masters'], sheet: '/css/themes/campaignia.css' },
-  brand2:     { key: 'brand2',     name: 'Rememoir',   live: false, hosts: [],                                       landing: ['/story', '/memories'], sheet: '/css/themes/brand2.css' }   // v3.6.64: /memories, the new Story page (TD-1158)
+  brand2:     { key: 'brand2',     name: 'Rememoir',   live: true,  hosts: ['rememoir.com', 'www.rememoir.com'],     landing: ['/story', '/memories', '/rememoir'], sheet: '/css/themes/brand2.css' }   // v3.6.64: /memories, the new Story page (TD-1158)
 };
 const DEFAULT_BRAND = 'campaignia';
-const PROD_HOSTS = ['campaignia.com', 'www.campaignia.com'];   // the same list as server.js PROD_HOSTS
+const PROD_HOSTS = ['campaignia.com', 'www.campaignia.com', 'rememoir.com', 'www.rememoir.com'];   // v3.8.65: Rememoir's own address (Ian, 2026-12-04)   // the same list as server.js PROD_HOSTS
 
 const COOKIE_BRAND = 'cmp_brand';          // what this page should show (read by the page)
 const COOKIE_SWITCH = 'cmp_brand_switch';  // the staging switch
@@ -336,6 +336,13 @@ function middleware(getDb) {
   };
 }
 
-module.exports = { BRANDS: BRANDS, DEFAULT_BRAND: DEFAULT_BRAND, isKnown: isKnown, isProdHost: isProdHost, pick: pick, forSignup: forSignup, isPagePath: isPagePath, landingBrand: landingBrand, middleware: middleware, choicesFor: choicesFor, canChoose: canChoose,
+// v3.8.65 -- WHERE STRIPE SENDS A BUYER BACK (Ian, 2026-12-04: rememoir.com is the Rememoir site). Sign-ins do not cross
+// domains, so a buyer on another brand's own address must come back to that address, or they land signed out. On any other
+// address (campaignia.com, staging, Railway) it is exactly what it was: the PUBLIC_BASE_URL setting.
+function returnBase(req, fallback) {
+  var h = String((req && req.hostname) || '').toLowerCase(); var b = hostBrand(h);
+  return (b && b !== DEFAULT_BRAND) ? 'https://' + h : fallback;
+}
+module.exports = { returnBase: returnBase, BRANDS: BRANDS, DEFAULT_BRAND: DEFAULT_BRAND, isKnown: isKnown, isProdHost: isProdHost, pick: pick, forSignup: forSignup, isPagePath: isPagePath, landingBrand: landingBrand, middleware: middleware, choicesFor: choicesFor, canChoose: canChoose,
   WORDS: WORDS, wordsOn: wordsOn, keep: keep, stripKeep: stripKeep, swapText: swapText, swapHtml: swapHtml, emailBrand: emailBrand, helpWordsLine: helpWordsLine, emailLook: emailLook,
   SETTING_KEY: SETTING_KEY, enabledList: enabledList, defaultFor: defaultFor, loadEnabled: loadEnabled, saveEnabled: saveEnabled, adminView: adminView };   // v3.4.85

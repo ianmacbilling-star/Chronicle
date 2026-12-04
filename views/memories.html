@@ -495,8 +495,8 @@
     <div class="p-group"><b>IN IT FOR THE LONG HAUL? SUBSCRIBE.</b><span>Tokens every month, at the best per-token price we offer.</span></div>
     <div class="p-grid">
       <!-- v3.8.11 -- THE TIER SHUFFLE (Ian, 2026-11-24): Silver holds what Gold held, Gold what Platinum held, Platinum is Coming Soon. -->
-      <div class="p-card"><img src="/images/Sliver_Pieces.png" alt=""><div class="t">Silver</div><div class="price" data-tier="silver">$15<small>per month</small></div><div class="perks">3 stories &middot; unlimited chapters &middot; unlimited characters &middot; more free tokens &middot; more moments &middot; more styling options &middot; multiple versions &middot; writing coach</div><a href="/login?signup&amp;plan=silver" class="btn">Get Silver</a></div>
-      <div class="p-card"><img src="/images/Gold_Pieces.png" alt=""><div class="t">Gold</div><div class="price" data-tier="gold">$22<small>per month</small></div><div class="perks">unlimited stories &middot; unlimited chapters &middot; unlimited characters &middot; even more free tokens &middot; even more moments &middot; all the styling options, including custom art styles &middot; multiple versions &middot; writing coach</div><a href="/login?signup&amp;plan=gold" class="btn">Get Gold</a></div>
+      <div class="p-card"><img src="/images/Sliver_Pieces.png" alt=""><div class="t">Silver</div><div class="price" data-tier="silver">$15<small>per month</small></div><div class="perks"><span data-tg="silver:campaigns" data-unit="stories" data-one="story">3 stories</span> &middot; unlimited chapters and characters &middot; <span data-tg="silver:tokens">50</span> tokens a month &middot; up to <span data-tg="silver:moments">15</span> moments a chapter &middot; multiple versions &middot; writing coach &middot; recording transcription</div><a href="/login?signup&amp;plan=silver" class="btn">Get Silver</a></div>
+      <div class="p-card"><img src="/images/Gold_Pieces.png" alt=""><div class="t">Gold</div><div class="price" data-tier="gold">$22<small>per month</small></div><div class="perks">Everything in Silver, plus <span data-tg="gold:campaigns" data-unit="stories" data-one="story">unlimited stories</span> &middot; <span data-tg="gold:tokens">70</span> tokens a month &middot; up to <span data-tg="gold:moments">18</span> moments a chapter &middot; every style, including your own custom art style &middot; Image Builder and Title Builder</div><a href="/login?signup&amp;plan=gold" class="btn">Get Gold</a></div>
       <div class="p-card"><img src="/images/Platinum_Pieces.png" alt=""><div class="t">Platinum</div><div class="price">Coming soon</div><div class="perks">everything in Gold, plus Animation</div><span class="btn" aria-disabled="true" style="opacity:0.55;cursor:default;pointer-events:none;">Coming Soon</span></div>
     </div>
 
@@ -662,6 +662,19 @@ function memCloseNav(){document.getElementById('mobileMenu').classList.remove('o
   f.forEach(function(x){io.observe(x);});
 })();
 
+(function(){
+  // v3.8.64 (Ian, 2026-12-03): the plan cards' numbers come from the settings, the same source as Compare the Tiers,
+  // so the cards cannot drift from the plans again. An empty limit means unlimited. The typed numbers stay if this fails.
+  fetch('/api/public/tier-grid').then(function(r){return r.json();}).then(function(d){
+    if(!d||!d.tiers) return;
+    document.querySelectorAll('[data-tg]').forEach(function(el){
+      var p=el.getAttribute('data-tg').split(':'), t=d.tiers[p[0]]; if(!t) return;
+      if(p[1]==='campaigns'){ var c=t.max_campaigns; el.textContent=(c===null||c===undefined)?('unlimited '+el.getAttribute('data-unit')):(c+' '+(Number(c)===1?el.getAttribute('data-one'):el.getAttribute('data-unit'))); }
+      else if(p[1]==='tokens'){ if(t.tokens&&Number(t.tokens.total)>0) el.textContent=String(t.tokens.total); }
+      else if(p[1]==='moments'){ if(typeof t.max_panels==='number'&&t.max_panels>0) el.textContent=String(t.max_panels); }
+    });
+  }).catch(function(){});
+})();
 // 6. live prices, as on /story: money from cents, never rounded into a whole dollar
 (function(){
   function dollars(c){var d=Number(c)/100;if(!isFinite(d))return null;return '$'+(d%1===0?String(d):d.toFixed(2));}

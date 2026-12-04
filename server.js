@@ -14,6 +14,12 @@ const app = express();
 // Railway terminates SSL at a proxy — trust it so secure cookies work
 app.set('trust proxy', 1);
 
+// v3.8.65 -- ONE ADDRESS FOR REMEMOIR: www.rememoir.com sends visitors to rememoir.com, path and all (Ian, 2026-12-04).
+app.use(function (req, res, next) {
+  if (String(req.hostname || '').toLowerCase() === 'www.rememoir.com') return res.redirect(301, 'https://rememoir.com' + req.originalUrl);
+  next();
+});
+
 app.use(express.json({ limit: '10mb', verify: function(req, res, buf) { req.rawBody = buf; } }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 // v3.6.76 -- TD-1148 stage 1: every Claude call is priced and recorded, and each request carries what it used so
@@ -208,7 +214,10 @@ const aiLimiter = rateLimit({
 // header + a disallow-all robots.txt. Production hosts mirror the
 // landing-page staging-env allowlist.
 // ------------------------------------------------------------
-var PROD_HOSTS = ['campaignia.com', 'www.campaignia.com'];
+var PROD_HOSTS = ['campaignia.com', 'www.campaignia.com', 'rememoir.com', 'www.rememoir.com'];   // v3.8.65: the same list as services/brands.js
+// v3.8.65 -- REMEMOIR STAYS OUT OF SEARCH UNTIL IT LAUNCHES (Ian, 2026-12-04). Empty this list on launch day, with its sitemap.
+var HIDDEN_HOSTS = ['rememoir.com', 'www.rememoir.com'];
+function isHiddenHost(req) { return HIDDEN_HOSTS.indexOf(String(req.hostname || '').toLowerCase()) !== -1; }
 function isProdHost(req) { return PROD_HOSTS.indexOf(String(req.hostname || '').toLowerCase()) !== -1; }
 
 // v3.1.82 -- TD-956. THE SIGNED-IN SIDE IS NEVER INDEXED, ON PRODUCTION EITHER.
@@ -224,7 +233,7 @@ function isProdHost(req) { return PROD_HOSTS.indexOf(String(req.hostname || '').
 // to see them or get something from them someday"): never indexed, out of the sitemap, linked from no page.
 var NOINDEX_PATHS = ['/app', '/app.html', '/login', '/login.html', '/reset-password', '/reset-password.html', '/invite.html', '/offline.html', '/story', '/game-masters'];
 function robotsHeaderFor(req) {
-  if (!isProdHost(req)) return 'noindex, nofollow';
+  if (!isProdHost(req) || isHiddenHost(req)) return 'noindex, nofollow';
   var p = String(req.path || '').toLowerCase();
   if (p.length > 1) p = p.replace(/\/+$/, '');
   if (NOINDEX_PATHS.indexOf(p) !== -1 || p.indexOf('/invite/') === 0) return 'noindex';
@@ -244,7 +253,7 @@ app.use(require('./services/brands').middleware(getDb));
 
 app.get('/robots.txt', function(req, res) {
   res.type('text/plain');
-  var body = isProdHost(req)
+  var body = (isProdHost(req) && !isHiddenHost(req))
     ? 'User-agent: *\r\nDisallow: /api/\r\nSitemap: ' + (process.env.PUBLIC_BASE_URL || '').replace(/\/$/, '') + '/sitemap.xml\r\n'
     : 'User-agent: *\r\nDisallow: /\r\n';
   res.send(body);
@@ -422,7 +431,9 @@ app.get('/example-books', function (req, res) {
 // replaces /story when done, and until then /story is untouched. Same reasons as the pages above: served only from views/,
 // no-store, one URL. It carries a noindex and is not in sitemap-pages.xml yet. It is a Story (brand2) landing page in
 // services/brands.js, so whoever signs up from it lands on the Story side.
-app.get('/memories', function (req, res) {
+// v3.8.65 -- /rememoir is the same page (Ian, 2026-12-04: chroniclemygame.com/rememoir is the staging Rememoir site), and a
+// Rememoir landing page in services/brands.js, so going on to sign in or the app from it carries the Rememoir look.
+app.get(['/memories', '/rememoir'], function (req, res) {
   res.set('Cache-Control', 'no-store');
   res.sendFile(path.join(__dirname, 'views', 'memories.html'));
 });

@@ -1077,7 +1077,7 @@ router.post('/order', requireSession, async function (req, res) {
     //    server-computed customerCharge. On payment, checkout.session.completed
     //    fires and the webhook (fulfillPrintOrder) submits the job to the
     //    vendor -- payment-first, so we never print what we were not paid for.
-    const base = (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
+    const base = require('../services/brands').returnBase(req, (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''));   // v3.8.65: back to the site the buyer is on
     const amountCents = Math.round(Number(customerCharge) * 100);
     const descBits = [bookTitle || orderName || 'Campaignia book'];
     if (quoteReq.quantity > 1) descBits.push('x' + quoteReq.quantity);
