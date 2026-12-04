@@ -66,6 +66,10 @@
     nav.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,0.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--m-line);}
     nav.top .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;}
     .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--m-ink);font-weight:700;font-size:20px;letter-spacing:0.02em;}
+    /* v3.8.66 (Ian, 2026-12-04): a stand-in Rememoir logo until Wade's: Cormorant Garamond caps, wide spacing, RE and a thin rule in terracotta */
+    @font-face{font-family:'RememoirLogo';src:url('/fonts/brand2/rememoir-logo.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;}
+    .rm-mark{font-family:'RememoirLogo','Cormorant Garamond',Georgia,serif;font-weight:600;text-transform:uppercase;letter-spacing:0.28em;margin-right:-0.28em;position:relative;display:inline-block;line-height:1.15;padding-bottom:0.24em;white-space:nowrap;}.rm-mark::after{content:'';position:absolute;left:calc(50% - 0.14em);bottom:0;width:1.3em;height:1px;background:#b0603c;transform:translateX(-50%);}.rm-mark .re{color:#b0603c;}.rm-mark.solo{margin-right:0;letter-spacing:0;padding-bottom:0;}.rm-mark.solo::after{display:none;}
+    .logo .rm-mark{font-size:24px;}
     .logo img{height:30px;}
     .logo small{font-weight:300;font-size:20px;}
     .nav-links{display:flex;align-items:center;gap:30px;font-weight:600;font-size:15.5px;}
@@ -307,7 +311,7 @@
 
 <nav class="top">
   <div class="wrap">
-    <a href="/memories" class="logo">Rememoir</a>
+    <a href="/memories" class="logo" aria-label="Rememoir"><span class="rm-mark"><span class="re">Re</span>memoir</span></a>
     <div class="nav-links">
       <a href="#how" class="plain">How it works</a>
       <a href="/library" class="plain">Library</a>
@@ -349,7 +353,7 @@
 </section>
 <section class="hero-intro">
   <div class="wrap">
-    <div class="brandline">Rememoir</div>
+    <div class="brandline" aria-label="Rememoir"><span class="rm-mark"><span class="re">Re</span>memoir</span></div>
     <h1>AI Book Generator for Personal Use</h1>
     <div class="benefits"><span>Friendly Design</span><span>Pre-Prompted</span><span>Digital or Print</span></div>
     <div class="cta-row">
