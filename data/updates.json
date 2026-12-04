@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.73",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3873-option3-heading-size",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia Option 3: headings one size bigger.",
+        "detail": "Grenze is drawn at 118% wherever Option 3 uses it, to match the size of Cinzel.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.72",
     "staged_on": "2026-12-04",
     "entries": [

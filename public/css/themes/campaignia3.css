@@ -3,9 +3,10 @@
    Film Black #1D1616 (page), White. Headings Grenze, text Crimson Pro (Google Fonts, self-hosted in /fonts/brand-campaignia3/).
    A "look only" brand (services/brands.js): laid over campaignia.css on every page, it changes only colours and fonts.
    Words, logos, home page, emails and the Library shelf stay Campaignia. Picked on My Account (Brand Theme) or ?brand= on staging. */
-@font-face{font-family:'Grenze';src:url('/fonts/brand-campaignia3/grenze-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
-@font-face{font-family:'Grenze';src:url('/fonts/brand-campaignia3/grenze-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;}
-@font-face{font-family:'Grenze';src:url('/fonts/brand-campaignia3/grenze-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;}
+/* v3.8.73 (Ian, 2026-12-04: one size bigger) -- Grenze draws smaller and narrower than Cinzel, so it is drawn at 118%: letters stand about as tall as Cinzel's. */
+@font-face{font-family:'Grenze';src:url('/fonts/brand-campaignia3/grenze-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;size-adjust:118%;}
+@font-face{font-family:'Grenze';src:url('/fonts/brand-campaignia3/grenze-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;size-adjust:118%;}
+@font-face{font-family:'Grenze';src:url('/fonts/brand-campaignia3/grenze-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;size-adjust:118%;}
 @font-face{font-family:'Crimson Pro';src:url('/fonts/brand-campaignia3/crimson-pro-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
 @font-face{font-family:'Crimson Pro';src:url('/fonts/brand-campaignia3/crimson-pro-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap;}
 @font-face{font-family:'Crimson Pro';src:url('/fonts/brand-campaignia3/crimson-pro-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;}
