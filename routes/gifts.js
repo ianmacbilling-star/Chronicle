@@ -163,7 +163,7 @@ router.post('/checkout', async function (req, res) {
     if (userId) {
       try { customerId = await require('../services/billing/stripeCustomer').ensureStripeCustomer(userId); } catch (_) { customerId = null; }
     }
-    const base = (process.env.PUBLIC_BASE_URL || process.env.APP_URL || '').replace(/\/+$/, '');
+    const base = require('../services/brands').returnBase(req, (process.env.PUBLIC_BASE_URL || process.env.APP_URL || '').replace(/\/+$/, ''));   // v3.8.65: back to the site the buyer is on
     const session = await provider.createGiftCheckout({
       gift: row, userId: userId, customerId: customerId, customerEmail: buyerEmail,
       successUrl: base + '/gift?done=' + rowId, cancelUrl: base + '/gift?cancelled=1'

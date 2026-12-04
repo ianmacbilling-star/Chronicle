@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.65",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3865-rememoir-domain",
+        "kind": "change",
+        "public": false,
+        "summary": "rememoir.com is the Rememoir site.",
+        "detail": "rememoir.com and www.rememoir.com are Rememoir's own address (production): its home is the Memories page, and sign-in, sign-up and the app there are Rememoir. www sends visitors to rememoir.com. Kept out of search until launch. Checkout and the billing portal send a buyer back to the site they bought on. chroniclemygame.com/rememoir is the staging Rememoir page. Needs Rememoir switched on in the Dashboard and the domain added in Railway and Cloudflare.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.64",
     "staged_on": "2026-12-03",
     "entries": [

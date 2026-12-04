@@ -604,7 +604,7 @@ router.post('/checkout', async function(req, res) {
       attributed = (u && u.last_active_campaign_id != null) ? u.last_active_campaign_id : null;
       buyerEmail = (u && u.email) || null;
     } catch (e) { attributed = null; }
-    const base = (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
+    const base = require('../services/brands').returnBase(req, (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''));   // v3.8.65: back to the site the buyer is on
     // v3.0.945 -- TD-791. The user's one Stripe customer; null falls back to the pre-945 behaviour.
     const _buyerCustomerId = await ensureStripeCustomer(req.session.userId);
     const session = await stripeProvider.createCheckoutSession({
@@ -687,7 +687,7 @@ router.post('/pass-checkout', async function(req, res) {
       const u = await db.prepare('SELECT email FROM users WHERE id = ?').get(req.session.userId);
       buyerEmail = (u && u.email) || null;
     } catch (e) { buyerEmail = null; }
-    const base = (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
+    const base = require('../services/brands').returnBase(req, (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''));   // v3.8.65: back to the site the buyer is on
     // v3.0.945 -- TD-791. The user's one Stripe customer; null falls back to the pre-945 behaviour.
     const _buyerCustomerId = await ensureStripeCustomer(req.session.userId);
     const session = await stripeProvider.createPassCheckout({
@@ -739,7 +739,7 @@ router.post('/subscribe', async function(req, res) {
     // v3.0.945 -- TD-791. Same one customer as every other purchase. Falls back to the stored id
     // (the pre-945 behaviour) if ensureStripeCustomer cannot answer.
     customerId = (await ensureStripeCustomer(req.session.userId)) || customerId;
-    const base = (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
+    const base = require('../services/brands').returnBase(req, (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''));   // v3.8.65: back to the site the buyer is on
     const session = await stripeProvider.createSubscriptionCheckout({
       priceId: priceId,
       userId: req.session.userId,
@@ -802,7 +802,7 @@ router.post('/change-plan', async function(req, res) {
     }
 
     // No live subscription -> start a fresh subscription checkout for this tier.
-    const base = (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
+    const base = require('../services/brands').returnBase(req, (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''));   // v3.8.65: back to the site the buyer is on
     const session = await stripeProvider.createSubscriptionCheckout({
       priceId: priceId,
       userId: req.session.userId,
@@ -840,7 +840,7 @@ router.post('/portal', async function(req, res) {
     if (!u || !u.stripe_customer_id) {
       return res.status(400).json({ error: 'no_customer' });
     }
-    const base = (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, '');
+    const base = require('../services/brands').returnBase(req, (process.env.PUBLIC_BASE_URL || '').replace(/\/+$/, ''));   // v3.8.65: back to the site the buyer is on
     const session = await stripeProvider.createBillingPortalSession({
       customerId: u.stripe_customer_id,
       returnUrl: base + '/app.html?portal=return'
