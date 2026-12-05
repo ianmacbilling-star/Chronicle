@@ -20,6 +20,7 @@ app.use(function (req, res, next) {
   // v3.8.75 (Ian, 2026-12-05): the old Rememoir address on campaignia.com goes to rememoir.com. Production only; staging keeps /memories.
   var h75 = String(req.hostname || '').toLowerCase();
   if ((h75 === 'campaignia.com' || h75 === 'www.campaignia.com') && (req.path === '/memories' || req.path === '/memories/')) return res.redirect(301, 'https://rememoir.com/');
+  if (h75 === 'www.so-it-begins.com') return res.redirect(301, 'https://so-it-begins.com' + req.originalUrl);   // v3.8.79: the company page has one address
   next();
 });
 
@@ -217,7 +218,7 @@ const aiLimiter = rateLimit({
 // header + a disallow-all robots.txt. Production hosts mirror the
 // landing-page staging-env allowlist.
 // ------------------------------------------------------------
-var PROD_HOSTS = ['campaignia.com', 'www.campaignia.com', 'rememoir.com', 'www.rememoir.com'];   // v3.8.65: the same list as services/brands.js
+var PROD_HOSTS = ['campaignia.com', 'www.campaignia.com', 'rememoir.com', 'www.rememoir.com', 'so-it-begins.com', 'www.so-it-begins.com'];   // v3.8.65: the same list as services/brands.js
 // v3.8.65 -- REMEMOIR STAYED OUT OF SEARCH UNTIL IT LAUNCHED. v3.8.77 (Ian, 2026-12-05: "Lets not tell google and bing to stay out"): emptied.
 // A host listed here gets noindex on every page and a disallow-all robots.txt even on production.
 var HIDDEN_HOSTS = [];
@@ -258,7 +259,7 @@ app.use(require('./services/brands').middleware(getDb));
 app.get('/robots.txt', function(req, res) {
   res.type('text/plain');
   var body = (isProdHost(req) && !isHiddenHost(req))
-    ? 'User-agent: *\r\nDisallow: /api/\r\nSitemap: ' + (isRememoirHost(req) ? 'https://rememoir.com' : (process.env.PUBLIC_BASE_URL || '').replace(/\/$/, '')) + '/sitemap.xml\r\n'   // v3.8.77: each brand's address names its own sitemap
+    ? 'User-agent: *\r\nDisallow: /api/\r\nSitemap: ' + (isSibHost(req) ? 'https://so-it-begins.com' : isRememoirHost(req) ? 'https://rememoir.com' : (process.env.PUBLIC_BASE_URL || '').replace(/\/$/, '')) + '/sitemap.xml\r\n'   // v3.8.77: each brand's address names its own sitemap
     : 'User-agent: *\r\nDisallow: /\r\n';
   res.send(body);
 });
@@ -266,10 +267,12 @@ app.get('/robots.txt', function(req, res) {
 // v3.8.77 -- REMEMOIR'S OWN SITEMAP (Ian, 2026-12-05). On rememoir.com the sitemap lists the Rememoir home page only; every other
 // address keeps Campaignia's sitemap index (routes/story-pages.js). The app pages on rememoir.com keep their campaignia.com canonicals.
 function isRememoirHost(req) { var h = String(req.hostname || '').toLowerCase(); return h === 'rememoir.com' || h === 'www.rememoir.com'; }
+// v3.8.79: so-it-begins.com, the company page, the same way: robots.txt names its sitemap, which lists the one page.
+function isSibHost(req) { var h = String(req.hostname || '').toLowerCase(); return h === 'so-it-begins.com' || h === 'www.so-it-begins.com'; }
 app.get('/sitemap.xml', function (req, res, next) {
-  if (!isRememoirHost(req) || !isProdHost(req)) return next();
+  if (!(isRememoirHost(req) || isSibHost(req)) || !isProdHost(req)) return next();
   res.type('application/xml');
-  res.send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://rememoir.com/</loc></url>\n</urlset>\n');
+  res.send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>' + (isSibHost(req) ? 'https://so-it-begins.com/' : 'https://rememoir.com/') + '</loc></url>\n</urlset>\n');
 });
 
 // v3.0.679 -- TD-146. THE APP BUNDLE MUST NOT BE SERVED STALE.
@@ -359,6 +362,15 @@ function homeFile(req) {
   if (req.brand && BR[req.brand] && BR[req.brand].home === 'memories') return path.join(__dirname, 'views', 'memories.html');
   return path.join(__dirname, 'views', 'game-masters.html');
 }
+// v3.8.79 -- THE SO IT BEGINS COMPANY PAGE (Ian, 2026-12-05): so-it-begins.com's home is views/so-it-begins.html, a page of its own
+// listing the brands. /so-it-begins shows it on any address, so it can be seen on staging. Everything else on that address
+// behaves as on Campaignia's (assets, sign-in); nothing links there but the page's own cards.
+app.get(['/', '/index.html', '/so-it-begins'], function (req, res, next) {
+  var p = String(req.path || '').toLowerCase().replace(/\/+$/, '');
+  if (p !== '/so-it-begins' && !isSibHost(req)) return next();
+  res.set('Cache-Control', 'no-store');
+  res.sendFile(path.join(__dirname, 'views', 'so-it-begins.html'));
+});
 app.get(['/', '/index.html'], function (req, res) {
   res.set('Cache-Control', 'no-store');
   res.sendFile(homeFile(req));

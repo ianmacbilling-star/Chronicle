@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.79",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3879-so-it-begins-page",
+        "kind": "change",
+        "public": false,
+        "summary": "So It Begins company page at so-it-begins.com.",
+        "detail": "A page for the company with a big card for each brand, Campaignia and Rememoir. Also at /so-it-begins on any address, to preview on staging. so-it-begins.com has its own sitemap and share picture.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.78",
     "staged_on": "2026-12-05",
     "entries": [
