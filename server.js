@@ -17,6 +17,9 @@ app.set('trust proxy', 1);
 // v3.8.65 -- ONE ADDRESS FOR REMEMOIR: www.rememoir.com sends visitors to rememoir.com, path and all (Ian, 2026-12-04).
 app.use(function (req, res, next) {
   if (String(req.hostname || '').toLowerCase() === 'www.rememoir.com') return res.redirect(301, 'https://rememoir.com' + req.originalUrl);
+  // v3.8.75 (Ian, 2026-12-05): the old Rememoir address on campaignia.com goes to rememoir.com. Production only; staging keeps /memories.
+  var h75 = String(req.hostname || '').toLowerCase();
+  if ((h75 === 'campaignia.com' || h75 === 'www.campaignia.com') && (req.path === '/memories' || req.path === '/memories/')) return res.redirect(301, 'https://rememoir.com/');
   next();
 });
 

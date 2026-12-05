@@ -5,7 +5,7 @@
   <link rel="stylesheet" href="/css/themes/campaignia.css">
   <script>/* v3.4.69 -- the page's brand (services/brands.js). The server names it in the cmp_brand cookie, and never for Campaignia; any other brand's theme sheet is laid over Campaignia's here, before the first paint, and the toolbar takes its page color. */(function(){var m=document.cookie.match(/(?:^|;\s*)cmp_brand=([a-z0-9-]+)/);if(!m||m[1]==='campaignia')return;document.write('<link rel="stylesheet" href="/css/themes/'+m[1]+'.css">');document.documentElement.setAttribute(/^campaignia\d/.test(m[1])?'data-look':'data-brand',m[1]);/* v3.8.71: a look-only Campaignia option keeps every Campaignia rule */document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('meta[name="theme-color"]'),c=getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim();if(t&&c)t.setAttribute('content',c);});})();</script>
   <meta charset="UTF-8">
-  <script>(function(){var P=['campaignia.com','www.campaignia.com'];if(P.indexOf(location.hostname)===-1){document.documentElement.classList.add('staging-env');}})();</script>
+  <script>(function(){var P=['campaignia.com','www.campaignia.com','rememoir.com','www.rememoir.com'];if(P.indexOf(location.hostname)===-1){document.documentElement.classList.add('staging-env');}})();</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Campaignia — Turn Your TTRPG Campaign into a Graphic Novel</title>
   <meta name="description" content="Campaignia helps Game Masters and storytellers turn their TTRPG campaigns into graphic novels: your notes or transcript in, a real printed book out." />
@@ -308,6 +308,13 @@
     .gm-book .gm-pic.has-video{aspect-ratio:576/1024;height:min(78vh,680px);width:auto;max-width:100%;justify-self:center;}
     @media (max-width:900px){ .gm-book .gm-pic.has-video{height:auto;width:min(100%,420px);} }
     @media (max-width:900px){ .gm-step .gm-pic.has-video{aspect-ratio:640/820;} }
+    /* v3.8.75 (Ian, 2026-12-05): a small line above the company line pointing to the sister brand, Rememoir, in its own lettering */
+    @font-face{font-family:'RememoirLogo';src:url('/fonts/brand2/rememoir-logo.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;}
+    .sister-brand{text-align:center;font-family:var(--font-label);font-size:11px;letter-spacing:1px;}
+    .sister-brand a{color:var(--accent-pale);text-decoration:none;opacity:0.8;transition:opacity 0.2s;}
+    .sister-brand a:hover{opacity:1;}
+    .sister-brand .sis-rm{font-family:'RememoirLogo','Cormorant Garamond',Georgia,serif;font-weight:600;text-transform:uppercase;letter-spacing:0.22em;font-size:14px;color:#f0ece4;margin-left:6px;}
+    .sister-brand .sis-rm .re{color:#e0875f;}
   </style>
 </head>
 <body class="gm-page">
@@ -719,6 +726,8 @@
       <a href="/privacy.html" class="footer-link">Privacy</a>
     </div>
   </div>
+  <div class="sister-brand"><a href="https://rememoir.com" data-staging-href="/rememoir">Have personal stories to tell? Visit our sister brand <span class="sis-rm"><span class="re">Re</span>memoir</span></a></div>
+  <script>(function(){if(!document.documentElement.classList.contains('staging-env'))return;var a=document.querySelectorAll('[data-staging-href]');for(var i=0;i<a.length;i++)a[i].setAttribute('href',a[i].getAttribute('data-staging-href'));})();</script>
   <div class="footer-copy">&copy; <span id="footer-year"></span> So It Begins, LLC &middot; Campaignia. Game systems, settings, and characters are the property of their respective publishers. Campaignia is not affiliated with any game publisher.</div>
 </footer>
 

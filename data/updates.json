@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.75",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3875-sister-brand-links",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia and Rememoir home pages link to each other; campaignia.com/memories goes to rememoir.com.",
+        "detail": "A small line above each home page footer points to the sister brand. The old Rememoir address on campaignia.com now sends visitors to rememoir.com. Pages on rememoir.com no longer show the orange staging colour in the header.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.74",
     "staged_on": "2026-12-05",
     "entries": [
