@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.76",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3876-sister-line-up",
+        "kind": "change",
+        "public": false,
+        "summary": "Sister-brand lines: bigger, and higher on Campaignia.",
+        "detail": "Campaignia home: the Rememoir line moved above the footer links and made bigger. Rememoir home: the Campaignia line a little bigger.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.75",
     "staged_on": "2026-12-05",
     "entries": [

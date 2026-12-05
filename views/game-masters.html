@@ -310,10 +310,10 @@
     @media (max-width:900px){ .gm-step .gm-pic.has-video{aspect-ratio:640/820;} }
     /* v3.8.75 (Ian, 2026-12-05): a small line above the company line pointing to the sister brand, Rememoir, in its own lettering */
     @font-face{font-family:'RememoirLogo';src:url('/fonts/brand2/rememoir-logo.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;}
-    .sister-brand{text-align:center;font-family:var(--font-label);font-size:11px;letter-spacing:1px;}
+    .sister-brand{text-align:center;font-family:var(--font-label);font-size:14px;letter-spacing:1px;padding:14px 0 6px;}   /* v3.8.76 (Ian): above the links, bigger */
     .sister-brand a{color:var(--accent-pale);text-decoration:none;opacity:0.8;transition:opacity 0.2s;}
     .sister-brand a:hover{opacity:1;}
-    .sister-brand .sis-rm{font-family:'RememoirLogo','Cormorant Garamond',Georgia,serif;font-weight:600;text-transform:uppercase;letter-spacing:0.22em;font-size:14px;color:#f0ece4;margin-left:6px;}
+    .sister-brand .sis-rm{font-family:'RememoirLogo','Cormorant Garamond',Georgia,serif;font-weight:600;text-transform:uppercase;letter-spacing:0.22em;font-size:19px;color:#f0ece4;margin-left:8px;}
     .sister-brand .sis-rm .re{color:#e0875f;}
   </style>
 </head>
@@ -715,6 +715,7 @@
 
 <!-- FOOTER -->
 <footer>
+  <div class="sister-brand"><a href="https://rememoir.com" data-staging-href="/rememoir">Have personal stories to tell? Visit our sister brand <span class="sis-rm"><span class="re">Re</span>memoir</span></a></div>
   <div class="footer-top">
     <div class="footer-logo"><img class="footer-logo-old" src="/images/Campaignia_Logo.png" alt="Campaignia" loading="lazy" /><img class="footer-logo-new" src="/images/Campaignia_Wordmark_White.png" alt="Campaignia" /></div>
     <div class="footer-links">
@@ -726,7 +727,6 @@
       <a href="/privacy.html" class="footer-link">Privacy</a>
     </div>
   </div>
-  <div class="sister-brand"><a href="https://rememoir.com" data-staging-href="/rememoir">Have personal stories to tell? Visit our sister brand <span class="sis-rm"><span class="re">Re</span>memoir</span></a></div>
   <script>(function(){if(!document.documentElement.classList.contains('staging-env'))return;var a=document.querySelectorAll('[data-staging-href]');for(var i=0;i<a.length;i++)a[i].setAttribute('href',a[i].getAttribute('data-staging-href'));})();</script>
   <div class="footer-copy">&copy; <span id="footer-year"></span> So It Begins, LLC &middot; Campaignia. Game systems, settings, and characters are the property of their respective publishers. Campaignia is not affiliated with any game publisher.</div>
 </footer>
