@@ -17,6 +17,9 @@ app.set('trust proxy', 1);
 // v3.8.65 -- ONE ADDRESS FOR REMEMOIR: www.rememoir.com sends visitors to rememoir.com, path and all (Ian, 2026-12-04).
 app.use(function (req, res, next) {
   if (String(req.hostname || '').toLowerCase() === 'www.rememoir.com') return res.redirect(301, 'https://rememoir.com' + req.originalUrl);
+  // v3.8.75 (Ian, 2026-12-05): the old Rememoir address on campaignia.com goes to rememoir.com. Production only; staging keeps /memories.
+  var h75 = String(req.hostname || '').toLowerCase();
+  if ((h75 === 'campaignia.com' || h75 === 'www.campaignia.com') && (req.path === '/memories' || req.path === '/memories/')) return res.redirect(301, 'https://rememoir.com/');
   next();
 });
 
@@ -215,8 +218,9 @@ const aiLimiter = rateLimit({
 // landing-page staging-env allowlist.
 // ------------------------------------------------------------
 var PROD_HOSTS = ['campaignia.com', 'www.campaignia.com', 'rememoir.com', 'www.rememoir.com'];   // v3.8.65: the same list as services/brands.js
-// v3.8.65 -- REMEMOIR STAYS OUT OF SEARCH UNTIL IT LAUNCHES (Ian, 2026-12-04). Empty this list on launch day, with its sitemap.
-var HIDDEN_HOSTS = ['rememoir.com', 'www.rememoir.com'];
+// v3.8.65 -- REMEMOIR STAYED OUT OF SEARCH UNTIL IT LAUNCHED. v3.8.77 (Ian, 2026-12-05: "Lets not tell google and bing to stay out"): emptied.
+// A host listed here gets noindex on every page and a disallow-all robots.txt even on production.
+var HIDDEN_HOSTS = [];
 function isHiddenHost(req) { return HIDDEN_HOSTS.indexOf(String(req.hostname || '').toLowerCase()) !== -1; }
 function isProdHost(req) { return PROD_HOSTS.indexOf(String(req.hostname || '').toLowerCase()) !== -1; }
 
@@ -254,9 +258,18 @@ app.use(require('./services/brands').middleware(getDb));
 app.get('/robots.txt', function(req, res) {
   res.type('text/plain');
   var body = (isProdHost(req) && !isHiddenHost(req))
-    ? 'User-agent: *\r\nDisallow: /api/\r\nSitemap: ' + (process.env.PUBLIC_BASE_URL || '').replace(/\/$/, '') + '/sitemap.xml\r\n'
+    ? 'User-agent: *\r\nDisallow: /api/\r\nSitemap: ' + (isRememoirHost(req) ? 'https://rememoir.com' : (process.env.PUBLIC_BASE_URL || '').replace(/\/$/, '')) + '/sitemap.xml\r\n'   // v3.8.77: each brand's address names its own sitemap
     : 'User-agent: *\r\nDisallow: /\r\n';
   res.send(body);
+});
+
+// v3.8.77 -- REMEMOIR'S OWN SITEMAP (Ian, 2026-12-05). On rememoir.com the sitemap lists the Rememoir home page only; every other
+// address keeps Campaignia's sitemap index (routes/story-pages.js). The app pages on rememoir.com keep their campaignia.com canonicals.
+function isRememoirHost(req) { var h = String(req.hostname || '').toLowerCase(); return h === 'rememoir.com' || h === 'www.rememoir.com'; }
+app.get('/sitemap.xml', function (req, res, next) {
+  if (!isRememoirHost(req) || !isProdHost(req)) return next();
+  res.type('application/xml');
+  res.send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://rememoir.com/</loc></url>\n</urlset>\n');
 });
 
 // v3.0.679 -- TD-146. THE APP BUNDLE MUST NOT BE SERVED STALE.
@@ -342,7 +355,8 @@ app.get('/fonts/:file', function (req, res) {
 // which would otherwise hand out public/index.html for /.
 function homeFile(req) {
   // v3.8.04: the Story brand's home is the Memories page, not the old Campaignia home in the Story look (Ian, 2026-11-23).
-  if (req.brand && req.brand !== 'campaignia') return path.join(__dirname, 'views', 'memories.html');
+  var BR = require('./services/brands').BRANDS;   // v3.8.71: only a brand whose home is the Memories page (Rememoir); the look-only Campaignia options keep this page
+  if (req.brand && BR[req.brand] && BR[req.brand].home === 'memories') return path.join(__dirname, 'views', 'memories.html');
   return path.join(__dirname, 'views', 'game-masters.html');
 }
 app.get(['/', '/index.html'], function (req, res) {

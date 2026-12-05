@@ -1,5 +1,131 @@
 [
   {
+    "version": "3.8.77",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3877-rememoir-open-to-search",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir is open to Google and Bing.",
+        "detail": "rememoir.com no longer tells search engines to stay out. The Rememoir page names rememoir.com as its address, carries the business, site and FAQ details for Google, and rememoir.com has its own sitemap.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.76",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3876-sister-line-up",
+        "kind": "change",
+        "public": false,
+        "summary": "Sister-brand lines: bigger, and higher on Campaignia.",
+        "detail": "Campaignia home: the Rememoir line moved above the footer links and made bigger. Rememoir home: the Campaignia line a little bigger.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.75",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3875-sister-brand-links",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia and Rememoir home pages link to each other; campaignia.com/memories goes to rememoir.com.",
+        "detail": "A small line above each home page footer points to the sister brand. The old Rememoir address on campaignia.com now sends visitors to rememoir.com. Pages on rememoir.com no longer show the orange staging colour in the header.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.74",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3874-rememoir-share-picture",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir: a share picture for pasted links.",
+        "detail": "A pasted rememoir.com link now shows the Rememoir picture, title and description in texts, emails and posts.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.73",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3873-option3-heading-size",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia Option 3: headings one size bigger.",
+        "detail": "Grenze is drawn at 118% wherever Option 3 uses it, to match the size of Cinzel.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.72",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3872-option2-heading-size",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia Option 2: headings one size bigger.",
+        "detail": "Cormorant Unicase is drawn at 118% wherever Option 2 uses it, to match the size of Cinzel.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.71",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3871-campaignia-option-looks",
+        "kind": "change",
+        "public": false,
+        "summary": "Two trial looks for Campaignia: Option 2 and Option 3.",
+        "detail": "Wade's two brand guides as brands you pick on My Account (Brand Theme) or ?brand=campaignia2 / campaignia3 on staging: Option 2 black, orange buttons, yellow lines, Cormorant Unicase and Simonetta; Option 3 burgundy, amber lines, parchment text, Grenze and Crimson Pro. Only colours and fonts change; logos, words, home page and emails stay Campaignia. Off on production unless ticked on the Dashboard.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.70",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3870-undo-3-8-69",
+        "kind": "change",
+        "public": false,
+        "summary": "Undo of v3.8.69.",
+        "detail": "Campaignia goes back to its gold look and Cinzel and Crimson Text.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.69",
+    "staged_on": "2026-12-04",
+    "entries": [
+      {
+        "id": "3869-campaignia-option-2-colours",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia: trying Wade's Option 2 colours and fonts.",
+        "detail": "Film black, Darkroom Yellow lines and titles, Darkroom Orange buttons, Metal Gray; headings in Cormorant Unicase, text in Simonetta (Google Fonts served from our site). Tavern background kept; logo unchanged for now. The previous gold look is restored by undo_v3_8_69.sh.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.68",
     "staged_on": "2026-12-04",
     "entries": [

@@ -1,0 +1,80 @@
+/* v3.8.71 -- CAMPAIGNIA OPTION 3 (Wade's burgundy guide; Ian, 2026-12-04: "build the other one too as option 3"; tavern kept).
+   Burgundy #701010 (buttons, header), Darkroom Amber #FFA64D (lines, labels, titles), Parchment #F0D8A3 (text on dark),
+   Film Black #1D1616 (page), White. Headings Grenze, text Crimson Pro (Google Fonts, self-hosted in /fonts/brand-campaignia3/).
+   A "look only" brand (services/brands.js): laid over campaignia.css on every page, it changes only colours and fonts.
+   Words, logos, home page, emails and the Library shelf stay Campaignia. Picked on My Account (Brand Theme) or ?brand= on staging. */
+/* v3.8.73 (Ian, 2026-12-04: one size bigger) -- Grenze draws smaller and narrower than Cinzel, so it is drawn at 118%: letters stand about as tall as Cinzel's. */
+@font-face{font-family:'Grenze';src:url('/fonts/brand-campaignia3/grenze-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;size-adjust:118%;}
+@font-face{font-family:'Grenze';src:url('/fonts/brand-campaignia3/grenze-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;size-adjust:118%;}
+@font-face{font-family:'Grenze';src:url('/fonts/brand-campaignia3/grenze-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;size-adjust:118%;}
+@font-face{font-family:'Crimson Pro';src:url('/fonts/brand-campaignia3/crimson-pro-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Crimson Pro';src:url('/fonts/brand-campaignia3/crimson-pro-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:'Crimson Pro';src:url('/fonts/brand-campaignia3/crimson-pro-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;}
+:root{
+  --accent-rgb:255,166,77;
+  --accent:#ffa64d;
+  --accent-text:#ffa64d;
+  --accent-text-rgb:255,166,77;
+  --accent-bright-rgb:255,185,112;
+  --accent-bright:#ffb970;
+  --accent-pale-rgb:240,216,163;
+  --accent-pale:#f0d8a3;
+  --on-panel-rgb:240,216,163;
+  --on-panel:#f0d8a3;
+  --on-book-rgb:240,216,163;
+  --panel-rgb:36,26,26;
+  --panel:#241a1a;
+  --panel-deep-rgb:24,17,17;
+  --panel-deep:#181111;
+  --scrim-rgb:15,10,10;
+  --page-bg:#1d1616;
+  --page-bg-rgb:29,22,22;
+  --well-rgb:20,14,14;
+  --shelf-shadow-rgb:16,10,10;
+  --foil-rgb:255,185,112;
+  --foil:#ffb970;
+  --tooling-rgb:230,150,70;
+  --tooling:#e69646;
+  --page-title:#f0d8a3;
+  --page-title-rgb:240,216,163;
+  --ink-bg:#701010;
+  --ink:#2a1414;
+  --surface-ink-text:#1d1616;
+  --surface-ink-text-rgb:29,22,22;
+  --hover-fill:#3a1414;
+  --hover-fill-rgb:58,20,20;
+  --hover-fill-text:#3a1414;
+  --gold-dim-label:#8a4a12;
+  --gold-dim-label-fill:#8a4a12;
+  --gold-dim-label-line:#8a4a12;
+  --gold-dim-label-line-rgb:138,74,18;
+  --quote-text:#7a6a5a;
+  --quote-text-rgb:122,106,90;
+  --hint-text:#9a8468;
+  --muted-text:#b3a088;
+  --gold-faint:#b8824a;
+  --highlight:#ffb970;
+  --highlight-rgb:255,185,112;
+  --highlight-fill:#ffb970;
+  --label:#f0d8a3;
+  --label-rgb:240,216,163;
+  --label-fill:#f0d8a3;
+  --label-line:#f0d8a3;
+  --soft-line:#e6cf9c;
+  --soft-line-rgb:230,207,156;
+  --soft-line-text:#e6cf9c;
+  --soft-line-text-rgb:230,207,156;
+  --button-cta:#701010;
+  --button-cta-rgb:112,16,16;
+  --danger:#a31d1d;
+  --danger-rgb:163,29,29;
+  --gold-dim:rgba(255,166,77,0.6);
+  --font-display:'Grenze','Cinzel',Georgia,serif;
+  --font-label:'Grenze','Cinzel',serif;
+  --font-heading:'Grenze','EB Garamond',Georgia,serif;
+  --font-body:'Crimson Pro','Crimson Text',Georgia,serif;
+  --cmp-display:'Grenze','Cinzel',Georgia,serif;
+  --cmp-body:'Crimson Pro','Crimson Text',Georgia,serif;
+}
+/* Burgundy text on the near-black page is too dark to read; headline accents and step numbers that use the button colour take the amber instead. */
+html[data-look="campaignia3"] .gm-hero-lines h2 span, html[data-look="campaignia3"] .gm-step .num{color:var(--accent);}

@@ -3,15 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <script>(function(){var P=['campaignia.com','www.campaignia.com'];if(P.indexOf(location.hostname)===-1){document.documentElement.classList.add('staging-env');}})();</script>
+  <script>(function(){var P=['campaignia.com','www.campaignia.com','rememoir.com','www.rememoir.com'];if(P.indexOf(location.hostname)===-1){document.documentElement.classList.add('staging-env');}})();</script>
   <title>Turn Cherished Memories Into Sharable Stories | Rememoir</title>
   <meta name="description" content="Rememoir turns your notes, comments and photos into a real book: a punchy graphic novel or a leisurely hardback, printed and shipped to your door.">
+  <!-- v3.8.74 (Ian, 2026-12-05): the picture and words shown when a rememoir.com link is pasted into a text, email or post -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Rememoir">
+  <meta property="og:url" content="https://rememoir.com/">
+  <!-- v3.8.77 (Ian, 2026-12-05): Rememoir opened to search. The FAQPage below must match the visible FAQ word for word: edit both together. -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "@id": "https://rememoir.com/#org", "name": "Rememoir", "legalName": "So It Begins, LLC", "url": "https://rememoir.com/", "sameAs": ["https://campaignia.com/"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "@id": "https://rememoir.com/#site", "name": "Rememoir", "url": "https://rememoir.com/", "publisher": {"@id": "https://rememoir.com/#org"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Are you saving photos of my kids?", "acceptedAnswer": {"@type": "Answer", "text": "Photos you upload are kept privately in your account so your book can use them. To draw your pictures, they\u2019re sent securely to our image AI provider, which doesn\u2019t keep them and never trains on them. Nobody else sees them unless you invite people into your story or choose to publish it to the Library."}}, {"@type": "Question", "name": "Are you using my photos to train your AI model?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rememoir uses AI models that are already trained, and the version you use isn\u2019t improved by your use. Our agreements with our AI providers don\u2019t allow them to train on your stories, photos or art, or to keep them longer than needed to process and safety-check them."}}, {"@type": "Question", "name": "How long does it take to print and ship my story?", "acceptedAnswer": {"@type": "Answer", "text": "About two weeks from the day you order: about a week to print your book and about a week to ship it to your door."}}, {"@type": "Question", "name": "How much does a printed book cost?", "acceptedAnswer": {"@type": "Answer", "text": "Roughly 50 cents a page, plus shipping. You see the exact price before you pay."}}, {"@type": "Question", "name": "What are tokens for?", "acceptedAnswer": {"@type": "Answer", "text": "Tokens pay for the AI work Rememoir does for you, mostly illustrations, plus writing and laying out your story. Using your own art costs nothing. Every plan and pass comes with tokens, and you always see the cost before anything is spent."}}, {"@type": "Question", "name": "What do I need to paste in?", "acceptedAnswer": {"@type": "Answer", "text": "Anything goes \u2013 your notes, a voice-to-text recording, emails, a chat thread, or what you typed up afterwards. The more detail, the richer the output."}}, {"@type": "Question", "name": "How does the AI know which moments matter?", "acceptedAnswer": {"@type": "Answer", "text": "Rememoir finds the turning points, the surprises and the emotional beats automatically. You can also give it director\u2019s notes \u2013 tell it exactly which scenes you want included."}}, {"@type": "Question", "name": "Can I use Rememoir for any kind of story?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely. A holiday, a birthday, a school year, a road trip, the bedtime saga you have been telling for years \u2013 anything with a story worth telling."}}, {"@type": "Question", "name": "What does the exported PDF look like?", "acceptedAnswer": {"@type": "Answer", "text": "A print-ready storybook with a cover page, AI-illustrated panels, narrative prose, and your character cast. Four layout styles, and you preview before you print."}}, {"@type": "Question", "name": "Can I use my own photos, or my own writing?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Family photos, children\u2019s drawings or your own art can go right into the story, and a story you\u2019ve already written stays word for word while Rememoir adds the pictures."}}, {"@type": "Question", "name": "Can I cancel anytime?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, always. Cancel anytime and keep access through your billing period. Your stories and chapters are always accessible \u2013 they don\u2019t disappear."}}]}</script>
+  <meta property="og:title" content="Turn Cherished Memories Into Sharable Stories">
+  <meta property="og:description" content="Rememoir turns your notes, comments and photos into a real book: a punchy graphic novel or a leisurely hardback, printed and shipped to your door.">
+  <meta property="og:image" content="https://rememoir.com/images/memories/rememoir-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A grandfather reading a printed family book with his family, beside the Rememoir name">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://rememoir.com/images/memories/rememoir-share.jpg">
   <!-- v3.6.64 -- THE NEW STORY LANDING PAGE, IN PROGRESS (Ian, 2026-11-16; TD-1158). Built from Riley's plan
        (General_landing_Page_Campaignia_.docx) in a light, airy bookstore look. It will replace /story when it is
        done; until then it is not indexed and /story is untouched. Grey boxes are pictures still to come, with
        Riley's note inside; yellow TBD marks are facts still to settle. Our own code and layout throughout. -->
-  <meta name="robots" content="noindex">
-  <link rel="canonical" href="https://campaignia.com/memories">
+  <link rel="canonical" href="https://rememoir.com/">
   <link rel="icon" type="image/png" href="/images/Campaignia_Favicon.png">
   <!-- The Story theme's names are loaded only so the Compare the Tiers grid has its colors; this page sets its own look below. -->
   <link rel="stylesheet" href="/css/themes/campaignia.css">
@@ -305,6 +320,12 @@
     #zoom.open{display:flex;}
     #zoom img, #zoom video{max-width:92vw;max-height:88vh;width:auto;height:auto;object-fit:contain;border-radius:10px;background:#e5e6e1;box-shadow:0 10px 40px rgba(0,0,0,0.5);}
     #zoom-x{position:absolute;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:#ffffff;color:#111111;font:300 28px/44px var(--m-font);cursor:pointer;}
+    /* v3.8.75 (Ian, 2026-12-05): a small line above the company line pointing to the sister brand, Campaignia */
+    footer .sister{margin-top:56px;text-align:center;font-size:16px;}   /* v3.8.76 (Ian): a little bigger */
+    footer .sister a{color:#9a9a9a;text-decoration:none;display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;}
+    footer .sister a:hover{color:#fff;}
+    footer .sister img{height:19px;width:auto;opacity:0.85;}
+    footer .sister ~ .fcopy{margin-top:26px;}
   </style>
 </head>
 <body>
@@ -588,6 +609,8 @@
         <a href="/privacy.html">Privacy</a>
       </div>
     </div>
+    <div class="sister"><a href="https://campaignia.com" data-staging-href="/game-masters">Into gaming or fantasy? Visit our sister brand <img src="/images/Campaignia_Wordmark_White.png" alt="Campaignia" loading="lazy"></a></div>
+    <script>(function(){if(!document.documentElement.classList.contains('staging-env'))return;var a=document.querySelectorAll('[data-staging-href]');for(var i=0;i<a.length;i++)a[i].setAttribute('href',a[i].getAttribute('data-staging-href'));})();</script>
     <div class="fcopy">&copy; <span id="footer-year"></span> So It Begins, LLC.</div>
   </div>
 </footer>

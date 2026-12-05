@@ -1,0 +1,76 @@
+/* v3.8.71 -- CAMPAIGNIA OPTION 2 (Wade; Ian, 2026-12-04: "the darker one with the Cormorant font", yellow lines, tavern kept).
+   Film Black #000000, Darkroom Orange #E25229 (buttons), Metal Gray #BDBDBD, Darkroom Yellow #FFBC47 (lines, labels, titles).
+   Headings Cormorant Unicase, text Simonetta (Google Fonts, self-hosted in /fonts/brand-campaignia2/).
+   A "look only" brand (services/brands.js): laid over campaignia.css on every page, it changes only colours and fonts.
+   Words, logos, home page, emails and the Library shelf stay Campaignia. Picked on My Account (Brand Theme) or ?brand= on staging. */
+/* v3.8.72 (Ian, 2026-12-04: one size bigger) -- Cormorant Unicase draws smaller than Cinzel (lowercase 0.48 vs 0.62 of the size), so it is drawn at 118%: words take about Cinzel's width. */
+@font-face{font-family:'Cormorant Unicase';src:url('/fonts/brand-campaignia2/cormorant-unicase-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;size-adjust:118%;}
+@font-face{font-family:'Cormorant Unicase';src:url('/fonts/brand-campaignia2/cormorant-unicase-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap;size-adjust:118%;}
+@font-face{font-family:'Cormorant Unicase';src:url('/fonts/brand-campaignia2/cormorant-unicase-latin-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap;size-adjust:118%;}
+@font-face{font-family:'Simonetta';src:url('/fonts/brand-campaignia2/simonetta-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap;}
+@font-face{font-family:'Simonetta';src:url('/fonts/brand-campaignia2/simonetta-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:swap;}
+@font-face{font-family:'Simonetta';src:url('/fonts/brand-campaignia2/simonetta-latin-900-normal.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap;}
+:root{
+  --accent-rgb:255,188,71;
+  --accent:#ffbc47;
+  --accent-text:#ffbc47;
+  --accent-text-rgb:255,188,71;
+  --accent-bright-rgb:255,205,112;
+  --accent-bright:#ffcd70;
+  --accent-pale-rgb:255,224,166;
+  --accent-pale:#ffe0a6;
+  --on-panel-rgb:240,240,240;
+  --on-panel:#f0f0f0;
+  --on-book-rgb:240,240,240;
+  --panel-rgb:20,20,20;
+  --panel:#141414;
+  --panel-deep-rgb:12,12,12;
+  --panel-deep:#0c0c0c;
+  --scrim-rgb:0,0,0;
+  --page-bg:#000000;
+  --page-bg-rgb:0,0,0;
+  --well-rgb:10,10,10;
+  --shelf-shadow-rgb:8,8,8;
+  --foil-rgb:255,200,97;
+  --foil:#ffc861;
+  --tooling-rgb:224,164,63;
+  --tooling:#e0a43f;
+  --page-title:#ffbc47;
+  --page-title-rgb:255,188,71;
+  --ink-bg:#111111;
+  --ink:#111111;
+  --surface-ink-text:#0a0a0a;
+  --surface-ink-text-rgb:10,10,10;
+  --hover-fill:#262626;
+  --hover-fill-rgb:38,38,38;
+  --hover-fill-text:#262626;
+  --gold-dim-label:#8a5f12;
+  --gold-dim-label-fill:#8a5f12;
+  --gold-dim-label-line:#8a5f12;
+  --gold-dim-label-line-rgb:138,95,18;
+  --quote-text:#6e6e6e;
+  --quote-text-rgb:110,110,110;
+  --hint-text:#8c8c8c;
+  --muted-text:#9e9e9e;
+  --gold-faint:#b08a3e;
+  --highlight:#ffc85c;
+  --highlight-rgb:255,200,92;
+  --highlight-fill:#ffc85c;
+  --label:#ffd98a;
+  --label-rgb:255,217,138;
+  --label-fill:#ffd98a;
+  --label-line:#ffd98a;
+  --soft-line:#bdbdbd;
+  --soft-line-rgb:189,189,189;
+  --soft-line-text:#bdbdbd;
+  --soft-line-text-rgb:189,189,189;
+  --button-cta:#e25229;
+  --button-cta-rgb:226,82,41;
+  --gold-dim:rgba(255,188,71,0.6);
+  --font-display:'Cormorant Unicase','Cinzel',Georgia,serif;
+  --font-label:'Cormorant Unicase','Cinzel',serif;
+  --font-heading:'Cormorant Unicase','Cormorant Garamond',Georgia,serif;
+  --font-body:'Simonetta','Crimson Text',Georgia,serif;
+  --cmp-display:'Cormorant Unicase','Cinzel',Georgia,serif;
+  --cmp-body:'Simonetta','Crimson Text',Georgia,serif;
+}

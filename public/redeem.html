@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="/images/Campaignia_Tab_Icon.png" />
 <link rel="stylesheet" href="/css/fonts.css">
 <link rel="stylesheet" href="/css/style.css">
-<script>/* v3.4.69 -- the page's brand (services/brands.js). The server names it in the cmp_brand cookie, and never for Campaignia; any other brand's theme sheet is laid over Campaignia's here, before the first paint, and the toolbar takes its page color. */(function(){var m=document.cookie.match(/(?:^|;\s*)cmp_brand=([a-z0-9-]+)/);if(!m||m[1]==='campaignia')return;document.write('<link rel="stylesheet" href="/css/themes/'+m[1]+'.css">');document.documentElement.setAttribute('data-brand',m[1]);document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('meta[name="theme-color"]'),c=getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim();if(t&&c)t.setAttribute('content',c);});})();</script>
+<script>/* v3.4.69 -- the page's brand (services/brands.js). The server names it in the cmp_brand cookie, and never for Campaignia; any other brand's theme sheet is laid over Campaignia's here, before the first paint, and the toolbar takes its page color. */(function(){var m=document.cookie.match(/(?:^|;\s*)cmp_brand=([a-z0-9-]+)/);if(!m||m[1]==='campaignia')return;document.write('<link rel="stylesheet" href="/css/themes/'+m[1]+'.css">');document.documentElement.setAttribute(/^campaignia\d/.test(m[1])?'data-look':'data-brand',m[1]);/* v3.8.71: a look-only Campaignia option keeps every Campaignia rule */document.addEventListener('DOMContentLoaded',function(){var t=document.querySelector('meta[name="theme-color"]'),c=getComputedStyle(document.documentElement).getPropertyValue('--page-bg').trim();if(t&&c)t.setAttribute('content',c);});})();</script>
 <!-- v3.1.43 -- TD-934. THE GIFT REDEMPTION PAGE. Spec: claude/GIFT_CERTIFICATES_SPEC.md section 4.
      Every rule is the server's: this page asks /api/gifts/status, /lookup and /redeem and says what
      they answer. Nothing here decides whether a gift is valid. -->
@@ -22,13 +22,13 @@
     padding: 32px; width: 100%; max-width: 440px; box-sizing: border-box; box-shadow: 0 8px 40px rgba(0,0,0,0.6); color: var(--accent-pale); }
   .auth-logo-wrap { display: flex; flex-direction: column; align-items: center; margin-bottom: 22px; gap: 10px; }
   .auth-logo-img { height: 72px; width: auto; max-width: 80%; }
-  .auth-title { font-family: 'Cinzel', Georgia, serif; font-size: 18px; color: var(--accent); text-align: center; letter-spacing: 1px; margin-bottom: 6px; }
+  .auth-title { font-family: var(--cmp-display, 'Cinzel', Georgia, serif); font-size: 18px; color: var(--accent); text-align: center; letter-spacing: 1px; margin-bottom: 6px; }
   .auth-subtitle { font-size: 13px; color: rgba(var(--accent-rgb),0.6); text-align: center; margin-bottom: 20px; line-height: 1.5; }
   .auth-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb),0.3), transparent); margin: 0 0 20px; }
   .auth-box .form-label { color: var(--accent-pale); } /* v3.1.54 -- brighter, as on the Gift page */
   .auth-box .form-input { background: rgba(255,255,255,0.05); border-color: rgba(var(--accent-rgb),0.2); color: var(--accent-pale); width: 100%; box-sizing: border-box;
     font-family: 'Courier New', monospace; letter-spacing: 1px; text-transform: uppercase; }
-  .auth-box .btn-primary { background: var(--accent); color: var(--surface-ink-text); border-color: var(--accent); font-family: 'Cinzel', Georgia, serif; letter-spacing: 1px;
+  .auth-box .btn-primary { background: var(--accent); color: var(--surface-ink-text); border-color: var(--accent); font-family: var(--cmp-display, 'Cinzel', Georgia, serif); letter-spacing: 1px;
     font-size: 13px; width: 100%; justify-content: center; padding: 12px; margin-top: 8px; }
   .auth-box .btn-primary:hover { background: var(--highlight-fill); }
   .auth-box .btn-primary[disabled] { opacity: 0.6; cursor: default; }
