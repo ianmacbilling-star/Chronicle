@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.74",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3874-rememoir-share-picture",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir: a share picture for pasted links.",
+        "detail": "A pasted rememoir.com link now shows the Rememoir picture, title and description in texts, emails and posts.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.73",
     "staged_on": "2026-12-04",
     "entries": [
