@@ -1,5 +1,47 @@
 [
   {
+    "version": "3.8.80",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3880-terms-privacy-both-brands",
+        "kind": "change",
+        "public": false,
+        "summary": "Terms and Privacy cover Campaignia and Rememoir (version 1.4).",
+        "detail": "Both pages now name So It Begins, LLC as running Campaignia and Rememoir, together the Services; the AI-training wording says we work to prevent it and rely on our providers, without a guarantee (Ian, 2026-12-05); contact is info@so-it-begins.com.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.79",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3879-so-it-begins-page",
+        "kind": "change",
+        "public": false,
+        "summary": "So It Begins company page at so-it-begins.com.",
+        "detail": "A page for the company with a big card for each brand, Campaignia and Rememoir. Also at /so-it-begins on any address, to preview on staging. so-it-begins.com has its own sitemap and share picture.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.78",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3878-rememoir-contact",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir page: Contact goes to info@rememoir.com.",
+        "detail": "info@ and support@rememoir.com forward to the Campaignia inbox through Cloudflare (Ian, 2026-12-05).",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.77",
     "staged_on": "2026-12-05",
     "entries": [

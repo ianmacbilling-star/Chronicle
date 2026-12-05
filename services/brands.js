@@ -35,7 +35,7 @@ const BRANDS = {
   campaignia3: { key: 'campaignia3', name: 'Campaignia Option 3', live: false, lookOnly: true, hosts: [], landing: [], sheet: '/css/themes/campaignia3.css' }   // v3.6.64: /memories, the new Story page (TD-1158)
 };
 const DEFAULT_BRAND = 'campaignia';
-const PROD_HOSTS = ['campaignia.com', 'www.campaignia.com', 'rememoir.com', 'www.rememoir.com'];   // v3.8.65: Rememoir's own address (Ian, 2026-12-04)   // the same list as server.js PROD_HOSTS
+const PROD_HOSTS = ['campaignia.com', 'www.campaignia.com', 'rememoir.com', 'www.rememoir.com', 'so-it-begins.com', 'www.so-it-begins.com'];   // v3.8.79: the So It Begins company page (no brand of its own)   // v3.8.65: Rememoir's own address (Ian, 2026-12-04)   // the same list as server.js PROD_HOSTS
 
 const COOKIE_BRAND = 'cmp_brand';          // what this page should show (read by the page)
 const COOKIE_SWITCH = 'cmp_brand_switch';  // the staging switch
