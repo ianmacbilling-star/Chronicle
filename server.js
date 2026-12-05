@@ -218,8 +218,9 @@ const aiLimiter = rateLimit({
 // landing-page staging-env allowlist.
 // ------------------------------------------------------------
 var PROD_HOSTS = ['campaignia.com', 'www.campaignia.com', 'rememoir.com', 'www.rememoir.com'];   // v3.8.65: the same list as services/brands.js
-// v3.8.65 -- REMEMOIR STAYS OUT OF SEARCH UNTIL IT LAUNCHES (Ian, 2026-12-04). Empty this list on launch day, with its sitemap.
-var HIDDEN_HOSTS = ['rememoir.com', 'www.rememoir.com'];
+// v3.8.65 -- REMEMOIR STAYED OUT OF SEARCH UNTIL IT LAUNCHED. v3.8.77 (Ian, 2026-12-05: "Lets not tell google and bing to stay out"): emptied.
+// A host listed here gets noindex on every page and a disallow-all robots.txt even on production.
+var HIDDEN_HOSTS = [];
 function isHiddenHost(req) { return HIDDEN_HOSTS.indexOf(String(req.hostname || '').toLowerCase()) !== -1; }
 function isProdHost(req) { return PROD_HOSTS.indexOf(String(req.hostname || '').toLowerCase()) !== -1; }
 
@@ -257,9 +258,18 @@ app.use(require('./services/brands').middleware(getDb));
 app.get('/robots.txt', function(req, res) {
   res.type('text/plain');
   var body = (isProdHost(req) && !isHiddenHost(req))
-    ? 'User-agent: *\r\nDisallow: /api/\r\nSitemap: ' + (process.env.PUBLIC_BASE_URL || '').replace(/\/$/, '') + '/sitemap.xml\r\n'
+    ? 'User-agent: *\r\nDisallow: /api/\r\nSitemap: ' + (isRememoirHost(req) ? 'https://rememoir.com' : (process.env.PUBLIC_BASE_URL || '').replace(/\/$/, '')) + '/sitemap.xml\r\n'   // v3.8.77: each brand's address names its own sitemap
     : 'User-agent: *\r\nDisallow: /\r\n';
   res.send(body);
+});
+
+// v3.8.77 -- REMEMOIR'S OWN SITEMAP (Ian, 2026-12-05). On rememoir.com the sitemap lists the Rememoir home page only; every other
+// address keeps Campaignia's sitemap index (routes/story-pages.js). The app pages on rememoir.com keep their campaignia.com canonicals.
+function isRememoirHost(req) { var h = String(req.hostname || '').toLowerCase(); return h === 'rememoir.com' || h === 'www.rememoir.com'; }
+app.get('/sitemap.xml', function (req, res, next) {
+  if (!isRememoirHost(req) || !isProdHost(req)) return next();
+  res.type('application/xml');
+  res.send('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n<url><loc>https://rememoir.com/</loc></url>\n</urlset>\n');
 });
 
 // v3.0.679 -- TD-146. THE APP BUNDLE MUST NOT BE SERVED STALE.
