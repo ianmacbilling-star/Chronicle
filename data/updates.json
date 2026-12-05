@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.80",
+    "staged_on": "2026-12-05",
+    "entries": [
+      {
+        "id": "3880-terms-privacy-both-brands",
+        "kind": "change",
+        "public": false,
+        "summary": "Terms and Privacy cover Campaignia and Rememoir (version 1.4).",
+        "detail": "Both pages now name So It Begins, LLC as running Campaignia and Rememoir, together the Services; the AI-training wording says we work to prevent it and rely on our providers, without a guarantee (Ian, 2026-12-05); contact is info@so-it-begins.com.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.79",
     "staged_on": "2026-12-05",
     "entries": [
