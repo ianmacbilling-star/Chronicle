@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.98",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3898-new-copper-not-frozen",
+        "kind": "fix",
+        "public": false,
+        "summary": "A brand-new Copper account no longer sees \"frozen\".",
+        "detail": "hadKeysOnce ignored nothing: subscription_status defaults to trialing on every account. Now: a pass, a Stripe subscription, a Free Trial whose full length ran out, or a contributor place.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.97",
     "staged_on": "2026-12-06",
     "entries": [
