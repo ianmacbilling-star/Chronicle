@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.84",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3884-campaignia-checkout-logo",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia checkout shows the new logo.",
+        "detail": "Campaignia accounts' Stripe checkout: name Campaignia, the white sword-pen wordmark, the red app icon, on the dark brown.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.83",
     "staged_on": "2026-12-06",
     "entries": [

@@ -152,7 +152,11 @@ async function updateCustomerEmail(customerId, email) {
 // branded session, the plain session (exactly what was sent before v3.8.83) is created instead. A guest (no account)
 // gets the plain session.
 const CHECKOUT_BRANDS = {
-  campaignia: { name: 'Campaignia', suffix: 'CAMPAIGNIA' },
+  // v3.8.84 (Ian, 2026-12-06: the new logo on Campaignia's checkout too): name, the white sword-pen wordmark and the red app icon.
+  // The dark brown is the one the dashboard already used, set here so the white logo can never land on a light page.
+  campaignia: { name: 'Campaignia', suffix: 'CAMPAIGNIA', site: 'https://campaignia.com',
+    settings: { display_name: 'Campaignia', background_color: '#3a230f' },
+    logo: '/images/Campaignia_Wordmark_White.png', icon: '/images/cmp-icon-v3-512.png' },
   brand2: { name: 'Rememoir', suffix: 'REMEMOIR', site: 'https://rememoir.com',
     settings: { display_name: 'Rememoir', background_color: '#fbf6ef', button_color: '#111111', font_family: 'lora', border_style: 'rounded' },
     logo: '/images/brand/rememoir-checkout-logo.png', icon: '/images/brand/rememoir-checkout-icon.png' }
