@@ -325,3 +325,6 @@ html[data-brand="brand2"] .moment-options .moment-prom-select{background:#ffffff
 html[data-brand="brand2"] .moment-options .review-cast-badge{background:rgba(122,140,184,0.18);color:#243663;}
 html[data-brand="brand2"] .moment-options .review-cast-badge.is-custom{background:#e5e6e1;color:#111111;}
 html[data-brand="brand2"] .moment-options .moment-opts-hint,html[data-brand="brand2"] .moment-options .moment-opts-note,html[data-brand="brand2"] .moment-options .moment-opts-loading,html[data-brand="brand2"] .moment-options .review-none{color:#55564f;}
+/* v3.8.94 (Ian, 2026-12-06: the Rememoir lettering on a story book with no picture was "too dark... maybe just some fade behind it"). A soft cream glow behind the dark lettering, and a size that fits the cover. */
+html[data-brand="brand2"] .cbook-art .rm-wordmark{font-size:21px !important;z-index:0;}
+html[data-brand="brand2"] .cbook-art .rm-wordmark::before{content:"";position:absolute;left:50%;top:45%;width:165%;height:330%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(251,246,239,0.92),rgba(251,246,239,0.62) 50%,rgba(251,246,239,0));z-index:-1;pointer-events:none;}

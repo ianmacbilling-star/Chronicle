@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.94",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3894-rememoir-book-logo",
+        "kind": "change",
+        "public": false,
+        "summary": "The Rememoir lettering on a story book reads clearly.",
+        "detail": "A story book with no picture shows the Rememoir lettering smaller, on a soft cream glow, instead of dark on dark.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.93",
     "staged_on": "2026-12-06",
     "entries": [
