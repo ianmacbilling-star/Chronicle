@@ -162,10 +162,10 @@ const CHECKOUT_BRANDS = {
     logo: '/images/brand/rememoir-checkout-logo.png', icon: '/images/brand/rememoir-checkout-icon.png' }
 };
 async function checkoutBrand(opts) {
-  if (!opts || opts.userId == null) return null;
+  if (!opts || (opts.userId == null && !opts.brandKey)) return null;
   try {
     const B = require('../brands');
-    const k = await B.accountBrand(require('../../database/db').getDb, opts.userId);
+    const k = opts.brandKey || await B.accountBrand(require('../../database/db').getDb, opts.userId);   // v3.8.90: a gift names its site's brand
     if (!CHECKOUT_BRANDS[k]) return null;
     let site = (process.env.APP_URL || 'https://campaignia.com').replace(/\/$/, '');
     try { if (CHECKOUT_BRANDS[k].site && B.isProdHost(new URL(site).hostname)) site = CHECKOUT_BRANDS[k].site; } catch (e) {}

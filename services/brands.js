@@ -399,6 +399,18 @@ function brandEmailHtml(key, html) {
   s = s.replace(/(?<![\w\/.@-])(?:www\.)?campaignia\.com(?![\w\/-])/gi, id.mailDomain);   // the address written as words (a footer)
   return brandEmailText(key, s);
 }
+// v3.8.90 -- THE BRAND OF THE SITE A REQUEST CAME FROM (Ian, 2026-12-06: a gift "wherever the gift is bought from should get
+// that brand"). The address decides (rememoir.com = Rememoir); elsewhere (staging, Railway) the page's own brand cookie, which
+// the page middleware sets. A brand switched off, or a look-only trial brand, counts as Campaignia. Works on API calls too.
+function siteBrand(req) {
+  try {
+    var host = req && req.hostname; var prod = isProdHost(host);
+    if (prod && onlyCampaignia(prod)) return DEFAULT_BRAND;
+    var k = hostBrand(host) || readCookie(req, COOKIE_BRAND);
+    return (k && allowed(k, prod) && !BRANDS[k].lookOnly) ? k : DEFAULT_BRAND;
+  } catch (e) { return DEFAULT_BRAND; }
+}
+module.exports.siteBrand = siteBrand;
 module.exports.accountBrand = accountBrand;
 module.exports.EMAIL_IDENTITY = EMAIL_IDENTITY;
 module.exports.brandEmailText = brandEmailText;

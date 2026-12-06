@@ -2290,6 +2290,7 @@ async function migrateGifts(pool) {
   await pool.query("INSERT INTO app_settings (setting_key, value) SELECT 'gift_convert_cents_per_token', '20' WHERE NOT EXISTS (SELECT 1 FROM app_settings WHERE setting_key = 'gift_convert_cents_per_token')");
   // v3.1.47 -- the code made at purchase is kept sealed (never plain) until the gift email has gone.
   await pool.query('ALTER TABLE gift_certificates ADD COLUMN IF NOT EXISTS code_sealed TEXT');
+  await pool.query('ALTER TABLE gift_certificates ADD COLUMN IF NOT EXISTS brand TEXT');   // v3.8.90: the site it was bought from (services/brands.js siteBrand); null = by the recipient
   // v3.1.47 -- THE CONFIRMED EMAIL, for the "someone gave you a gift" banner. Set when the sign-up link
   // is clicked (routes/auth.js /verify); a profile edit never changes it. Accounts already confirmed
   // before this release take their current address, ONCE (the marker stops it running again).

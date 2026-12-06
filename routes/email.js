@@ -1360,16 +1360,24 @@ function giftEmail(row, code) {
   return { subject: fromName + ' sent you a Campaignia gift', html: giftEmailHTML(g) };
 }
 
+// v3.8.90 -- A GIFT'S EMAILS COME IN THE BRAND OF THE SITE IT WAS BOUGHT ON (gift_certificates.brand, Ian 2026-12-06), for the
+// recipient, the buyer's copy, the receipt and the redeemed note. An older gift, or one made from the Dashboard, has none and
+// goes by each recipient's account as before.
+function _giftBrandOpts(row) {
+  var k = row && row.brand;
+  if (!k) return undefined;
+  try { var B = require('../services/brands'); return { brand: (k !== B.DEFAULT_BRAND && B.EMAIL_IDENTITY && B.EMAIL_IDENTITY[k]) ? k : null }; } catch (e) { return undefined; }
+}
 async function sendGiftEmail(row, code) {
   if (row) row = Object.assign({}, row, { message: require('../services/brands').keep(row.message) });   // v3.4.79 -- the buyer's message is not swapped
   var built = giftEmail(row, code);
-  await sendEmail(row.recipient_email, built.subject, built.html);
+  await sendEmail(row.recipient_email, built.subject, built.html, _giftBrandOpts(row));   // v3.8.90
   // v3.1.46 -- THE BUYER'S COPY, for a paid gift, once the recipient's has gone. Best-effort: the gift
   // is delivered whether or not this lands, so its failure is logged and never thrown.
   if (row && !row.comp && row.buyer_email && String(row.buyer_email).toLowerCase() !== String(row.recipient_email || '').toLowerCase()) {
     try {
       var copy = giftBuyerCopy(row, code);
-      await sendEmail(row.buyer_email, copy.subject, copy.html);
+      await sendEmail(row.buyer_email, copy.subject, copy.html, _giftBrandOpts(row));   // v3.8.90
     } catch (e) { console.error('[gifts] buyer copy failed for gift ' + row.id + ':', e && e.message); }
   }
   return true;
@@ -1418,7 +1426,7 @@ function giftRedeemedEmail(row) {
 async function sendGiftRedeemedEmail(row) {
   if (!row || row.comp || !row.buyer_email) return false;
   var built = giftRedeemedEmail(row);
-  await sendEmail(row.buyer_email, built.subject, built.html);
+  await sendEmail(row.buyer_email, built.subject, built.html, _giftBrandOpts(row));   // v3.8.90
   return true;
 }
 
@@ -1441,7 +1449,7 @@ function giftReceipt(row, code) {
 async function sendGiftReceiptEmail(row, code) {
   if (!row || !row.buyer_email) return false;
   var built = receiptEmail(row.buyer_name || 'there', giftReceipt(row, code));
-  await sendEmail(row.buyer_email, built.subject, built.html);
+  await sendEmail(row.buyer_email, built.subject, built.html, _giftBrandOpts(row));   // v3.8.90
   return true;
 }
 

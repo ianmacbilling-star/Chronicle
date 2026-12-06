@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.90",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3890-gift-site-brand",
+        "kind": "change",
+        "public": false,
+        "summary": "A gift takes the brand of the site it is bought on.",
+        "detail": "A gift bought on rememoir.com (or the Rememoir pages on staging) has a Rememoir checkout and Rememoir emails to the recipient and the buyer, even for a guest; one bought on Campaignia stays Campaignia. New gift_certificates.brand column; older and Dashboard gifts go by each recipient's account as before.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.89",
     "staged_on": "2026-12-06",
     "entries": [
