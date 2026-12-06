@@ -33,23 +33,25 @@ async function sendEmail(to, subject, html, opts) {
   // campaign/session (services/brands.js emailBrand, swapText, swapHtml). The sender stays Campaignia. People's
   // own words are wrapped by keep() where they are put in, and every marker is stripped here on every brand.
   // opts.noWords: messages written by people (the Guild) and reports to support are sent exactly as given.
-  var _subject = subject, _html = html;
+  var _subject = subject, _html = html; var _ident = null;   // v3.8.83
   try {
     var _B = require('../services/brands');
     var _bk = (opts && opts.noWords) ? null : await _B.emailBrand(getDb, to);
     if (_bk) { _subject = _B.swapText(_bk, _subject); _html = _B.swapHtml(_bk, _html); _html = _B.emailLook(_bk, _html); }   // v3.4.82: and the brand's colors
+    if (_bk && _B.EMAIL_IDENTITY && _B.EMAIL_IDENTITY[_bk]) { _ident = _B.EMAIL_IDENTITY[_bk]; _subject = _B.brandEmailText(_bk, _subject); _html = _B.brandEmailHtml(_bk, _html); }   // v3.8.83: the brand's name, sender and links
   } catch (_be) { console.error('[brand words] email: ' + (_be && _be.message || _be)); }
   if (_subject != null) _subject = String(_subject).replace(/[\u0001\u0002]/g, '');
   if (_html != null) _html = String(_html).replace(/[\u0001\u0002]/g, '');
 
   const payload = {
-    from: 'Campaignia <' + fromEmail + '>',
+    from: _ident ? (_ident.name + ' <' + _ident.from + '>') : ('Campaignia <' + fromEmail + '>'),   // v3.8.83: a Rememoir account's mail comes from rememoir.com
     to: to,
     subject: _subject,
     html: _html
   };
   if (opts && opts.bcc) payload.bcc = opts.bcc;
   if (opts && opts.replyTo) payload.replyTo = opts.replyTo;   // v3.3.06: the Resend SDK reads replyTo and drops reply_to, so every reply went to FROM_EMAIL
+  if (_ident && !(opts && opts.replyTo)) payload.replyTo = _ident.replyTo;   // v3.8.83
   const { data, error } = await resend.emails.send(payload);
 
   if (error) throw new Error(error.message);

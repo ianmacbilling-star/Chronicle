@@ -351,3 +351,45 @@ function returnBase(req, fallback) {
 module.exports = { returnBase: returnBase, BRANDS: BRANDS, DEFAULT_BRAND: DEFAULT_BRAND, isKnown: isKnown, isProdHost: isProdHost, pick: pick, forSignup: forSignup, isPagePath: isPagePath, landingBrand: landingBrand, middleware: middleware, choicesFor: choicesFor, canChoose: canChoose,
   WORDS: WORDS, wordsOn: wordsOn, keep: keep, stripKeep: stripKeep, swapText: swapText, swapHtml: swapHtml, emailBrand: emailBrand, helpWordsLine: helpWordsLine, emailLook: emailLook,
   SETTING_KEY: SETTING_KEY, enabledList: enabledList, defaultFor: defaultFor, loadEnabled: loadEnabled, saveEnabled: saveEnabled, adminView: adminView };   // v3.4.85
+
+// v3.8.83 -- BRANDED EMAILS AND CHECKOUT (Ian, 2026-12-06: "brand it by the buyer's account"). The brand an ACCOUNT
+// belongs to (users.home_brand), by user id: 'campaignia', 'brand2', ... A brand switched off, or a look-only trial
+// brand, counts as Campaignia. Never throws: a failed lookup answers Campaignia.
+async function accountBrand(getDb, userId) {
+  try {
+    if (userId == null) return DEFAULT_BRAND;
+    var prod = isProdHost(appHost());
+    if (!_loadedAt) await loadEnabled(getDb);
+    var db = await getDb();
+    var u = await db.prepare('SELECT home_brand FROM users WHERE id = ?').get(userId);
+    var k = (u && allowed(u.home_brand, prod)) ? u.home_brand : defaultFor(prod);
+    return (BRANDS[k] && !BRANDS[k].lookOnly) ? k : DEFAULT_BRAND;
+  } catch (e) { console.error('[brand] accountBrand: ' + (e && e.message || e)); return DEFAULT_BRAND; }
+}
+// Who an email to an account on another brand comes from, where its links go, and its name. Campaignia has none:
+// its emails are exactly as before. site is used only on production (staging links stay on staging).
+const EMAIL_IDENTITY = {
+  brand2: { name: 'Rememoir', from: 'noreply@rememoir.com', replyTo: 'support@rememoir.com', site: 'https://rememoir.com', mailDomain: 'rememoir.com', re: true }
+};
+// The brand's name, its own address and its own links in a Campaignia-built email. 'Campaignia' as a word becomes the
+// brand's name; never inside a picture's file name (Campaignia_Favicon.png) or an address (campaignia.com), which are
+// lower case or followed by _ . or a letter. The banner emailLook drew (chest icon + the word) becomes the brand's
+// lettering with no Campaignia icon.
+function brandEmailText(key, s) {
+  var id = EMAIL_IDENTITY[key]; if (!id || s == null) return s;
+  return String(s).replace(/(?<![\w\/.@-])Campaignia(?![\w@-]|\.\w)/g, id.name);
+}
+function brandEmailHtml(key, html) {
+  var id = EMAIL_IDENTITY[key]; if (!id || html == null) return html;
+  var s = String(html);
+  s = s.replace(/<img src="[^"]*Campaignia_Favicon\.png" width="52" height="52" alt="" style="[^"]*" \/>/g, '');
+  if (id.re) s = s.replace(/;">Campaignia<\/span><\/div>/g, ';"><span style="color:#b0603c;">' + id.name.slice(0, 2).toUpperCase() + '</span>' + id.name.slice(2).toUpperCase() + '</span></div>');
+  s = s.replace(/\b(support|info)@campaignia\.com\b/gi, function (m, who) { return who.toLowerCase() + '@' + id.mailDomain; });
+  if (isProdHost(appHost())) s = s.replace(/https:\/\/(?:www\.)?campaignia\.com(?=[\/"'\s<?#.,;:)]|$)/gi, id.site);
+  s = s.replace(/(?<![\w\/.@-])(?:www\.)?campaignia\.com(?![\w\/-])/gi, id.mailDomain);   // the address written as words (a footer)
+  return brandEmailText(key, s);
+}
+module.exports.accountBrand = accountBrand;
+module.exports.EMAIL_IDENTITY = EMAIL_IDENTITY;
+module.exports.brandEmailText = brandEmailText;
+module.exports.brandEmailHtml = brandEmailHtml;

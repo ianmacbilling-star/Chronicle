@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.83",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3883-brand-checkout-emails",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir checkout and emails in the Rememoir brand; card statements end with the brand.",
+        "detail": "By the buyer's account: a Rememoir account's Stripe checkout shows the Rememoir name, logo, cream background, black buttons and Lora, and its items are named Rememoir; every brand's one-time payments end the card statement with the brand (CAMPAIGNIA or REMEMOIR). If Stripe refuses the branding the plain checkout opens. Rememoir accounts' emails come from Rememoir <noreply@rememoir.com>, reply to support@rememoir.com, say Rememoir, show the Rememoir lettering in the banner and, on production, link to rememoir.com.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.82",
     "staged_on": "2026-12-06",
     "entries": [
