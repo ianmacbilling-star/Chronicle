@@ -152,7 +152,8 @@ router.post('/campaigns/:campaignId/invites', requireAuth, verifyCampaignDM, asy
         character_name: charInfo ? charInfo.name : null,
         character_class: charInfo ? charInfo.cls : null,
         invite_url: url,
-        expires_at: expires
+        expires_at: expires,
+        brand_user_id: req.session.userId   // v3.8.87: the email speaks the inviter's brand
       });
       emailSent = true;
     }
@@ -319,6 +320,7 @@ router.post('/invites/:token/accept', requireAuth, async function(req, res) {
         player_email: ctx.player_email,
         player_name: ctx.player_name || 'Adventurer',
         dm_name: ctx.dm_name || 'your Story Master',
+        brand_email: ctx.dm_email,   // v3.8.87: the story owner's brand
         campaign_name: ctx.campaign_name,
         character_name: charInfo ? charInfo.name : null,
         character_class: charInfo ? charInfo.cls : null,
@@ -636,7 +638,8 @@ router.post('/campaigns/:campaignId/invites/:inviteId/reactivate', requireAuth, 
         character_name: charInfo ? charInfo.name : null,
         character_class: charInfo ? charInfo.cls : null,
         invite_url: inviteUrl,
-        expires_at: newExpiry
+        expires_at: newExpiry,
+        brand_user_id: req.session.userId   // v3.8.87
       });
     }
   } catch (e) {

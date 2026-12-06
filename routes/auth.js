@@ -338,6 +338,7 @@ router.post('/register', async function(req, res) {
                 player_email: email.toLowerCase().trim(),
                 player_name: name.trim(),
                 dm_name: ctx.dm_name || 'your DM',
+                brand_email: ctx.dm_email,   // v3.8.87: the story owner's brand
                 campaign_name: ctx.campaign_name,
                 character_name: charInfo ? charInfo.name : null,
                 character_class: charInfo ? charInfo.cls : null,

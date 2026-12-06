@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.87",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3887-rememoir-email-wording",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir wording for the welcome, invitation and joining emails.",
+        "detail": "For Rememoir stories: welcome (stories, chapters, books), invitation to contribute, contributor joined, welcome to the story. Invitations and the welcome to the story follow the story owner's brand, so an invitee without an account still gets the Rememoir email and link. Campaignia emails unchanged.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.86",
     "staged_on": "2026-12-06",
     "entries": [
