@@ -47302,11 +47302,14 @@ function frozenBannerTick() {
   var bar = document.getElementById('frozen-banner');
   if (!bar) return;
   var t = frozenBannerText();
-  if (t === _frozenUi.shown) return;
-  _frozenUi.shown = t;
+  // v3.8.99 (testers, 2026-12-06): while invites are being looked up or one is waiting, the account bar (frozen or free Copper)
+  // stays hidden: accepting usually makes it untrue. The campaign bar inside a story is not held.
+  var hold = !!(t && (t === FROZEN_ACCOUNT_TEXT || (typeof FREE_COPPER_TEXT === 'string' && t === FREE_COPPER_TEXT)) && typeof inv93Quiet === 'function' && inv93Quiet());
+  if (t === _frozenUi.shown && hold === !!_frozenUi.hold) return;
+  _frozenUi.shown = t; _frozenUi.hold = hold;
   var tx = document.getElementById('frozen-banner-text');
   if (tx) tx.textContent = t;
-  bar.style.display = t ? 'block' : 'none';
+  bar.style.display = (t && !hold) ? 'block' : 'none';
   if (t === FROZEN_ACCOUNT_TEXT && !(typeof inv93Quiet === 'function' && inv93Quiet())) frozenSignInNotice();   // v3.8.93: an open invite comes first
 }
 function frozenSignInNotice() {

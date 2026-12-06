@@ -229,7 +229,7 @@ function welcomeHTML(name) {
       <div class="feature"><img src="${EMAIL_ASSET_BASE}/Campaignia_Mark.png" alt="" width="14" height="19" style="vertical-align:middle;margin-right:8px;" />Assemble it all into a graphic novel you can print and hold</div>
       <div class="text" style="margin-top:20px;">This is going to be good. Jump in and make something legendary &mdash; we can't wait to see what your heroes get up to. Enjoy the adventure!</div>
       <div style="text-align:center;margin:24px 0;">
-        <a href="https://campaignia.com" class="btn">Start Your Campaign</a>
+        <a href="${(process.env.APP_URL || 'https://campaignia.com').replace(/\/$/, '')}" class="btn">Start Your Campaign</a><!-- v3.8.99: the site's own address (staging stays on staging; production is campaignia.com, which a Rememoir email turns into rememoir.com) -->
       </div>
     </div>
     <div class="footer">

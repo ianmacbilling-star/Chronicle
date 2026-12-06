@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.99",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3899-welcome-link-and-bar",
+        "kind": "fix",
+        "public": false,
+        "summary": "Welcome email button uses the site address; the account bar waits while an invite is open.",
+        "detail": "The welcome email's Start button was written as https://campaignia.com, so on staging it left staging. The frozen / free-Copper bar is hidden while invites load or one is waiting.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.98",
     "staged_on": "2026-12-06",
     "entries": [
