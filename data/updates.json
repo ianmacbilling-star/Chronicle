@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.97",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3897-contributors",
+        "kind": "change",
+        "public": false,
+        "summary": "On Rememoir, \"Party Members\" reads \"Contributors\".",
+        "detail": "The Characters page heading (and any \"party member\") says Contributors on the Story brand.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.96",
     "staged_on": "2026-12-06",
     "entries": [

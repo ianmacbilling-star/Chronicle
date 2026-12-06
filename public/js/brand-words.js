@@ -17,7 +17,7 @@
 // THE LONG-TERM PLAN (option B): each place asks the brand for its word. The lists below carry over as they are.
 (function () {
   var WORDS = {
-    brand2: [['campaign', 'campaigns', 'story', 'stories'], ['session', 'sessions', 'chapter', 'chapters']]
+    brand2: [['campaign', 'campaigns', 'story', 'stories'], ['session', 'sessions', 'chapter', 'chapters'], ['party member', 'party members', 'contributor', 'contributors']]   // v3.8.97 (Ian, 2026-12-06): members on Rememoir are contributors
   };
   // v3.8.54 (Ian, 2026-12-02: "Rememoir isn't final but it's definitely not going to be story") -- the brand's product name.
   // Campaignia becomes this name on screen, in titles and tooltips; web and email addresses (campaignia.com) are left alone,
