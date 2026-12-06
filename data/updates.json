@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.82",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3882-share-pictures-tagline",
+        "kind": "change",
+        "public": false,
+        "summary": "Share pictures: Campaignia gains a tagline; the company picture shows both brand pictures; no dice on the company page.",
+        "detail": "Campaignia_Share_2.jpg (logo, gold rule, \"Turn your campaign into a graphic novel\", \"Printed books from your game sessions\") for the home page, Library and Our Story; so-it-begins-share-2.jpg stacks the Campaignia and Rememoir share pictures; the company card picture is cropped above the dice (campaignia-card-2.jpg). New file names so caches and link previews refresh; the old files stay.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.81",
     "staged_on": "2026-12-06",
     "entries": [
