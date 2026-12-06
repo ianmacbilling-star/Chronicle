@@ -1639,3 +1639,16 @@ module.exports = { sendEmailChangeConfirmEmail, sendEmailChangeNoticeEmail, disp
 module.exports.sendMarketplaceEmail = function (to, subject, html, replyTo) {
   return sendEmail(to, subject, html, replyTo ? { replyTo: replyTo, noWords: true } : { noWords: true });   // v3.4.79 -- members' own messages, sent as written
 };
+
+// v3.8.81 -- THE SO IT BEGINS CONTACT FORM (Ian, 2026-12-06). A visitor's message from so-it-begins.com goes to
+// info@so-it-begins.com (Cloudflare forwards it to Ian's Zoho inbox) with the visitor as reply-to; the page never shows an
+// address. Sent exactly as written (noWords). Throws on failure so the form can say it did not send.
+module.exports.sendContactEmail = function (o) {
+  function esc(v) { return String(v == null ? '' : v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  var html = '<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.6;color:#222;">' +
+    '<p><strong>From:</strong> ' + esc(o.email) + '</p>' +
+    '<p><strong>Subject:</strong> ' + esc(o.subject) + '</p>' +
+    '<pre style="white-space:pre-wrap;font-family:inherit;background:#f4f4f4;border:1px solid #ddd;padding:12px;">' + esc(o.message) + '</pre>' +
+    '<p style="color:#888;font-size:12px;">Sent from the contact form on ' + esc(o.site || 'so-it-begins.com') + ', ' + esc(new Date().toISOString()) + '</p></div>';
+  return sendEmail(process.env.CONTACT_EMAIL || 'info@so-it-begins.com', '[so-it-begins.com] ' + String(o.subject).slice(0, 160), html, { replyTo: o.email, noWords: true });
+};

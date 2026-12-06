@@ -513,5 +513,30 @@ router.post('/report', async function (req, res) {
   }
 });
 
+// v3.8.81 -- POST /api/public/contact: the So It Begins contact form (views/so-it-begins.html). Signed out, so it is
+// guarded: a hidden "website" field only bots fill (answered as if sent, nothing mailed), a valid email, a subject and a
+// message within limits, and at most 5 sends an hour from one address (in memory, per process; enough for a contact form).
+var _contactHits = {};
+router.post('/contact', async function (req, res) {
+  try {
+    var b = req.body || {};
+    if (String(b.website || '').trim()) return res.json({ ok: true });
+    var email = String(b.email || '').trim().slice(0, 200);
+    var subject = String(b.subject || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 160);
+    var message = String(b.message || '').trim().slice(0, 5000);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email address.' });
+    if (!subject || !message) return res.status(400).json({ error: 'Please fill in the subject and message.' });
+    var ip = String(req.ip || 'unknown'), now = Date.now();
+    var hits = (_contactHits[ip] || []).filter(function (t) { return now - t < 3600000; });
+    if (hits.length >= 5) return res.status(429).json({ error: 'Too many messages from here. Please try again later.' });
+    hits.push(now); _contactHits[ip] = hits;
+    await require('./email').sendContactEmail({ email: email, subject: subject, message: message, site: String(req.hostname || '') });
+    res.json({ ok: true });
+  } catch (e) {
+    console.error('[contact] send failed:', e && e.message ? e.message : e);
+    res.status(500).json({ error: 'Sorry, that did not send. Please try again in a moment.' });
+  }
+});
+
 module.exports = router;
 module.exports.storyCoverPath = storyCoverPath;   // v3.3.39 -- My Stuff > Published Stories shows the same cover (routes/pdf.js my-stories)

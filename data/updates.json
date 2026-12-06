@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.81",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3881-company-contact-form",
+        "kind": "change",
+        "public": false,
+        "summary": "So It Begins page: a Contact form instead of an email address.",
+        "detail": "The footer Contact link opens a form (email, subject, message) that sends to info@so-it-begins.com with the visitor as reply-to. A hidden field catches bots; 5 messages an hour per address.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.80",
     "staged_on": "2026-12-05",
     "entries": [
