@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.85",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3885-rememoir-email-logo",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir emails show the REMEMOIR logo picture.",
+        "detail": "The banner was lettering in a stand-in font (email programs cannot load the logo font); it is now the logo picture Stripe checkout uses.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.84",
     "staged_on": "2026-12-06",
     "entries": [

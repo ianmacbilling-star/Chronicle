@@ -369,7 +369,7 @@ async function accountBrand(getDb, userId) {
 // Who an email to an account on another brand comes from, where its links go, and its name. Campaignia has none:
 // its emails are exactly as before. site is used only on production (staging links stay on staging).
 const EMAIL_IDENTITY = {
-  brand2: { name: 'Rememoir', from: 'noreply@rememoir.com', replyTo: 'support@rememoir.com', site: 'https://rememoir.com', mailDomain: 'rememoir.com', re: true }
+  brand2: { name: 'Rememoir', from: 'noreply@rememoir.com', replyTo: 'support@rememoir.com', site: 'https://rememoir.com', mailDomain: 'rememoir.com', logo: 'brand/rememoir-checkout-logo.png', logoWidth: 260 }
 };
 // The brand's name, its own address and its own links in a Campaignia-built email. 'Campaignia' as a word becomes the
 // brand's name; never inside a picture's file name (Campaignia_Favicon.png) or an address (campaignia.com), which are
@@ -382,8 +382,11 @@ function brandEmailText(key, s) {
 function brandEmailHtml(key, html) {
   var id = EMAIL_IDENTITY[key]; if (!id || html == null) return html;
   var s = String(html);
-  s = s.replace(/<img src="[^"]*Campaignia_Favicon\.png" width="52" height="52" alt="" style="[^"]*" \/>/g, '');
-  if (id.re) s = s.replace(/;">Campaignia<\/span><\/div>/g, ';"><span style="color:#b0603c;">' + id.name.slice(0, 2).toUpperCase() + '</span>' + id.name.slice(2).toUpperCase() + '</span></div>');
+  // v3.8.85 (Ian, 2026-12-06: the lettered banner "doesn't look quite right"): email programs cannot load the logo font, so the
+  // banner is the logo PICTURE (the one Stripe checkout shows), from the same picture folder as the icon it replaces.
+  if (id.logo) s = s.replace(/<img src="([^"]*)Campaignia_Favicon\.png" width="52" height="52" alt="" style="[^"]*" \/><span style="[^"]*">Campaignia<\/span><\/div>/g, function (m, base) {
+    return '<img src="' + base + id.logo + '" width="' + id.logoWidth + '" alt="' + id.name + '" style="display:inline-block;border:0;max-width:100%;height:auto;" /></div>';
+  });
   s = s.replace(/\b(support|info)@campaignia\.com\b/gi, function (m, who) { return who.toLowerCase() + '@' + id.mailDomain; });
   if (isProdHost(appHost())) s = s.replace(/https:\/\/(?:www\.)?campaignia\.com(?=[\/"'\s<?#.,;:)]|$)/gi, id.site);
   s = s.replace(/(?<![\w\/.@-])(?:www\.)?campaignia\.com(?![\w\/-])/gi, id.mailDomain);   // the address written as words (a footer)
