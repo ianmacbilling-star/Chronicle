@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.91",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3891-rememoir-family-default",
+        "kind": "change",
+        "public": false,
+        "summary": "New Rememoir stories start as Family Story, not Fantasy.",
+        "detail": "The new-story form on Rememoir starts with Family Story chosen, and the server gives a Rememoir account's story with no genre Family Story. Campaignia unchanged (Fantasy); existing stories untouched.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.90",
     "staged_on": "2026-12-06",
     "entries": [

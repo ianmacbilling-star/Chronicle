@@ -27825,7 +27825,7 @@ function openCampaignSettings(id, ev, _tierChecked) {
   if (dsEl) dsEl.value = (c && c.description) ? c.description : '';
   var nmWarn = document.getElementById('cs-name-warn');
   if (nmWarn) nmWarn.style.display = 'none';
-  _csGenres = csGenresFrom(c && c.genres);
+  _csGenres = c ? csGenresFrom(c.genres) : (document.documentElement.getAttribute('data-brand') === 'brand2' ? ['family'] : csGenresFrom(null));   // v3.8.91: a new Rememoir story starts as Family Story (Ian)
   if (cpEl) cpromptCount(cpEl); else csGenreRender();
   var err = document.getElementById('campaign-settings-error');
   if (err) err.classList.add('hidden');
