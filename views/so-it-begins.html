@@ -15,7 +15,7 @@
 <meta property="og:image:alt" content="So It Begins, LLC: Every story starts somewhere. Campaignia and Rememoir.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://so-it-begins.com/images/company/so-it-begins-share.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://so-it-begins.com/#org","name":"So It Begins, LLC","legalName":"So It Begins, LLC","url":"https://so-it-begins.com/","email":"info@so-it-begins.com","brand":[{"@type":"Brand","name":"Campaignia","url":"https://campaignia.com/"},{"@type":"Brand","name":"Rememoir","url":"https://rememoir.com/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://so-it-begins.com/#org","name":"So It Begins, LLC","legalName":"So It Begins, LLC","url":"https://so-it-begins.com/","brand":[{"@type":"Brand","name":"Campaignia","url":"https://campaignia.com/"},{"@type":"Brand","name":"Rememoir","url":"https://rememoir.com/"}]}</script>
 
 <style>
 @font-face{font-display:swap;font-family:Lora;src:url('/fonts/brand2/lora-latin-500-normal.woff2') format('woff2');font-weight:500}
@@ -60,6 +60,25 @@ header{padding:34px 0}
 .c2 .go{background:#111;color:#fff}
 footer{border-top:1px solid #dcd8cf;padding:26px 0 40px;font-size:14px;color:#6b6860;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 footer a{color:#6b6860;text-decoration:none;margin-left:22px}
+/* v3.8.81 (Ian, 2026-12-06): Contact opens a form; no address on the page */
+.ct{position:fixed;inset:0;background:rgba(20,20,20,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}
+.ct.open{display:flex}
+.ct form,.ct .done{background:#fbf9f4;border-radius:18px;width:100%;max-width:520px;padding:30px 30px 26px;box-shadow:0 24px 60px -20px rgba(0,0,0,.5);position:relative}
+.ct h3{font-family:Lora,Georgia,serif;font-weight:500;font-size:26px;margin:0 0 6px}
+.ct .sub{color:#6b6860;font-size:15px;margin:0 0 18px}
+.ct label{display:block;font-size:13px;font-weight:600;color:#3d3b36;margin:12px 0 5px}
+.ct input,.ct textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1px solid #d6d1c6;border-radius:10px;background:#fff;color:#141414}
+.ct textarea{min-height:140px;resize:vertical}
+.ct input:focus,.ct textarea:focus{outline:2px solid #141414;outline-offset:1px}
+.ct .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ct .row{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.ct button{font:inherit;font-weight:600;font-size:15px;padding:12px 22px;border-radius:999px;border:0;cursor:pointer}
+.ct .send{background:#141414;color:#fff}.ct .send:disabled{opacity:.5;cursor:default}
+.ct .cancel{background:transparent;color:#3d3b36}
+.ct .x{position:absolute;top:14px;right:16px;background:none;border:0;font-size:24px;line-height:1;color:#8a877f;cursor:pointer;padding:4px}
+.ct .err{color:#a3341f;font-size:14px;margin:12px 0 0;min-height:1em}
+footer button.lnk{background:none;border:0;font:inherit;color:#6b6860;cursor:pointer;padding:0;margin-left:22px}
+@media (max-width:820px){footer button.lnk{margin:0 18px 0 0}}
 @media (max-width:820px){.cards{grid-template-columns:1fr}.card{min-height:0}.pic{height:260px}footer a{margin:0 18px 0 0}}
 </style></head><body>
 <div class="wrap">
@@ -88,7 +107,45 @@ footer a{color:#6b6860;text-decoration:none;margin-left:22px}
       </div>
     </a>
   </section>
-  <footer><span>&copy; <span id="yr">2026</span> So It Begins, LLC</span><span><a href="mailto:info@so-it-begins.com">info@so-it-begins.com</a><a href="https://campaignia.com/privacy.html">Privacy</a><a href="https://campaignia.com/terms.html">Terms</a></span></footer>
+  <footer><span>&copy; <span id="yr">2026</span> So It Begins, LLC</span><span><button type="button" class="lnk" id="ctOpen">Contact</button><a href="https://campaignia.com/privacy.html">Privacy</a><a href="https://campaignia.com/terms.html">Terms</a></span></footer>
 </div>
 <script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<!-- v3.8.81: the contact form (POST /api/public/contact, routes/public.js) -->
+<div class="ct" id="ct" role="dialog" aria-modal="true" aria-labelledby="ctT">
+  <form id="ctF" novalidate>
+    <button type="button" class="x" data-close aria-label="Close">&times;</button>
+    <h3 id="ctT">Get in touch</h3>
+    <p class="sub">We read every message and reply by email.</p>
+    <label for="ctE">Your email</label><input id="ctE" name="email" type="email" autocomplete="email" maxlength="200" required>
+    <label for="ctS">Subject</label><input id="ctS" name="subject" type="text" maxlength="160" required>
+    <label for="ctM">Message</label><textarea id="ctM" name="message" maxlength="5000" required></textarea>
+    <div class="hp" aria-hidden="true"><label for="ctW">Website</label><input id="ctW" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+    <p class="err" id="ctErr" role="alert"></p>
+    <div class="row"><button type="button" class="cancel" data-close>Cancel</button><button type="submit" class="send" id="ctGo">Send</button></div>
+  </form>
+  <div class="done" id="ctDone" hidden><button type="button" class="x" data-close aria-label="Close">&times;</button><h3>Thank you</h3><p class="sub" style="margin:0">Your message is on its way. We&rsquo;ll reply to the email you gave us.</p><div class="row"><button type="button" class="send" data-close>Close</button></div></div>
+</div>
+<script>
+(function(){
+  var ct=document.getElementById('ct'),f=document.getElementById('ctF'),done=document.getElementById('ctDone'),err=document.getElementById('ctErr'),go=document.getElementById('ctGo');
+  function open(){f.hidden=false;done.hidden=true;err.textContent='';ct.classList.add('open');setTimeout(function(){document.getElementById('ctE').focus();},30);}
+  function shut(){ct.classList.remove('open');}
+  document.getElementById('ctOpen').addEventListener('click',open);
+  [].forEach.call(document.querySelectorAll('[data-close]'),function(b){b.addEventListener('click',shut);});
+  ct.addEventListener('click',function(e){if(e.target===ct)shut();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')shut();});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();err.textContent='';
+    var d={email:f.email.value.trim(),subject:f.subject.value.trim(),message:f.message.value.trim(),website:f.website.value};
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){err.textContent='Please enter a valid email address.';return;}
+    if(!d.subject||!d.message){err.textContent='Please fill in the subject and message.';return;}
+    go.disabled=true;go.textContent='Sending\u2026';
+    fetch('/api/public/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+      .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})
+      .then(function(x){if(x.ok&&x.j.ok){f.reset();f.hidden=true;done.hidden=false;}else{err.textContent=(x.j&&x.j.error)||'Sorry, that did not send. Please try again in a moment.';}})
+      .catch(function(){err.textContent='Sorry, that did not send. Please check your connection and try again.';})
+      .then(function(){go.disabled=false;go.textContent='Send';});
+  });
+})();
+</script>
 </body></html>
