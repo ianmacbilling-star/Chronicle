@@ -33,23 +33,25 @@ async function sendEmail(to, subject, html, opts) {
   // campaign/session (services/brands.js emailBrand, swapText, swapHtml). The sender stays Campaignia. People's
   // own words are wrapped by keep() where they are put in, and every marker is stripped here on every brand.
   // opts.noWords: messages written by people (the Guild) and reports to support are sent exactly as given.
-  var _subject = subject, _html = html;
+  var _subject = subject, _html = html; var _ident = null;   // v3.8.83
   try {
     var _B = require('../services/brands');
-    var _bk = (opts && opts.noWords) ? null : await _B.emailBrand(getDb, to);
+    var _bk = (opts && opts.noWords) ? null : ((opts && opts.brand !== undefined) ? opts.brand : await _B.emailBrand(getDb, to));   // v3.8.87: a caller may name the brand (an invitee may have no account yet)
     if (_bk) { _subject = _B.swapText(_bk, _subject); _html = _B.swapHtml(_bk, _html); _html = _B.emailLook(_bk, _html); }   // v3.4.82: and the brand's colors
+    if (_bk && _B.EMAIL_IDENTITY && _B.EMAIL_IDENTITY[_bk]) { _ident = _B.EMAIL_IDENTITY[_bk]; _subject = _B.brandEmailText(_bk, _subject); _html = _B.brandEmailHtml(_bk, _html); }   // v3.8.83: the brand's name, sender and links
   } catch (_be) { console.error('[brand words] email: ' + (_be && _be.message || _be)); }
   if (_subject != null) _subject = String(_subject).replace(/[\u0001\u0002]/g, '');
   if (_html != null) _html = String(_html).replace(/[\u0001\u0002]/g, '');
 
   const payload = {
-    from: 'Campaignia <' + fromEmail + '>',
+    from: _ident ? (_ident.name + ' <' + _ident.from + '>') : ('Campaignia <' + fromEmail + '>'),   // v3.8.83: a Rememoir account's mail comes from rememoir.com
     to: to,
     subject: _subject,
     html: _html
   };
   if (opts && opts.bcc) payload.bcc = opts.bcc;
   if (opts && opts.replyTo) payload.replyTo = opts.replyTo;   // v3.3.06: the Resend SDK reads replyTo and drops reply_to, so every reply went to FROM_EMAIL
+  if (_ident && !(opts && opts.replyTo)) payload.replyTo = _ident.replyTo;   // v3.8.83
   const { data, error } = await resend.emails.send(payload);
 
   if (error) throw new Error(error.message);
@@ -137,6 +139,61 @@ function verifyEmailHTML(name, verifyUrl) {
 </html>`;
 }
 
+// v3.8.87 -- REMEMOIR WORDING (Ian, 2026-12-06; contributors, not players). Four emails had gamer wording for a Rememoir
+// account: welcome, invite, someone joined, welcome to the story. They keep their Campaignia layout and the Rememoir text
+// replaces fixed sentences of it (_rw); sendEmail then gives them Rememoir's name, sender, logo, footer and links. The brand
+// is the story owner's: brand_user_id (the inviter) or brand_email (the owner), else the recipient's. Campaignia unchanged.
+async function _rmBrand(o, to) {
+  try {
+    var B = require('../services/brands');
+    if (o && o.brand_user_id != null) { var k = await B.accountBrand(getDb, o.brand_user_id); return (k !== B.DEFAULT_BRAND && B.EMAIL_IDENTITY && B.EMAIL_IDENTITY[k]) ? k : null; }
+    var e = (o && o.brand_email) || to;
+    return e ? await B.emailBrand(getDb, e) : null;
+  } catch (e) { console.error('[rememoir wording] brand: ' + (e && e.message || e)); return null; }
+}
+function _rw(html, pairs) { var s = String(html); pairs.forEach(function (p) { s = s.split(p[0]).join(p[1]); }); return s; }
+function _rmWelcome(html) {
+  return _rw(String(html).replace(/<img src=\"[^\"]*\/Campaignia_Mark\.png\" alt=\"\" width=\"14\" height=\"19\" style=\"vertical-align:middle;margin-right:8px;\" \/>/g, ''), [
+    ["Thank you for signing up &mdash; we're absolutely thrilled to have you. Campaignia turns your imagination into illustrated comics and print-ready graphic novels, so the stories you tell become something you can hold, share, and keep forever.",
+     'Thank you for joining us. Rememoir turns your memories, notes and photos into beautifully illustrated books, so the stories that matter become something you can hold, share and keep forever.'],
+    ['Turn your session transcripts into illustrated story panels', 'Write or upload your stories, a chapter at a time'],
+    ['AI-powered moment extraction that finds the scenes worth drawing', 'We find the moments worth illustrating'],
+    ['Original AI art for your panels, in the style you choose', 'Original artwork in the style you choose'],
+    ['Assemble it all into a graphic novel you can print and hold', 'Put it all together into a book you can print and give'],
+    ["This is going to be good. Jump in and make something legendary &mdash; we can't wait to see what your heroes get up to. Enjoy the adventure!", "We can't wait to see the stories you'll tell."],
+    ['>Start Your Campaign</a>', '>Start Your Story</a>']
+  ]);
+}
+function _rmInvite(html) {
+  return _rw(html, [
+    [' invited you to a campaign</div>', ' invited you to contribute to a story</div>'],
+    ['A place in the story awaits you.', 'Your memories belong in this story too.'],
+    [';">Campaign</div>', ';">Story</div>'],
+    ['>Playing as</div>', '>Appearing as</div>']
+  ]);
+}
+function _rmJoin(html, playerName) {
+  return _rw(html, [
+    ['Your invitation has been accepted. The party grows.', 'Your invitation has been accepted. ' + playerName + ' is now a contributor to your story.'],
+    ['Our thanks for bringing a new adventurer to Campaignia.', 'Our thanks for bringing a new storyteller to Rememoir.'],
+    [';">Player</div>', ';">Contributor</div>'],
+    ['>Now playing</div>', '>Appearing as</div>'],
+    ['>In campaign</div>', '>Story</div>'],
+    ['>Open Campaign</a>', '>Open Story</a>']
+  ]);
+}
+function _rmPlayerWelcome(html) {
+  return _rw(html, [
+    ["You've successfully joined ", "You're now a contributor to "],
+    ["'s campaign. Your place in the story is secured.", "'s story."],
+    [';">Campaign</div>', ';">Story</div>'],
+    ['>Your character</div>', '>Appearing as</div>'],
+    ['>Run by</div>', '>Started by</div>'],
+    ['>Enter the Campaign</a>', '>Open the Story</a>'],
+    ['From here you can view storyboards, see your fellow adventurers, and follow the story as it unfolds. Create your own version, build your own storyboard &mdash; the adventure begins.',
+     'From here you can read the story as it grows, see who else is contributing, and add your own memories and chapters.']
+  ]);
+}
 function welcomeHTML(name) {
   return `
 <!DOCTYPE html>
@@ -172,7 +229,7 @@ function welcomeHTML(name) {
       <div class="feature"><img src="${EMAIL_ASSET_BASE}/Campaignia_Mark.png" alt="" width="14" height="19" style="vertical-align:middle;margin-right:8px;" />Assemble it all into a graphic novel you can print and hold</div>
       <div class="text" style="margin-top:20px;">This is going to be good. Jump in and make something legendary &mdash; we can't wait to see what your heroes get up to. Enjoy the adventure!</div>
       <div style="text-align:center;margin:24px 0;">
-        <a href="https://campaignia.com" class="btn">Start Your Campaign</a>
+        <a href="${(process.env.APP_URL || 'https://campaignia.com').replace(/\/$/, '')}" class="btn">Start Your Campaign</a><!-- v3.8.99: the site's own address (staging stays on staging; production is campaignia.com, which a Rememoir email turns into rememoir.com) -->
       </div>
     </div>
     <div class="footer">
@@ -280,7 +337,9 @@ async function sendVerificationEmail(userId, name, email) {
 // Internal function to send welcome email (called from auth route)
 async function sendWelcomeEmail(name, email) {
   try {
-    await sendEmail(email, 'Welcome to Campaignia — Your adventure begins!', welcomeHTML(name));
+    var _wb = await _rmBrand({}, email);   // v3.8.87 -- Rememoir wording (Ian, 2026-12-06)
+    if (_wb === 'brand2') await sendEmail(email, 'Welcome to Rememoir — let\'s keep your stories', _rmWelcome(welcomeHTML(name)), { brand: _wb });
+    else await sendEmail(email, 'Welcome to Campaignia — Your adventure begins!', welcomeHTML(name));
   } catch(e) {
     console.error('Welcome email error:', e.message); // Non-fatal
   }
@@ -441,9 +500,11 @@ async function sendInviteEmail(opts) {
   // opts: { to_email, dm_name, campaign_name, character_name, character_class, invite_url, expires_at }
   try {
     opts = Object.assign({}, opts, { campaign_name: require('../services/brands').keep(opts.campaign_name), character_name: require('../services/brands').keep(opts.character_name), character_class: require('../services/brands').keep(opts.character_class) });   // v3.4.79 -- people's words are not swapped
-    const subject = `${opts.dm_name} invited you to ${opts.campaign_name}`;
-    const html = inviteEmailHTML(opts.to_email, opts.dm_name, opts.campaign_name, opts.character_name, opts.character_class, opts.invite_url, opts.expires_at);
-    await sendEmail(opts.to_email, subject, html);
+    const _ib = await _rmBrand(opts, opts.to_email);   // v3.8.87 -- by the inviter's brand: the invitee may have no account
+    const subject = _ib === 'brand2' ? `${opts.dm_name} invited you to contribute to ${opts.campaign_name}` : `${opts.dm_name} invited you to ${opts.campaign_name}`;
+    let html = inviteEmailHTML(opts.to_email, opts.dm_name, opts.campaign_name, opts.character_name, opts.character_class, opts.invite_url, opts.expires_at);
+    if (_ib === 'brand2') html = _rmInvite(html);
+    await sendEmail(opts.to_email, subject, html, _ib ? { brand: _ib } : undefined);
   } catch (e) {
     console.error('Invite email error:', e.message); // Non-fatal
   }
@@ -455,7 +516,9 @@ async function sendJoinNotificationEmail(opts) {
   try {
     opts = Object.assign({}, opts, { campaign_name: require('../services/brands').keep(opts.campaign_name), character_name: require('../services/brands').keep(opts.character_name), character_class: require('../services/brands').keep(opts.character_class) });   // v3.4.79 -- people's words are not swapped
     const subject = `${opts.player_name} joined ${opts.campaign_name}`;
-    const html = joinNotificationHTML(opts.dm_name, opts.player_name, opts.player_email, opts.campaign_name, opts.character_name, opts.character_class, opts.campaign_url, opts.bonus_tokens);
+    let html = joinNotificationHTML(opts.dm_name, opts.player_name, opts.player_email, opts.campaign_name, opts.character_name, opts.character_class, opts.campaign_url, opts.bonus_tokens);
+    const _jb = await _rmBrand({}, opts.dm_email);   // v3.8.87
+    if (_jb === 'brand2') html = _rmJoin(html, opts.player_name);
     await sendEmail(opts.dm_email, subject, html);
   } catch (e) {
     console.error('Join notification email error:', e.message); // Non-fatal
@@ -468,8 +531,10 @@ async function sendPlayerJoinedWelcomeEmail(opts) {
   try {
     opts = Object.assign({}, opts, { campaign_name: require('../services/brands').keep(opts.campaign_name), character_name: require('../services/brands').keep(opts.character_name), character_class: require('../services/brands').keep(opts.character_class) });   // v3.4.79 -- people's words are not swapped
     const subject = `Welcome to ${opts.campaign_name}`;
-    const html = playerJoinedWelcomeHTML(opts.player_name, opts.dm_name, opts.campaign_name, opts.character_name, opts.character_class, opts.campaign_url);
-    await sendEmail(opts.player_email, subject, html);
+    let html = playerJoinedWelcomeHTML(opts.player_name, opts.dm_name, opts.campaign_name, opts.character_name, opts.character_class, opts.campaign_url);
+    const _pb = await _rmBrand(opts, opts.player_email);   // v3.8.87 -- by the story owner's brand (brand_email)
+    if (_pb === 'brand2') html = _rmPlayerWelcome(html);
+    await sendEmail(opts.player_email, subject, html, _pb ? { brand: _pb } : undefined);
   } catch (e) {
     console.error('Player welcome email error:', e.message); // Non-fatal
   }
@@ -1295,16 +1360,24 @@ function giftEmail(row, code) {
   return { subject: fromName + ' sent you a Campaignia gift', html: giftEmailHTML(g) };
 }
 
+// v3.8.90 -- A GIFT'S EMAILS COME IN THE BRAND OF THE SITE IT WAS BOUGHT ON (gift_certificates.brand, Ian 2026-12-06), for the
+// recipient, the buyer's copy, the receipt and the redeemed note. An older gift, or one made from the Dashboard, has none and
+// goes by each recipient's account as before.
+function _giftBrandOpts(row) {
+  var k = row && row.brand;
+  if (!k) return undefined;
+  try { var B = require('../services/brands'); return { brand: (k !== B.DEFAULT_BRAND && B.EMAIL_IDENTITY && B.EMAIL_IDENTITY[k]) ? k : null }; } catch (e) { return undefined; }
+}
 async function sendGiftEmail(row, code) {
   if (row) row = Object.assign({}, row, { message: require('../services/brands').keep(row.message) });   // v3.4.79 -- the buyer's message is not swapped
   var built = giftEmail(row, code);
-  await sendEmail(row.recipient_email, built.subject, built.html);
+  await sendEmail(row.recipient_email, built.subject, built.html, _giftBrandOpts(row));   // v3.8.90
   // v3.1.46 -- THE BUYER'S COPY, for a paid gift, once the recipient's has gone. Best-effort: the gift
   // is delivered whether or not this lands, so its failure is logged and never thrown.
   if (row && !row.comp && row.buyer_email && String(row.buyer_email).toLowerCase() !== String(row.recipient_email || '').toLowerCase()) {
     try {
       var copy = giftBuyerCopy(row, code);
-      await sendEmail(row.buyer_email, copy.subject, copy.html);
+      await sendEmail(row.buyer_email, copy.subject, copy.html, _giftBrandOpts(row));   // v3.8.90
     } catch (e) { console.error('[gifts] buyer copy failed for gift ' + row.id + ':', e && e.message); }
   }
   return true;
@@ -1353,7 +1426,7 @@ function giftRedeemedEmail(row) {
 async function sendGiftRedeemedEmail(row) {
   if (!row || row.comp || !row.buyer_email) return false;
   var built = giftRedeemedEmail(row);
-  await sendEmail(row.buyer_email, built.subject, built.html);
+  await sendEmail(row.buyer_email, built.subject, built.html, _giftBrandOpts(row));   // v3.8.90
   return true;
 }
 
@@ -1376,7 +1449,7 @@ function giftReceipt(row, code) {
 async function sendGiftReceiptEmail(row, code) {
   if (!row || !row.buyer_email) return false;
   var built = receiptEmail(row.buyer_name || 'there', giftReceipt(row, code));
-  await sendEmail(row.buyer_email, built.subject, built.html);
+  await sendEmail(row.buyer_email, built.subject, built.html, _giftBrandOpts(row));   // v3.8.90
   return true;
 }
 
@@ -1515,8 +1588,19 @@ router.post('/preview', requireAuth, requireAdmin, async function (req, res) {
     if (!user || !user.email) return res.status(400).json({ error: 'No email on your account.' });
     var built = buildEmailPreview(type, user.name);
     if (!built) return res.status(400).json({ error: 'Unknown email type: ' + type });
-    await sendEmail(user.email, '[TEST] ' + built.subject, built.html);
-    res.json({ success: true, sentTo: user.email, type: type });
+    // v3.8.88 (Ian, 2026-12-06: "sends based on the brand of the user"): the test comes in the signed-in account's brand. For
+    // Rememoir, the four emails with Rememoir wording get it, and the game samples become a family story.
+    var _pvb = await _rmBrand({ brand_user_id: req.session.userId }, user.email);
+    if (_pvb === 'brand2') {
+      var _rmt = { welcome: function (h) { return _rmWelcome(h); }, invite: function (h) { return _rmInvite(h); }, join_notification: function (h) { return _rmJoin(h, 'Thorin Ironfist'); }, player_joined_welcome: function (h) { return _rmPlayerWelcome(h); } };
+      if (_rmt[type]) built.html = _rmt[type](built.html);
+      if (type === 'welcome') built.subject = 'Welcome to Rememoir \u2014 let\'s keep your stories';
+      if (type === 'invite') built.subject = built.subject.replace(' invited you to ', ' invited you to contribute to ');
+      var _smp = [['Curse of the Crimson Throne', 'Grandma Rose\'s Story'], ['The Sunless Citadel', 'Summers at the Lake'], ['Thorin Ironfist', 'Pat'], ['Paladin', 'Grandmother'], ['Marisol', 'Owen']];
+      _smp.forEach(function (p) { built.html = built.html.split(p[0]).join(p[1]); built.subject = built.subject.split(p[0]).join(p[1]); });
+    }
+    await sendEmail(user.email, '[TEST] ' + built.subject, built.html, { brand: _pvb || null });
+    res.json({ success: true, sentTo: user.email + (_pvb === 'brand2' ? ' (Rememoir)' : ' (Campaignia)'), type: type, brand: _pvb || 'campaignia' });
   } catch (e) {
     console.error('Email preview error:', e.message);
     res.status(500).json({ error: (e && e.message) ? e.message : 'Failed to send preview.' });

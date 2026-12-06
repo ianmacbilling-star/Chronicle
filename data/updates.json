@@ -1,5 +1,257 @@
 [
   {
+    "version": "3.8.99",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3899-welcome-link-and-bar",
+        "kind": "fix",
+        "public": false,
+        "summary": "Welcome email button uses the site address; the account bar waits while an invite is open.",
+        "detail": "The welcome email's Start button was written as https://campaignia.com, so on staging it left staging. The frozen / free-Copper bar is hidden while invites load or one is waiting.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.98",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3898-new-copper-not-frozen",
+        "kind": "fix",
+        "public": false,
+        "summary": "A brand-new Copper account no longer sees \"frozen\".",
+        "detail": "hadKeysOnce ignored nothing: subscription_status defaults to trialing on every account. Now: a pass, a Stripe subscription, a Free Trial whose full length ran out, or a contributor place.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.97",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3897-contributors",
+        "kind": "change",
+        "public": false,
+        "summary": "On Rememoir, \"Party Members\" reads \"Contributors\".",
+        "detail": "The Characters page heading (and any \"party member\") says Contributors on the Story brand.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.96",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3896-invite-page-brand",
+        "kind": "fix",
+        "public": false,
+        "summary": "Invite page in the Rememoir brand; accepting opens the story; dark Rememoir email headings.",
+        "detail": "The invite page swaps Campaignia words and logo on the Story brand (as the redeem page does). A link to app.html#campaign=N now opens that story once campaigns load. Inline email headings (invite, joined, welcome) are dark on Rememoir.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.95",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3895-tester-fixes",
+        "kind": "fix",
+        "public": false,
+        "summary": "Tester fixes: Rememoir email footer, receipt heading, contact form message, Stripe line names.",
+        "detail": "Every Rememoir email ends with \"rememoir.com \u00b7 Your stories, kept forever.\" (gift, receipt and order emails lacked it); Rememoir email headings are dark (the receipt heading was 2.6:1); the contact form names the empty field; Stripe line names use a colon instead of \"--\".",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.94",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3894-rememoir-book-logo",
+        "kind": "change",
+        "public": false,
+        "summary": "The Rememoir lettering on a story book reads clearly.",
+        "detail": "A story book with no picture shows the Rememoir lettering smaller, on a soft cream glow, instead of dark on dark.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.93",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3893-open-invites-in-app",
+        "kind": "change",
+        "public": false,
+        "summary": "Open invites can be accepted in the app; \"frozen\" only for access that ran out.",
+        "detail": "After sign-in, open invites sent to your email show as a window (Accept, Decline, Not now) and as cards on My Stories. Decline asks first and hides it in the app only; the email link still works. The frozen message now shows only for former subscribers, pass holders, ended Free Trials and contributors whose Story Master lapsed; a new Copper member sees a short free-plan line instead.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.92",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3892-staging-email-brand-links",
+        "kind": "change",
+        "public": false,
+        "summary": "On staging, Rememoir email links open in Rememoir.",
+        "detail": "Staging has one address for every brand, so links in a brand's emails now carry ?brand=<key> and open in that brand. Production unchanged (rememoir.com links already decide).",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.91",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3891-rememoir-family-default",
+        "kind": "change",
+        "public": false,
+        "summary": "New Rememoir stories start as Family Story, not Fantasy.",
+        "detail": "The new-story form on Rememoir starts with Family Story chosen, and the server gives a Rememoir account's story with no genre Family Story. Campaignia unchanged (Fantasy); existing stories untouched.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.90",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3890-gift-site-brand",
+        "kind": "change",
+        "public": false,
+        "summary": "A gift takes the brand of the site it is bought on.",
+        "detail": "A gift bought on rememoir.com (or the Rememoir pages on staging) has a Rememoir checkout and Rememoir emails to the recipient and the buyer, even for a guest; one bought on Campaignia stays Campaignia. New gift_certificates.brand column; older and Dashboard gifts go by each recipient's account as before.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.89",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3889-rememoir-email-buttons",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir emails: round black buttons.",
+        "detail": "As on the Rememoir pages: black, white text, fully rounded.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.88",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3888-test-send-brand",
+        "kind": "change",
+        "public": false,
+        "summary": "Dashboard email test-send comes in your account's brand.",
+        "detail": "Signed in on a Rememoir account, the test emails come as Rememoir, with Rememoir wording and family-story samples; the Dashboard says so beside the button, and the sent message names the brand.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.87",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3887-rememoir-email-wording",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir wording for the welcome, invitation and joining emails.",
+        "detail": "For Rememoir stories: welcome (stories, chapters, books), invitation to contribute, contributor joined, welcome to the story. Invitations and the welcome to the story follow the story owner's brand, so an invitee without an account still gets the Rememoir email and link. Campaignia emails unchanged.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.86",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3886-rememoir-email-tagline",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir emails: footer reads \"Your stories, kept forever.\"",
+        "detail": "Replaces Campaignia's \"You make it legendary. Campaignia makes it forever.\" in Rememoir accounts' emails.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.85",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3885-rememoir-email-logo",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir emails show the REMEMOIR logo picture.",
+        "detail": "The banner was lettering in a stand-in font (email programs cannot load the logo font); it is now the logo picture Stripe checkout uses.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.84",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3884-campaignia-checkout-logo",
+        "kind": "change",
+        "public": false,
+        "summary": "Campaignia checkout shows the new logo.",
+        "detail": "Campaignia accounts' Stripe checkout: name Campaignia, the white sword-pen wordmark, the red app icon, on the dark brown.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.83",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3883-brand-checkout-emails",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir checkout and emails in the Rememoir brand; card statements end with the brand.",
+        "detail": "By the buyer's account: a Rememoir account's Stripe checkout shows the Rememoir name, logo, cream background, black buttons and Lora, and its items are named Rememoir; every brand's one-time payments end the card statement with the brand (CAMPAIGNIA or REMEMOIR). If Stripe refuses the branding the plain checkout opens. Rememoir accounts' emails come from Rememoir <noreply@rememoir.com>, reply to support@rememoir.com, say Rememoir, show the Rememoir lettering in the banner and, on production, link to rememoir.com.",
+        "td": []
+      }
+    ]
+  },
+  {
+    "version": "3.8.82",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3882-share-pictures-tagline",
+        "kind": "change",
+        "public": false,
+        "summary": "Share pictures: Campaignia gains a tagline; the company picture shows both brand pictures; no dice on the company page.",
+        "detail": "Campaignia_Share_2.jpg (logo, gold rule, \"Turn your campaign into a graphic novel\", \"Printed books from your game sessions\") for the home page, Library and Our Story; so-it-begins-share-2.jpg stacks the Campaignia and Rememoir share pictures; the company card picture is cropped above the dice (campaignia-card-2.jpg). New file names so caches and link previews refresh; the old files stay.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.81",
     "staged_on": "2026-12-06",
     "entries": [

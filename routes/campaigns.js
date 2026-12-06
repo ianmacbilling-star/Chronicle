@@ -162,6 +162,12 @@ router.post('/', requireAuth, checkCampaignLimit, async function(req, res) {
   // for one column is how the two paths drift apart.
   var _newGenresIn = genres.sanitizeGenres(req.body.genres);
   var _newGenres = (_newGenresIn === null) ? null : JSON.stringify(_newGenresIn);
+  // v3.8.91 (Ian, 2026-12-06): "rememoir stories default to Family Story genre. Not Fantasy." A story made with no genre
+  // chosen takes its creator's brand default: Family Story on Rememoir, Fantasy (the stored default) on Campaignia.
+  var _rawG = req.body.genres;
+  if (_rawG == null || (Array.isArray(_rawG) && !_rawG.length) || (typeof _rawG === 'string' && !_rawG.trim())) {
+    try { if ((await require('../services/brands').accountBrand(getDb, req.session.userId)) === 'brand2') _newGenres = JSON.stringify(['family']); } catch (e) {}
+  }
   var _newCprompt = (req.body.campaign_prompt !== undefined) ? genres.campaignPrompt(req.body.campaign_prompt) : null;
   function _newFlag(v) { return (v === true || v === 'true' || v === 1 || v === '1') ? 1 : 0; }
   var _newAllowNovel = _newFlag(req.body.allow_player_novel_access);

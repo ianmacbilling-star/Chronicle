@@ -27,7 +27,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Campaignia" />
   <script src="/js/pwa.js" defer></script>
-  <script src="/js/brand-words.js?v=3.8.67" defer></script>   <!-- v3.4.77 -- TD-1105: Story and Chapter on Story; does nothing on Campaignia -->
+  <script src="/js/brand-words.js?v=3.8.97" defer></script>   <!-- v3.4.77 -- TD-1105: Story and Chapter on Story; does nothing on Campaignia -->
 </head>
 <body class="views-plain-bg bg-dimmed text-halo">
 <!-- ================================================================================================
@@ -2592,7 +2592,7 @@
       <!-- Email preview / test-send (admin) -->
       <div class="settings-section">
         <div class="settings-section-title">Email preview / test-send</div>
-        <div class="settings-section-desc" style="margin-bottom:10px;">Send a copy of any transactional email &mdash; filled with sample data &mdash; to your own admin address, so you can see exactly how it renders in a real inbox. Subjects are prefixed with [TEST].</div>
+        <div class="settings-section-desc" style="margin-bottom:10px;">Send a copy of any transactional email &mdash; filled with sample data &mdash; to your own admin address, so you can see exactly how it renders in a real inbox. Subjects are prefixed with [TEST]. It comes in the brand of the account you are signed in with (Campaignia or Rememoir).</div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <label for="email-preview-select" style="color:var(--accent-bright);font-size:13px;">Template</label>
           <select id="email-preview-select" class="form-input" style="width:260px;">
@@ -2624,6 +2624,7 @@
             <option value="account_closed">Account closed</option>
           </select>
           <button class="btn btn-primary btn-sm" onclick="sendEmailPreview()">Send test to me</button>
+          <span class="settings-section-desc" style="margin:0;font-size:12px;opacity:0.75;">Sent in your account&#39;s brand</span>
           <span class="settings-section-desc" id="email-preview-msg" style="margin:0;"></span>
         </div>
       </div>

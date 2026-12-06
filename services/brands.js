@@ -351,3 +351,83 @@ function returnBase(req, fallback) {
 module.exports = { returnBase: returnBase, BRANDS: BRANDS, DEFAULT_BRAND: DEFAULT_BRAND, isKnown: isKnown, isProdHost: isProdHost, pick: pick, forSignup: forSignup, isPagePath: isPagePath, landingBrand: landingBrand, middleware: middleware, choicesFor: choicesFor, canChoose: canChoose,
   WORDS: WORDS, wordsOn: wordsOn, keep: keep, stripKeep: stripKeep, swapText: swapText, swapHtml: swapHtml, emailBrand: emailBrand, helpWordsLine: helpWordsLine, emailLook: emailLook,
   SETTING_KEY: SETTING_KEY, enabledList: enabledList, defaultFor: defaultFor, loadEnabled: loadEnabled, saveEnabled: saveEnabled, adminView: adminView };   // v3.4.85
+
+// v3.8.83 -- BRANDED EMAILS AND CHECKOUT (Ian, 2026-12-06: "brand it by the buyer's account"). The brand an ACCOUNT
+// belongs to (users.home_brand), by user id: 'campaignia', 'brand2', ... A brand switched off, or a look-only trial
+// brand, counts as Campaignia. Never throws: a failed lookup answers Campaignia.
+async function accountBrand(getDb, userId) {
+  try {
+    if (userId == null) return DEFAULT_BRAND;
+    var prod = isProdHost(appHost());
+    if (!_loadedAt) await loadEnabled(getDb);
+    var db = await getDb();
+    var u = await db.prepare('SELECT home_brand FROM users WHERE id = ?').get(userId);
+    var k = (u && allowed(u.home_brand, prod)) ? u.home_brand : defaultFor(prod);
+    return (BRANDS[k] && !BRANDS[k].lookOnly) ? k : DEFAULT_BRAND;
+  } catch (e) { console.error('[brand] accountBrand: ' + (e && e.message || e)); return DEFAULT_BRAND; }
+}
+// Who an email to an account on another brand comes from, where its links go, and its name. Campaignia has none:
+// its emails are exactly as before. site is used only on production (staging links stay on staging).
+const EMAIL_IDENTITY = {
+  brand2: { name: 'Rememoir', from: 'noreply@rememoir.com', replyTo: 'support@rememoir.com', site: 'https://rememoir.com', mailDomain: 'rememoir.com', logo: 'brand/rememoir-checkout-logo.png', logoWidth: 260, tagline: 'Your stories, kept forever.', button: { bg: '#111111', fg: '#ffffff' }, heading: '#111111' }   // v3.8.86 tagline (Ian)
+};
+// The brand's name, its own address and its own links in a Campaignia-built email. 'Campaignia' as a word becomes the
+// brand's name; never inside a picture's file name (Campaignia_Favicon.png) or an address (campaignia.com), which are
+// lower case or followed by _ . or a letter. The banner emailLook drew (chest icon + the word) becomes the brand's
+// lettering with no Campaignia icon.
+function brandEmailText(key, s) {
+  var id = EMAIL_IDENTITY[key]; if (!id || s == null) return s;
+  return String(s).replace(/(?<![\w\/.@-])Campaignia(?![\w@-]|\.\w)/g, id.name);
+}
+function brandEmailHtml(key, html) {
+  var id = EMAIL_IDENTITY[key]; if (!id || html == null) return html;
+  var s = String(html);
+  // v3.8.85 (Ian, 2026-12-06: the lettered banner "doesn't look quite right"): email programs cannot load the logo font, so the
+  // banner is the logo PICTURE (the one Stripe checkout shows), from the same picture folder as the icon it replaces.
+  if (id.logo) s = s.replace(/<img src="([^"]*)Campaignia_Favicon\.png" width="52" height="52" alt="" style="[^"]*" \/><span style="[^"]*">Campaignia<\/span><\/div>/g, function (m, base) {
+    return '<img src="' + base + id.logo + '" width="' + id.logoWidth + '" alt="' + id.name + '" style="display:inline-block;border:0;max-width:100%;height:auto;" /></div>';
+  });
+  // v3.8.86 (Ian, 2026-12-06): the footer slogan is Campaignia's; the brand's own line replaces it.
+  if (id.tagline) s = s.replace(/You make it legendary\. Campaignia makes it forever\./g, id.tagline);
+  // v3.8.95 (testers, 2026-12-06): some emails (the gift ones, receipts, order mail) carry their own footer and never had the
+  // slogan line, so the brand's line is added at the foot of any that lacks it. And their headings drawn in the theme's accent
+  // (2.6:1 on Rememoir's cream) take the brand's heading colour.
+  if (id.tagline && s.indexOf(id.tagline) < 0 && /<\/body>/.test(s)) s = s.replace(/(\s*<\/div>\s*<\/body>)/, '\n    <div style="padding:14px 32px 20px;font-size:12px;color:#6b6d63;text-align:center;">' + id.mailDomain + ' &nbsp;&middot;&nbsp; ' + id.tagline + '</div>$1');
+  if (id.heading) s = s.replace(/(\.title\s*\{[^}]*?color:\s*)[^;}]+;/g, '$1' + id.heading + ';');
+  if (id.heading) s = s.replace(/(<div style="font-size:(?:18|20|22)px;color:)[^;"]+;/g, '$1' + id.heading + ';');   // v3.8.96: the headings drawn inline (invite, joined, welcome)
+  if (id.heading) s = s.replace(/(<span style="color:)[^;"]+(;word-break:break-all;)/g, '$1' + id.heading + '$2');   // and the pasteable link under a button
+  // v3.8.89 (Ian, 2026-12-06: "the round black buttons"): the brand's buttons, as on its pages. An email button is the only
+  // thing styled 'background; color; text-decoration:none; ... border-radius:0' (in a <style> rule or inline).
+  if (id.button) s = s.replace(/background:(\s*)#[0-9a-fA-F]{3,8};(\s*)color:(\s*)#[0-9a-fA-F]{3,8};(\s*)text-decoration:(\s*)none;([^"}]*?)border-radius:(\s*)0;/g, function (m, a, b, c, d, e, mid, f) {
+    return 'background:' + a + id.button.bg + ';' + b + 'color:' + c + id.button.fg + ';' + d + 'text-decoration:' + e + 'none;' + mid + 'border-radius:' + f + '999px;';
+  });
+  s = s.replace(/\b(support|info)@campaignia\.com\b/gi, function (m, who) { return who.toLowerCase() + '@' + id.mailDomain; });
+  if (isProdHost(appHost())) s = s.replace(/https:\/\/(?:www\.)?campaignia\.com(?=[\/"'\s<?#.,;:)]|$)/gi, id.site);
+  // v3.8.92 (Ian, 2026-12-06: "maybe we pass the brand around with all the URLs"). Staging has one address for every brand, so a
+  // link back to it carries the staging switch (?brand=<key>) and opens in this email's brand. Production is untouched: the
+  // brand's own address (rememoir.com) already decides. The switch is remembered by that browser until ?brand=clear.
+  else { var h92 = appHost().toLowerCase().replace(/^www\./, ''); s = s.replace(/href="(https?:\/\/([^\/"?#]+)[^"]*)"/gi, function (m, u, host) {
+    if (host.toLowerCase().replace(/^www\./, '') !== h92) return m;
+    var i = u.indexOf('#'), b = i < 0 ? u : u.slice(0, i), hash = i < 0 ? '' : u.slice(i);
+    if (/[?&](amp;)?brand=/.test(b)) return m;
+    return 'href="' + b + (b.indexOf('?') < 0 ? '?' : '&amp;') + 'brand=' + key + hash + '"';
+  }); }
+  s = s.replace(/(?<![\w\/.@-])(?:www\.)?campaignia\.com(?![\w\/-])/gi, id.mailDomain);   // the address written as words (a footer)
+  return brandEmailText(key, s);
+}
+// v3.8.90 -- THE BRAND OF THE SITE A REQUEST CAME FROM (Ian, 2026-12-06: a gift "wherever the gift is bought from should get
+// that brand"). The address decides (rememoir.com = Rememoir); elsewhere (staging, Railway) the page's own brand cookie, which
+// the page middleware sets. A brand switched off, or a look-only trial brand, counts as Campaignia. Works on API calls too.
+function siteBrand(req) {
+  try {
+    var host = req && req.hostname; var prod = isProdHost(host);
+    if (prod && onlyCampaignia(prod)) return DEFAULT_BRAND;
+    var k = hostBrand(host) || readCookie(req, COOKIE_BRAND);
+    return (k && allowed(k, prod) && !BRANDS[k].lookOnly) ? k : DEFAULT_BRAND;
+  } catch (e) { return DEFAULT_BRAND; }
+}
+module.exports.siteBrand = siteBrand;
+module.exports.accountBrand = accountBrand;
+module.exports.EMAIL_IDENTITY = EMAIL_IDENTITY;
+module.exports.brandEmailText = brandEmailText;
+module.exports.brandEmailHtml = brandEmailHtml;

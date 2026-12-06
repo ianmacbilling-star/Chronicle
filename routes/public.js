@@ -525,7 +525,7 @@ router.post('/contact', async function (req, res) {
     var subject = String(b.subject || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 160);
     var message = String(b.message || '').trim().slice(0, 5000);
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ error: 'Please enter a valid email address.' });
-    if (!subject || !message) return res.status(400).json({ error: 'Please fill in the subject and message.' });
+    if (!subject || !message) return res.status(400).json({ error: !subject && !message ? 'Please fill in the subject and message.' : (!subject ? 'Please fill in the subject.' : 'Please fill in the message.') });   // v3.8.95 names the empty one
     var ip = String(req.ip || 'unknown'), now = Date.now();
     var hits = (_contactHits[ip] || []).filter(function (t) { return now - t < 3600000; });
     if (hits.length >= 5) return res.status(429).json({ error: 'Too many messages from here. Please try again later.' });

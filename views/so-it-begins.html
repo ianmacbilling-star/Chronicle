@@ -9,12 +9,12 @@
 <meta property="og:url" content="https://so-it-begins.com/">
 <meta property="og:title" content="So It Begins, LLC">
 <meta property="og:description" content="Every story starts somewhere. The company behind Campaignia and Rememoir.">
-<meta property="og:image" content="https://so-it-begins.com/images/company/so-it-begins-share.jpg">
+<meta property="og:image" content="https://so-it-begins.com/images/company/so-it-begins-share-2.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="So It Begins, LLC: Every story starts somewhere. Campaignia and Rememoir.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://so-it-begins.com/images/company/so-it-begins-share.jpg">
+<meta name="twitter:image" content="https://so-it-begins.com/images/company/so-it-begins-share-2.jpg">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://so-it-begins.com/#org","name":"So It Begins, LLC","legalName":"So It Begins, LLC","url":"https://so-it-begins.com/","brand":[{"@type":"Brand","name":"Campaignia","url":"https://campaignia.com/"},{"@type":"Brand","name":"Rememoir","url":"https://rememoir.com/"}]}</script>
 
 <style>
@@ -45,7 +45,7 @@ header{padding:34px 0}
 .go{align-self:flex-start;font-weight:600;font-size:16px;padding:14px 24px;border-radius:999px}
 /* Campaignia */
 .c1{background:#0e0b08;color:#e8d5a3}
-.c1 .pic{background-image:url('/images/company/campaignia-card.jpg');background-position:50% 22%}
+.c1 .pic{background-image:url('/images/company/campaignia-card-2.jpg');background-position:50% 45%}
 .c1 .who{color:#c9a84c}
 .c1 .logo img{height:40px}
 .c1 p{color:#e9e2d0}
@@ -138,7 +138,7 @@ footer button.lnk{background:none;border:0;font:inherit;color:#6b6860;cursor:poi
     e.preventDefault();err.textContent='';
     var d={email:f.email.value.trim(),subject:f.subject.value.trim(),message:f.message.value.trim(),website:f.website.value};
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){err.textContent='Please enter a valid email address.';return;}
-    if(!d.subject||!d.message){err.textContent='Please fill in the subject and message.';return;}
+    if(!d.subject||!d.message){err.textContent=(!d.subject&&!d.message)?'Please fill in the subject and message.':(!d.subject?'Please fill in the subject.':'Please fill in the message.');(!d.subject?f.subject:f.message).focus();return;}
     go.disabled=true;go.textContent='Sending\u2026';
     fetch('/api/public/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})

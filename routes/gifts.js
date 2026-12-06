@@ -148,15 +148,16 @@ router.post('/checkout', async function (req, res) {
       buyerEmail = String((req.body && req.body.buyer_email) || '').trim().toLowerCase().slice(0, 254);
       if (!gifts.isValidEmail(buyerEmail)) return res.status(400).json({ error: 'Enter your email address, for your receipt.' });
     }
+    const giftBrand = require('../services/brands').siteBrand(req);   // v3.8.90 (Ian): a gift takes the brand of the site it is bought on
     if ((await gifts.buyerCountToday(db, buyerEmail, userId)) >= gifts.BUYER_DAILY_LIMIT) {
       return res.status(429).json({ code: 'DAILY_LIMIT', error: 'You can buy up to ' + gifts.BUYER_DAILY_LIMIT + ' gifts a day. Please come back tomorrow, or contact support if you need more.' });
     }
     const ins = await db.prepare(
       'INSERT INTO gift_certificates (item_kind, item_id, item_name, months, tokens, price_cents, value_cents, currency, comp, ' +
-      'buyer_user_id, buyer_email, buyer_name, recipient_name, recipient_email, message, deliver_on, status) ' +
-      "VALUES (?, ?, ?, ?, ?, ?, ?, 'usd', false, ?, ?, ?, ?, ?, ?, ?, 'pending_payment')"
+      'buyer_user_id, buyer_email, buyer_name, recipient_name, recipient_email, message, deliver_on, status, brand) ' +
+      "VALUES (?, ?, ?, ?, ?, ?, ?, 'usd', false, ?, ?, ?, ?, ?, ?, ?, 'pending_payment', ?)"
     ).run(v.quote.kind, v.quote.id, v.quote.name, v.quote.months, v.quote.tokens, v.quote.price_cents, v.quote.price_cents,
-      userId, buyerEmail, v.fromName, v.recipientName, v.recipientEmail, v.message || null, v.deliverOn);
+      userId, buyerEmail, v.fromName, v.recipientName, v.recipientEmail, v.message || null, v.deliverOn, giftBrand);   // v3.8.90: the site's brand
     rowId = ins && ins.lastInsertRowid;
     const row = await db.prepare('SELECT * FROM gift_certificates WHERE id = ?').get(rowId);
     let customerId = null;
@@ -165,7 +166,7 @@ router.post('/checkout', async function (req, res) {
     }
     const base = require('../services/brands').returnBase(req, (process.env.PUBLIC_BASE_URL || process.env.APP_URL || '').replace(/\/+$/, ''));   // v3.8.65: back to the site the buyer is on
     const session = await provider.createGiftCheckout({
-      gift: row, userId: userId, customerId: customerId, customerEmail: buyerEmail,
+      gift: row, userId: userId, customerId: customerId, customerEmail: buyerEmail, brandKey: giftBrand,   // v3.8.90
       successUrl: base + '/gift?done=' + rowId, cancelUrl: base + '/gift?cancelled=1'
     });
     await db.prepare('UPDATE gift_certificates SET stripe_session_id = ? WHERE id = ?').run(session.id, rowId);

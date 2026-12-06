@@ -853,6 +853,27 @@ function memberCapMessage(st) {
 // ============================================================
 const FROZEN_ACCOUNT_MSG = "Your account is currently frozen and you won't be allowed to make new content without an active pass or subscription. Please upgrade to continue.";
 const FROZEN_CAMPAIGN_MSG = 'This campaign has no active Story Master, so nothing new can be made in it. You can still view, download and print what is already here.';
+// v3.8.93 (Ian, 2026-12-06): "frozen" is only for people whose access RAN OUT: once a subscriber, once a pass holder,
+// a Free Trial that ended (Ian: yes, frozen), or a contributor in a story whose Story Master's plan ran out. A brand-new
+// Copper member gets FREE_COPPER_MSG instead. Spending is refused the same either way; only the words differ.
+const FREE_COPPER_MSG = "You're on the free Copper plan. To start your own campaign, choose a plan.";
+async function hadKeysOnce(userId) {
+  const { getDb } = require('../database/db');
+  try {
+    const db = await getDb();
+    const u = await db.prepare('SELECT pass_tier, pass_expires_at, trial_started_at, subscription_status, stripe_subscription_id FROM users WHERE id = ?').get(userId);
+    if (!u) return true;
+    // v3.8.98 (testers, 2026-12-06: a never-paid Copper account an hour old was told it was frozen). subscription_status is
+    // 'trialing' by default on every account, so it says nothing; and a trial counts only once its full length has RUN OUT
+    // (a trial cut short by a downgrade or the testing panel is not one that ended).
+    var _tMs = 30 * 864e5; try { _tMs = ((getTier('trial') || {}).trial_days || 30) * 864e5; } catch (e) {}
+    var _trialRanOut = !!u.trial_started_at && (Date.now() - new Date(u.trial_started_at).getTime()) >= _tMs;
+    if (u.pass_tier || u.pass_expires_at || u.stripe_subscription_id || _trialRanOut) return true;
+    // A contributor in someone else's story was only ever let in by a paid Story Master (inviting is a paid feature).
+    const m = await db.prepare("SELECT 1 AS ok FROM campaign_members WHERE user_id = ? AND role <> 'dm' LIMIT 1").get(userId);
+    return !!m;
+  } catch (e) { return true; }   // not knowing keeps the old words
+}
 function hasOwnKeys(t) { return isPaidTier(t) || t === 'trial'; }
 
 async function frozenIn(userId, campaignId, me) {
@@ -936,11 +957,11 @@ async function frozenGate(req, res, next) {
     const campaignId = await frozenCampaignOf(req, hit);
     if (!(await frozenIn(req.session.userId, campaignId, req.user))) return next();
     const lone = await isLoneCopper(req.session.userId);
-    return res.status(403).json({ error: 'FROZEN', message: lone ? FROZEN_ACCOUNT_MSG : FROZEN_CAMPAIGN_MSG });
+    return res.status(403).json({ error: 'FROZEN', message: lone ? ((await hadKeysOnce(req.session.userId)) ? FROZEN_ACCOUNT_MSG : FREE_COPPER_MSG) : FROZEN_CAMPAIGN_MSG });   // v3.8.93
   } catch (e) {
     console.error('[frozen] check failed: ' + (e && e.message));
     return res.status(503).json({ error: 'FROZEN_CHECK', message: 'We could not check your plan just now. Nothing was charged. Please try again.' });
   }
 }
 
-module.exports = { memberCapState, memberCapMessage, rowIsPaid, TIERS, getTier, canCreate, isTruePlatinum, isGoldPlus, isComingSoon, ownTier, passIsLive, sqlLivePass, isOnFreeTrial, loadTierConfig, getTierOverrides, saveTierConfig, EDITABLE_TIER_FIELDS, getMomentRange, isTrialExpired, lapseTrialIfExpired, checkCampaignLimit, checkSessionLimit, checkCharacterLimit, attachTier, tierRank, accessRank, maxTier, getEffectiveTier, getEffectiveTierFeatures, isPaidTier, canPurchaseTokens, isLoneCopper, frozenIn, frozenGate, frozenRouteOf, FROZEN_SPEND_ROUTES, FROZEN_ACCOUNT_MSG, FROZEN_CAMPAIGN_MSG, ART_STYLE_MIN_RANK, NARRATIVE_STYLE_MIN_RANK, artStyleMinRank, narrativeStyleMinRank, artStyleAllowed, narrativeStyleAllowed };
+module.exports = { memberCapState, memberCapMessage, rowIsPaid, TIERS, getTier, canCreate, isTruePlatinum, isGoldPlus, isComingSoon, ownTier, passIsLive, sqlLivePass, isOnFreeTrial, loadTierConfig, getTierOverrides, saveTierConfig, EDITABLE_TIER_FIELDS, getMomentRange, isTrialExpired, lapseTrialIfExpired, checkCampaignLimit, checkSessionLimit, checkCharacterLimit, attachTier, tierRank, accessRank, maxTier, getEffectiveTier, getEffectiveTierFeatures, isPaidTier, canPurchaseTokens, isLoneCopper, hadKeysOnce, FREE_COPPER_MSG, frozenIn, frozenGate, frozenRouteOf, FROZEN_SPEND_ROUTES, FROZEN_ACCOUNT_MSG, FROZEN_CAMPAIGN_MSG, ART_STYLE_MIN_RANK, NARRATIVE_STYLE_MIN_RANK, artStyleMinRank, narrativeStyleMinRank, artStyleAllowed, narrativeStyleAllowed };

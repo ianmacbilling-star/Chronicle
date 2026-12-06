@@ -338,6 +338,7 @@ router.post('/register', async function(req, res) {
                 player_email: email.toLowerCase().trim(),
                 player_name: name.trim(),
                 dm_name: ctx.dm_name || 'your DM',
+                brand_email: ctx.dm_email,   // v3.8.87: the story owner's brand
                 campaign_name: ctx.campaign_name,
                 character_name: charInfo ? charInfo.name : null,
                 character_class: charInfo ? charInfo.cls : null,
@@ -568,6 +569,7 @@ router.get('/me', async function(req, res) {
       // v3.1.45 -- TD-938. When billing is paused for a pass, the date it restarts. Only while in the future.
       subPausedUntil: (user.sub_paused_until && new Date(user.sub_paused_until).getTime() > Date.now()) ? user.sub_paused_until : null,
       loneCopper: await isLoneCopper(user.id),
+      lapsed: await require('../middleware/tiers').hadKeysOnce(user.id),   // v3.8.93: frozen words only for access that ran out
       hasBilling: !!user.stripe_customer_id,
       hasSubscription: !!user.stripe_subscription_id,
       renderThinking: !!user.render_thinking,

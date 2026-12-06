@@ -143,15 +143,66 @@ async function updateCustomerEmail(customerId, email) {
 // its Stripe promotion code id; here it is applied. Stripe will not take an applied discount and the code box on one
 // session, so the box goes when a code is applied. IF STRIPE REFUSES THE CODE (spent, first-purchase-only, wrong
 // product), THE CHECKOUT OPENS WITHOUT IT, EXACTLY AS BEFORE -- a code must never stop somebody paying.
-async function createWithSignupDiscount(stripe, params, promotionCodeId) {
-  if (!promotionCodeId) return await stripe.checkout.sessions.create(params);
+// v3.8.83 -- CHECKOUT IN THE BUYER'S BRAND (Ian, 2026-12-06: "brand it by the buyers account"). Every checkout below is
+// created through sessionsCreate. It asks which brand the buyer's account belongs to (services/brands.js accountBrand)
+// and, for that brand: the card statement ends with the brand (SOITBEGINS* REMEMOIR; payment mode only, Stripe has no
+// suffix on a subscription checkout), and on another brand than Campaignia the page carries that brand's name, logo,
+// colours and font (branding_settings, API 2025-09-30+), and an item named 'Campaignia ...' is named for the brand.
+// Campaignia's page keeps the dashboard's branding. A CHECKOUT MUST NEVER FAIL FOR ITS BRANDING: if Stripe refuses the
+// branded session, the plain session (exactly what was sent before v3.8.83) is created instead. A guest (no account)
+// gets the plain session.
+const CHECKOUT_BRANDS = {
+  // v3.8.84 (Ian, 2026-12-06: the new logo on Campaignia's checkout too): name, the white sword-pen wordmark and the red app icon.
+  // The dark brown is the one the dashboard already used, set here so the white logo can never land on a light page.
+  campaignia: { name: 'Campaignia', suffix: 'CAMPAIGNIA', site: 'https://campaignia.com',
+    settings: { display_name: 'Campaignia', background_color: '#3a230f' },
+    logo: '/images/Campaignia_Wordmark_White.png', icon: '/images/cmp-icon-v3-512.png' },
+  brand2: { name: 'Rememoir', suffix: 'REMEMOIR', site: 'https://rememoir.com',
+    settings: { display_name: 'Rememoir', background_color: '#fbf6ef', button_color: '#111111', font_family: 'lora', border_style: 'rounded' },
+    logo: '/images/brand/rememoir-checkout-logo.png', icon: '/images/brand/rememoir-checkout-icon.png' }
+};
+async function checkoutBrand(opts) {
+  if (!opts || (opts.userId == null && !opts.brandKey)) return null;
+  try {
+    const B = require('../brands');
+    const k = opts.brandKey || await B.accountBrand(require('../../database/db').getDb, opts.userId);   // v3.8.90: a gift names its site's brand
+    if (!CHECKOUT_BRANDS[k]) return null;
+    let site = (process.env.APP_URL || 'https://campaignia.com').replace(/\/$/, '');
+    try { if (CHECKOUT_BRANDS[k].site && B.isProdHost(new URL(site).hostname)) site = CHECKOUT_BRANDS[k].site; } catch (e) {}
+    return Object.assign({ key: k, base: site }, CHECKOUT_BRANDS[k]);
+  } catch (e) { console.error('[brand checkout] could not tell the brand:', e && e.message); return null; }
+}
+function applyBrand(params, b) {
+  const p = JSON.parse(JSON.stringify(params));
+  if (b.settings) {
+    p.branding_settings = Object.assign({}, b.settings, { logo: { type: 'url', url: b.base + b.logo }, icon: { type: 'url', url: b.base + b.icon } });
+    const rename = function (s) { return (typeof s === 'string') ? s.replace(/\bCampaignia\b/g, b.name) : s; };
+    (p.line_items || []).forEach(function (li) { if (li.price_data && li.price_data.product_data) li.price_data.product_data.name = rename(li.price_data.product_data.name); });
+    if (p.payment_intent_data && p.payment_intent_data.description) p.payment_intent_data.description = rename(p.payment_intent_data.description);
+  }
+  if (p.mode === 'payment' && b.suffix) p.payment_intent_data = Object.assign({}, p.payment_intent_data, { statement_descriptor_suffix: b.suffix });
+  return p;
+}
+async function sessionsCreate(stripe, params, opts) {
+  const b = await checkoutBrand(opts);
+  if (!b) return await stripe.checkout.sessions.create(params);
+  try {
+    return await stripe.checkout.sessions.create(applyBrand(params, b));
+  } catch (e) {
+    console.error('[brand checkout] Stripe refused the ' + b.key + ' branding, opening the plain checkout:', e && e.message);
+    return await stripe.checkout.sessions.create(params);
+  }
+}
+
+async function createWithSignupDiscount(stripe, params, promotionCodeId, opts) {
+  if (!promotionCodeId) return await sessionsCreate(stripe, params, opts);
   const withCode = Object.assign({}, params, { discounts: [{ promotion_code: promotionCodeId }] });
   delete withCode.allow_promotion_codes;
   try {
-    return await stripe.checkout.sessions.create(withCode);
+    return await sessionsCreate(stripe, withCode, opts);
   } catch (e) {
     console.error('sign-up discount not applied (' + promotionCodeId + '), checkout opened without it:', e && e.message);
-    return await stripe.checkout.sessions.create(params);
+    return await sessionsCreate(stripe, params, opts);
   }
 }
 
@@ -169,7 +220,7 @@ async function createCheckoutSession(opts) {
       price_data: Object.assign({
         currency: 'usd',
         unit_amount: pack.price_cents
-      }, productRef('STRIPE_PRODUCT_TOKENS', 'Campaignia tokens -- ' + pack.name + ' pack (' + pack.tokens + ' tokens)'))
+      }, productRef('STRIPE_PRODUCT_TOKENS', 'Campaignia tokens: ' + pack.name + ' pack (' + pack.tokens + ' tokens)'))
     }],
     success_url: opts.successUrl,
     cancel_url: opts.cancelUrl,
@@ -187,7 +238,7 @@ async function createCheckoutSession(opts) {
   // Stripe Link identity isn't the default. (Link may still be offered by the browser.)
   // v3.0.945 -- TD-791. With a customer id the email comes from that customer instead.
   Object.assign(params, buyerRef(opts), invoiceRef(opts, 'token_pack', { pack_id: String(pack.id) }));   // v3.0.946
-  return await createWithSignupDiscount(stripe, params, opts.signupPromotionCodeId);   // v3.3.57 -- TD-1070
+  return await createWithSignupDiscount(stripe, params, opts.signupPromotionCodeId, opts);   // v3.3.57 -- TD-1070; v3.8.83 opts for the brand
 }
 
 // v3.0.923 -- TD-780 Push 5. A PLATINUM PASS IS A ONE-TIME PAYMENT, so this is the token-pack
@@ -212,7 +263,7 @@ async function createPassCheckout(opts) {
       price_data: Object.assign({
         currency: 'usd',
         unit_amount: pass.price_cents
-      }, productRef('STRIPE_PRODUCT_PASSES', 'Campaignia -- ' + pass.name + ' (' + pass.tokens + ' tokens)'))
+      }, productRef('STRIPE_PRODUCT_PASSES', 'Campaignia: ' + pass.name + ' (' + pass.tokens + ' tokens)'))
     }],
     success_url: opts.successUrl,
     cancel_url: opts.cancelUrl,
@@ -234,7 +285,7 @@ async function createPassCheckout(opts) {
     Object.keys(opts.extraMetadata).forEach(function (k) { params.metadata[k] = String(opts.extraMetadata[k]); });
   }
   Object.assign(params, buyerRef(opts), invoiceRef(opts, 'pass', { pass_id: String(pass.id) }));   // v3.0.945 -- TD-791, v3.0.946 invoice
-  return await createWithSignupDiscount(stripe, params, opts.signupPromotionCodeId);   // v3.3.57 -- TD-1070
+  return await createWithSignupDiscount(stripe, params, opts.signupPromotionCodeId, opts);   // v3.3.57 -- TD-1070; v3.8.83 opts for the brand
 }
 
 // v3.0.923 -- TD-780 Push 5. NOT CALLED BY ANYTHING YET, and that is deliberate -- see the note
@@ -287,7 +338,7 @@ async function createGiftCheckout(opts) {
     line_items: [{
       quantity: 1,
       price_data: Object.assign({ currency: 'usd', unit_amount: g.price_cents },
-        productRef('STRIPE_PRODUCT_GIFTS', 'Campaignia gift -- ' + g.item_name))
+        productRef('STRIPE_PRODUCT_GIFTS', 'Campaignia gift: ' + g.item_name))
     }],
     success_url: opts.successUrl,
     cancel_url: opts.cancelUrl,
@@ -304,7 +355,7 @@ async function createGiftCheckout(opts) {
   };
   if (opts.userId != null) { params.client_reference_id = String(opts.userId); params.metadata.user_id = String(opts.userId); }
   Object.assign(params, buyerRef(opts), invoiceRef(opts, 'gift', { gift_id: String(g.id) }));
-  return await stripe.checkout.sessions.create(params);
+  return await sessionsCreate(stripe, params, opts);   // v3.8.83
 }
 
 // v3.1.46 -- refund a gift in full. Throws on failure, so the caller can put the gift back.
@@ -350,7 +401,7 @@ async function createSubscriptionCheckout(opts) {
   };
   if (opts.customerId) params.customer = opts.customerId;
   else if (opts.customerEmail) params.customer_email = opts.customerEmail;
-  return await createWithSignupDiscount(stripe, params, opts.signupPromotionCodeId);   // v3.3.57 -- TD-1070
+  return await createWithSignupDiscount(stripe, params, opts.signupPromotionCodeId, opts);   // v3.3.57 -- TD-1070; v3.8.83 opts for the brand
 }
 
 // Create a Stripe Billing Portal session -- the hosted, white-labeled page where a
@@ -427,7 +478,7 @@ async function createOneTimeCheckout(opts) {
   // v3.0.946 -- the order id rides on the invoice too, so a book's invoice can be matched to po-N.
   const _om = opts.metadata || {};
   Object.assign(params, buyerRef(opts), invoiceRef(opts, 'print_order', _om.order_id != null ? { order_id: String(_om.order_id) } : {}));
-  return await stripe.checkout.sessions.create(params);
+  return await sessionsCreate(stripe, params, opts);   // v3.8.83
 }
 
 // Best-effort card brand + last4 from a completed payment, for display only
