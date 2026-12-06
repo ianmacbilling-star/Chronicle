@@ -3213,7 +3213,7 @@ function renderAccountTier(me) {
   var loneBanner = document.getElementById('account-lone-banner');
   if (loneBanner) {
     if (me.loneCopper) {
-      loneBanner.textContent = FROZEN_ACCOUNT_TEXT + ' Everything you have made is kept: you can still view it and download your books.';   // v3.6.55 -- TD-1155
+      loneBanner.textContent = (me.lapsed === false) ? FREE_COPPER_TEXT : (FROZEN_ACCOUNT_TEXT + ' Everything you have made is kept: you can still view it and download your books.');   // v3.6.55 -- TD-1155; v3.8.93 new Copper
       loneBanner.style.display = 'block';
     } else {
       loneBanner.style.display = 'none';
@@ -47293,7 +47293,7 @@ var _frozenUi = { shown: null, noticed: false, refusedAt: 0 };
 function frozenBannerText() {
   var u = (typeof state !== 'undefined' && state) ? state.user : null;
   if (!u) return '';
-  if (u.loneCopper) return FROZEN_ACCOUNT_TEXT;
+  if (u.loneCopper) return u.lapsed === false ? FREE_COPPER_TEXT : FROZEN_ACCOUNT_TEXT;   // v3.8.93
   var c = state.currentCampaign;
   if (c && c.frozen === true) return FROZEN_CAMPAIGN_TEXT;
   return '';
@@ -47307,7 +47307,7 @@ function frozenBannerTick() {
   var tx = document.getElementById('frozen-banner-text');
   if (tx) tx.textContent = t;
   bar.style.display = t ? 'block' : 'none';
-  if (t === FROZEN_ACCOUNT_TEXT) frozenSignInNotice();
+  if (t === FROZEN_ACCOUNT_TEXT && !(typeof inv93Quiet === 'function' && inv93Quiet())) frozenSignInNotice();   // v3.8.93: an open invite comes first
 }
 function frozenSignInNotice() {
   if (_frozenUi.noticed) return;
@@ -47365,14 +47365,14 @@ function frozenOnIb() {
 function frozenHereText() {
   var u = (typeof state !== 'undefined' && state) ? state.user : null;
   if (!u) return '';
-  if (u.loneCopper) return FROZEN_ACCOUNT_TEXT;
+  if (u.loneCopper) return u.lapsed === false ? FREE_COPPER_TEXT : FROZEN_ACCOUNT_TEXT;   // v3.8.93
   if (frozenOnIb()) { var ic = ibCampaign(IB.cid); return (ic && ic.frozen === true) ? FROZEN_CAMPAIGN_TEXT : ''; }   // v3.6.61 -- the Builder's own campaign
   var c = state.currentCampaign;
   return (c && c.frozen === true) ? FROZEN_CAMPAIGN_TEXT : '';
 }
 function frozenEchoed(msg) {
   var s = String(msg == null ? '' : msg);
-  return (Date.now() - _frozenUi.refusedAt < 5000) && (s.indexOf(FROZEN_ACCOUNT_TEXT) >= 0 || s.indexOf(FROZEN_CAMPAIGN_TEXT) >= 0);
+  return (Date.now() - _frozenUi.refusedAt < 5000) && (s.indexOf(FROZEN_ACCOUNT_TEXT) >= 0 || s.indexOf(FROZEN_CAMPAIGN_TEXT) >= 0 || s.indexOf(FREE_COPPER_TEXT) >= 0);   // v3.8.93
 }
 (function () {
   ['showErrorDialog', 'showError', 'showAlert'].forEach(function (n) {
@@ -47620,4 +47620,109 @@ function printOrderForgetForCampaignSwitch() {
       try { if (typeof billingToast === 'function') billingToast('You picked the ' + (names[up] || 'plan') + '. Your plans and passes are below.', 'info'); } catch (e) {}
     }, 900);
   });
+})();
+
+// =====================================================================================
+// v3.8.93 -- OPEN INVITES INSIDE THE APP, and a friendlier line for brand-new Copper members (Ian, 2026-12-06).
+// After sign-in the app asks /api/me/invites. Each open invite is offered once per tab session in a window (Accept,
+// Decline, Not now) and stays as a card on My Stories until accepted or declined. Accept is the same step as the email's
+// page (every check applies). Decline asks "are you sure" and hides it here only: the email link still works.
+// While invites are being looked up or are waiting, the frozen window at sign-in waits (frozenBannerTick).
+// A new Copper member (never paid, never in a paid Story Master's story: /me lapsed === false) sees FREE_COPPER_TEXT
+// in the bar and on My Account, and no window. APPENDED, NOT INSERTED (TD-853).
+// =====================================================================================
+var FREE_COPPER_TEXT = "You're on the free Copper plan. To start your own campaign, choose a plan.";
+var _inv93 = { list: [], loaded: false, asked: false };
+function inv93Quiet() { return !_inv93.loaded || _inv93.list.length > 0; }
+function inv93Esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+function inv93Who(i) { return i.inviter_name || 'A Story Master'; }
+function inv93Load() {
+  return fetch('/api/me/invites', { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : { invites: [] }; })
+    .then(function (j) { _inv93.list = (j && Array.isArray(j.invites)) ? j.invites : []; })
+    .catch(function () { _inv93.list = []; })
+    .then(function () {
+      _inv93.loaded = true;
+      inv93Paint();
+      if (_inv93.list.length) inv93Ask();
+      else if (_frozenUi.shown === FROZEN_ACCOUNT_TEXT) frozenSignInNotice();   // the window that waited
+    });
+}
+function inv93Paint() {
+  var grid = document.getElementById('campaigns-grid');
+  if (!grid) return;
+  Array.prototype.slice.call(grid.querySelectorAll('.inv93-card')).forEach(function (n) { n.parentNode.removeChild(n); });
+  if (!_inv93.list.length) return;
+  var add = grid.querySelector('.add-campaign-card:not(.inv93-card)');
+  _inv93.list.forEach(function (i) {
+    var d = document.createElement('div');
+    d.className = 'add-campaign-card inv93-card' + (CAMPAIGN_CARDS_AS_BOOKS ? ' add-campaign-book' : '');
+    d.style.cssText = 'cursor:default;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px 16px;text-align:center;';
+    d.innerHTML = '<div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;opacity:0.8;">Invitation</div>' +
+      '<div style="font-size:17px;line-height:1.25;color:var(--foil);">' + inv93Esc(i.campaign_name) + '</div>' +
+      '<div style="font-size:13px;opacity:0.85;">from ' + inv93Esc(inv93Who(i)) + (i.character_name ? '<br>as ' + inv93Esc(i.character_name) : '') + '</div>' +
+      '<div style="display:flex;gap:8px;margin-top:6px;position:relative;z-index:1;">' +
+        '<button type="button" class="btn btn-sm btn-primary" data-inv93="accept">Accept</button>' +
+        '<button type="button" class="btn btn-sm" data-inv93="decline">Decline</button>' +
+      '</div>';
+    d.querySelector('[data-inv93="accept"]').onclick = function (e) { e.stopPropagation(); inv93Accept(i); };
+    d.querySelector('[data-inv93="decline"]').onclick = function (e) { e.stopPropagation(); inv93Decline(i); };
+    if (add) grid.insertBefore(d, add); else grid.appendChild(d);
+  });
+}
+function inv93Ask() {
+  if (_inv93.asked) return;
+  _inv93.asked = true;
+  var k = 'campaigniaInviteAsked:' + String((state.user && (state.user.id || state.user.email)) || '');
+  try { if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, '1'); } catch (e) {}
+  var queue = _inv93.list.slice();
+  (function next() {
+    var i = queue.shift(); if (!i) return;
+    uiConfirm(inv93Who(i) + ' invited you to join "' + i.campaign_name + '"' + (i.character_name ? ' as ' + i.character_name : '') + '.',
+      { title: 'You have an invitation', okText: 'Accept', middleText: 'Decline', cancelText: 'Not now' })
+      .then(function (v) {
+        if (v === true) return inv93Accept(i);
+        if (v === 'middle') return inv93Decline(i).then(next);
+        next();
+      });
+  })();
+}
+function inv93Accept(i) {
+  return fetch('/api/invites/' + encodeURIComponent(i.token) + '/accept', { method: 'POST', headers: { 'Content-Type': 'application/json' } })
+    .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j || {} }; }); })
+    .then(function (x) {
+      if (x.ok || x.j.error === 'ALREADY_MEMBER') {
+        window.location.hash = 'campaign=' + (x.j.campaign_id || i.campaign_id);
+        window.location.reload();
+        return;
+      }
+      var m = x.j.message || (x.j.error === 'USED' ? 'This invitation has already been used or cancelled.' : x.j.error === 'EXPIRED' ? 'This invitation has expired. Ask the Story Master to send a new one.' : 'Could not accept the invitation. Please try again.');
+      return uiConfirm(m, { title: 'Invitation', okText: 'OK', hideCancel: true }).then(function () { if (x.j.error === 'USED' || x.j.error === 'EXPIRED') { inv93Drop(i); } });
+    })
+    .catch(function () { return uiConfirm('Could not accept the invitation. Please try again.', { title: 'Invitation', okText: 'OK', hideCancel: true }); });
+}
+function inv93Drop(i) {
+  _inv93.list = _inv93.list.filter(function (x) { return x.token !== i.token; });
+  inv93Paint();
+  if (!_inv93.list.length && _frozenUi.shown === FROZEN_ACCOUNT_TEXT) frozenSignInNotice();
+}
+function inv93Decline(i) {
+  return uiConfirm('Are you sure you want to decline the invitation to "' + i.campaign_name + '"?\n\nYou can always accept it later from the invitation email.',
+    { title: 'Decline this invitation?', okText: 'Decline', cancelText: 'Keep it', preserveLines: true })
+    .then(function (ok) {
+      if (ok !== true) return;
+      return fetch('/api/invites/' + encodeURIComponent(i.token) + '/dismiss', { method: 'POST' })
+        .then(function (r) { if (r.ok) inv93Drop(i); else return uiConfirm('Could not decline the invitation. Please try again.', { title: 'Invitation', okText: 'OK', hideCancel: true }); })
+        .catch(function () {});
+    });
+}
+(function () {
+  if (typeof renderCampaigns === 'function' && !renderCampaigns._inv93) {
+    var _rc93 = renderCampaigns;
+    renderCampaigns = function () { var r = _rc93.apply(this, arguments); try { inv93Paint(); } catch (e) {} return r; };
+    renderCampaigns._inv93 = true;
+  }
+  var _t93 = setInterval(function () {
+    if (typeof state !== 'undefined' && state && state.user) { clearInterval(_t93); inv93Load(); }
+  }, 400);
 })();

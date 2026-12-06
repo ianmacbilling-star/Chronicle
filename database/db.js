@@ -2291,6 +2291,7 @@ async function migrateGifts(pool) {
   // v3.1.47 -- the code made at purchase is kept sealed (never plain) until the gift email has gone.
   await pool.query('ALTER TABLE gift_certificates ADD COLUMN IF NOT EXISTS code_sealed TEXT');
   await pool.query('ALTER TABLE gift_certificates ADD COLUMN IF NOT EXISTS brand TEXT');   // v3.8.90: the site it was bought from (services/brands.js siteBrand); null = by the recipient
+  await pool.query('ALTER TABLE campaign_invites ADD COLUMN IF NOT EXISTS dismissed_at TIMESTAMP');   // v3.8.93: declined in the app (hidden there; the email link still works)
   // v3.1.47 -- THE CONFIRMED EMAIL, for the "someone gave you a gift" banner. Set when the sign-up link
   // is clicked (routes/auth.js /verify); a profile edit never changes it. Accounts already confirmed
   // before this release take their current address, ONCE (the marker stops it running again).

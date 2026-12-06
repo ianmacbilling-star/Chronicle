@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.93",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3893-open-invites-in-app",
+        "kind": "change",
+        "public": false,
+        "summary": "Open invites can be accepted in the app; \"frozen\" only for access that ran out.",
+        "detail": "After sign-in, open invites sent to your email show as a window (Accept, Decline, Not now) and as cards on My Stories. Decline asks first and hides it in the app only; the email link still works. The frozen message now shows only for former subscribers, pass holders, ended Free Trials and contributors whose Story Master lapsed; a new Copper member sees a short free-plan line instead.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.92",
     "staged_on": "2026-12-06",
     "entries": [

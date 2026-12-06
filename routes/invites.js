@@ -211,6 +211,53 @@ router.get('/invites/:token', async function(req, res) {
 // POST /api/invites/:token/accept
 // Requires auth (the user accepting). Validates the invite, creates the
 // campaign_members row, sets character ownership, marks invite used.
+// v3.8.93 -- OPEN INVITES INSIDE THE APP (Ian, 2026-12-06: "if someone logs in without accepting an open invite... you get the
+// option inside the app to accept it"). The signed-in person's own open invites: sent to their email, not accepted or
+// cancelled, not expired, not declined in the app, and for a story they are not already in. Newest per story.
+router.get('/me/invites', requireAuth, async function(req, res) {
+  try {
+    const db = await getDb();
+    const me = await db.prepare('SELECT email FROM users WHERE id = ?').get(req.session.userId);
+    const em = ((me && me.email) || '').trim().toLowerCase();
+    if (!em) return res.json({ invites: [] });
+    const rows = await db.prepare(
+      'SELECT i.token, i.campaign_id, i.expires_at, c.name AS campaign_name, u.name AS inviter_name, ch.name AS character_name ' +
+      'FROM campaign_invites i JOIN campaigns c ON c.id = i.campaign_id ' +
+      'LEFT JOIN users u ON u.id = i.created_by LEFT JOIN characters ch ON ch.id = i.character_id ' +
+      'WHERE LOWER(i.email_hint) = ? AND i.used_at IS NULL AND i.dismissed_at IS NULL ' +
+      'AND NOT EXISTS (SELECT 1 FROM campaign_members m WHERE m.campaign_id = i.campaign_id AND m.user_id = ?) ' +
+      'ORDER BY i.id DESC'
+    ).all(em, req.session.userId);
+    const now = Date.now(); const seen = {}; const out = [];
+    (rows || []).forEach(function (r) {
+      if (!r.expires_at || new Date(r.expires_at).getTime() <= now || seen[r.campaign_id]) return;
+      seen[r.campaign_id] = true;
+      out.push({ token: r.token, campaign_id: r.campaign_id, campaign_name: r.campaign_name || '', inviter_name: r.inviter_name || '', character_name: r.character_name || '' });
+    });
+    res.json({ invites: out });
+  } catch (e) {
+    console.error('my invites:', e.message);
+    res.json({ invites: [] });
+  }
+});
+// Decline in the app (Ian: "Decline... with a Are you sure? and with a... you can always reaccept from the email"). Hides
+// it in the app only: the invite stays open, so its email link still works until it expires or the Story Master cancels it.
+router.post('/invites/:token/dismiss', requireAuth, async function(req, res) {
+  try {
+    const db = await getDb();
+    const inv = await db.prepare('SELECT id, email_hint, used_at FROM campaign_invites WHERE token = ?').get(req.params.token);
+    if (!inv) return res.status(404).json({ error: 'INVALID' });
+    const me = await db.prepare('SELECT email FROM users WHERE id = ?').get(req.session.userId);
+    const em = ((me && me.email) || '').trim().toLowerCase();
+    if (!em || (inv.email_hint || '').trim().toLowerCase() !== em) return res.status(403).json({ error: 'NOT_YOURS' });
+    await db.prepare('UPDATE campaign_invites SET dismissed_at = ? WHERE id = ?').run(new Date().toISOString(), inv.id);
+    res.json({ success: true });
+  } catch (e) {
+    console.error('dismiss invite:', e.message);
+    res.status(500).json({ error: 'Could not decline the invitation. Please try again.' });
+  }
+});
+
 router.post('/invites/:token/accept', requireAuth, async function(req, res) {
   const db = await getDb();
   const invite = await db.prepare(
