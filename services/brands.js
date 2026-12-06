@@ -396,6 +396,15 @@ function brandEmailHtml(key, html) {
   });
   s = s.replace(/\b(support|info)@campaignia\.com\b/gi, function (m, who) { return who.toLowerCase() + '@' + id.mailDomain; });
   if (isProdHost(appHost())) s = s.replace(/https:\/\/(?:www\.)?campaignia\.com(?=[\/"'\s<?#.,;:)]|$)/gi, id.site);
+  // v3.8.92 (Ian, 2026-12-06: "maybe we pass the brand around with all the URLs"). Staging has one address for every brand, so a
+  // link back to it carries the staging switch (?brand=<key>) and opens in this email's brand. Production is untouched: the
+  // brand's own address (rememoir.com) already decides. The switch is remembered by that browser until ?brand=clear.
+  else { var h92 = appHost().toLowerCase().replace(/^www\./, ''); s = s.replace(/href="(https?:\/\/([^\/"?#]+)[^"]*)"/gi, function (m, u, host) {
+    if (host.toLowerCase().replace(/^www\./, '') !== h92) return m;
+    var i = u.indexOf('#'), b = i < 0 ? u : u.slice(0, i), hash = i < 0 ? '' : u.slice(i);
+    if (/[?&](amp;)?brand=/.test(b)) return m;
+    return 'href="' + b + (b.indexOf('?') < 0 ? '?' : '&amp;') + 'brand=' + key + hash + '"';
+  }); }
   s = s.replace(/(?<![\w\/.@-])(?:www\.)?campaignia\.com(?![\w\/-])/gi, id.mailDomain);   // the address written as words (a footer)
   return brandEmailText(key, s);
 }

@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.92",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3892-staging-email-brand-links",
+        "kind": "change",
+        "public": false,
+        "summary": "On staging, Rememoir email links open in Rememoir.",
+        "detail": "Staging has one address for every brand, so links in a brand's emails now carry ?brand=<key> and open in that brand. Production unchanged (rememoir.com links already decide).",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.91",
     "staged_on": "2026-12-06",
     "entries": [
