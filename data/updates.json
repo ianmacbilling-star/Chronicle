@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.96",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3896-invite-page-brand",
+        "kind": "fix",
+        "public": false,
+        "summary": "Invite page in the Rememoir brand; accepting opens the story; dark Rememoir email headings.",
+        "detail": "The invite page swaps Campaignia words and logo on the Story brand (as the redeem page does). A link to app.html#campaign=N now opens that story once campaigns load. Inline email headings (invite, joined, welcome) are dark on Rememoir.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.95",
     "staged_on": "2026-12-06",
     "entries": [

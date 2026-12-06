@@ -47726,3 +47726,25 @@ function inv93Decline(i) {
     if (typeof state !== 'undefined' && state && state.user) { clearInterval(_t93); inv93Load(); }
   }, 400);
 })();
+
+// =====================================================================================
+// v3.8.96 -- app.html#campaign=N OPENS THAT STORY (testers, 2026-12-06: accepting an invite left Erin on the list with
+// #campaign=39 in the address). The invite page, the in-app Accept and the emails' "Open the Story" all link that way,
+// and nothing read it. Once the campaigns have loaded, a story the person is in opens and the hash is cleared; one they
+// are not in (or that never loads within 20 s) leaves them on the list. APPENDED, NOT INSERTED (TD-853).
+// =====================================================================================
+(function () {
+  var m = /(?:^#|[#&])campaign=(\d+)/.exec(window.location.hash || '');
+  if (!m) return;
+  var want = Number(m[1]), tries = 0;
+  var t = setInterval(function () {
+    tries++;
+    var list = (typeof state !== 'undefined' && state && state.user && Array.isArray(state.campaigns)) ? state.campaigns : null;
+    var hit = list && list.find(function (c) { return Number(c.id) === want; });
+    if (hit || tries > 50) {
+      clearInterval(t);
+      try { history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {}
+      if (hit && typeof selectCampaign === 'function') selectCampaign(hit.id);
+    }
+  }, 400);
+})();

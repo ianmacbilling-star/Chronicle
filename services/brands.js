@@ -394,6 +394,8 @@ function brandEmailHtml(key, html) {
   // (2.6:1 on Rememoir's cream) take the brand's heading colour.
   if (id.tagline && s.indexOf(id.tagline) < 0 && /<\/body>/.test(s)) s = s.replace(/(\s*<\/div>\s*<\/body>)/, '\n    <div style="padding:14px 32px 20px;font-size:12px;color:#6b6d63;text-align:center;">' + id.mailDomain + ' &nbsp;&middot;&nbsp; ' + id.tagline + '</div>$1');
   if (id.heading) s = s.replace(/(\.title\s*\{[^}]*?color:\s*)[^;}]+;/g, '$1' + id.heading + ';');
+  if (id.heading) s = s.replace(/(<div style="font-size:(?:18|20|22)px;color:)[^;"]+;/g, '$1' + id.heading + ';');   // v3.8.96: the headings drawn inline (invite, joined, welcome)
+  if (id.heading) s = s.replace(/(<span style="color:)[^;"]+(;word-break:break-all;)/g, '$1' + id.heading + '$2');   // and the pasteable link under a button
   // v3.8.89 (Ian, 2026-12-06: "the round black buttons"): the brand's buttons, as on its pages. An email button is the only
   // thing styled 'background; color; text-decoration:none; ... border-radius:0' (in a <style> rule or inline).
   if (id.button) s = s.replace(/background:(\s*)#[0-9a-fA-F]{3,8};(\s*)color:(\s*)#[0-9a-fA-F]{3,8};(\s*)text-decoration:(\s*)none;([^"}]*?)border-radius:(\s*)0;/g, function (m, a, b, c, d, e, mid, f) {
