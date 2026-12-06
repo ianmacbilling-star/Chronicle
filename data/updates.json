@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.89",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3889-rememoir-email-buttons",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir emails: round black buttons.",
+        "detail": "As on the Rememoir pages: black, white text, fully rounded.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.88",
     "staged_on": "2026-12-06",
     "entries": [
