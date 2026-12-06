@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.88",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3888-test-send-brand",
+        "kind": "change",
+        "public": false,
+        "summary": "Dashboard email test-send comes in your account's brand.",
+        "detail": "Signed in on a Rememoir account, the test emails come as Rememoir, with Rememoir wording and family-story samples; the Dashboard says so beside the button, and the sent message names the brand.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.87",
     "staged_on": "2026-12-06",
     "entries": [

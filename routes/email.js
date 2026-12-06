@@ -1580,8 +1580,19 @@ router.post('/preview', requireAuth, requireAdmin, async function (req, res) {
     if (!user || !user.email) return res.status(400).json({ error: 'No email on your account.' });
     var built = buildEmailPreview(type, user.name);
     if (!built) return res.status(400).json({ error: 'Unknown email type: ' + type });
-    await sendEmail(user.email, '[TEST] ' + built.subject, built.html);
-    res.json({ success: true, sentTo: user.email, type: type });
+    // v3.8.88 (Ian, 2026-12-06: "sends based on the brand of the user"): the test comes in the signed-in account's brand. For
+    // Rememoir, the four emails with Rememoir wording get it, and the game samples become a family story.
+    var _pvb = await _rmBrand({ brand_user_id: req.session.userId }, user.email);
+    if (_pvb === 'brand2') {
+      var _rmt = { welcome: function (h) { return _rmWelcome(h); }, invite: function (h) { return _rmInvite(h); }, join_notification: function (h) { return _rmJoin(h, 'Thorin Ironfist'); }, player_joined_welcome: function (h) { return _rmPlayerWelcome(h); } };
+      if (_rmt[type]) built.html = _rmt[type](built.html);
+      if (type === 'welcome') built.subject = 'Welcome to Rememoir \u2014 let\'s keep your stories';
+      if (type === 'invite') built.subject = built.subject.replace(' invited you to ', ' invited you to contribute to ');
+      var _smp = [['Curse of the Crimson Throne', 'Grandma Rose\'s Story'], ['The Sunless Citadel', 'Summers at the Lake'], ['Thorin Ironfist', 'Pat'], ['Paladin', 'Grandmother'], ['Marisol', 'Owen']];
+      _smp.forEach(function (p) { built.html = built.html.split(p[0]).join(p[1]); built.subject = built.subject.split(p[0]).join(p[1]); });
+    }
+    await sendEmail(user.email, '[TEST] ' + built.subject, built.html, { brand: _pvb || null });
+    res.json({ success: true, sentTo: user.email + (_pvb === 'brand2' ? ' (Rememoir)' : ' (Campaignia)'), type: type, brand: _pvb || 'campaignia' });
   } catch (e) {
     console.error('Email preview error:', e.message);
     res.status(500).json({ error: (e && e.message) ? e.message : 'Failed to send preview.' });
