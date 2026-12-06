@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.86",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3886-rememoir-email-tagline",
+        "kind": "change",
+        "public": false,
+        "summary": "Rememoir emails: footer reads \"Your stories, kept forever.\"",
+        "detail": "Replaces Campaignia's \"You make it legendary. Campaignia makes it forever.\" in Rememoir accounts' emails.",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.85",
     "staged_on": "2026-12-06",
     "entries": [
