@@ -369,7 +369,7 @@ async function accountBrand(getDb, userId) {
 // Who an email to an account on another brand comes from, where its links go, and its name. Campaignia has none:
 // its emails are exactly as before. site is used only on production (staging links stay on staging).
 const EMAIL_IDENTITY = {
-  brand2: { name: 'Rememoir', from: 'noreply@rememoir.com', replyTo: 'support@rememoir.com', site: 'https://rememoir.com', mailDomain: 'rememoir.com', logo: 'brand/rememoir-checkout-logo.png', logoWidth: 260, tagline: 'Your stories, kept forever.', button: { bg: '#111111', fg: '#ffffff' } }   // v3.8.86 tagline (Ian)
+  brand2: { name: 'Rememoir', from: 'noreply@rememoir.com', replyTo: 'support@rememoir.com', site: 'https://rememoir.com', mailDomain: 'rememoir.com', logo: 'brand/rememoir-checkout-logo.png', logoWidth: 260, tagline: 'Your stories, kept forever.', button: { bg: '#111111', fg: '#ffffff' }, heading: '#111111' }   // v3.8.86 tagline (Ian)
 };
 // The brand's name, its own address and its own links in a Campaignia-built email. 'Campaignia' as a word becomes the
 // brand's name; never inside a picture's file name (Campaignia_Favicon.png) or an address (campaignia.com), which are
@@ -389,6 +389,11 @@ function brandEmailHtml(key, html) {
   });
   // v3.8.86 (Ian, 2026-12-06): the footer slogan is Campaignia's; the brand's own line replaces it.
   if (id.tagline) s = s.replace(/You make it legendary\. Campaignia makes it forever\./g, id.tagline);
+  // v3.8.95 (testers, 2026-12-06): some emails (the gift ones, receipts, order mail) carry their own footer and never had the
+  // slogan line, so the brand's line is added at the foot of any that lacks it. And their headings drawn in the theme's accent
+  // (2.6:1 on Rememoir's cream) take the brand's heading colour.
+  if (id.tagline && s.indexOf(id.tagline) < 0 && /<\/body>/.test(s)) s = s.replace(/(\s*<\/div>\s*<\/body>)/, '\n    <div style="padding:14px 32px 20px;font-size:12px;color:#6b6d63;text-align:center;">' + id.mailDomain + ' &nbsp;&middot;&nbsp; ' + id.tagline + '</div>$1');
+  if (id.heading) s = s.replace(/(\.title\s*\{[^}]*?color:\s*)[^;}]+;/g, '$1' + id.heading + ';');
   // v3.8.89 (Ian, 2026-12-06: "the round black buttons"): the brand's buttons, as on its pages. An email button is the only
   // thing styled 'background; color; text-decoration:none; ... border-radius:0' (in a <style> rule or inline).
   if (id.button) s = s.replace(/background:(\s*)#[0-9a-fA-F]{3,8};(\s*)color:(\s*)#[0-9a-fA-F]{3,8};(\s*)text-decoration:(\s*)none;([^"}]*?)border-radius:(\s*)0;/g, function (m, a, b, c, d, e, mid, f) {

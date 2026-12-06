@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.8.95",
+    "staged_on": "2026-12-06",
+    "entries": [
+      {
+        "id": "3895-tester-fixes",
+        "kind": "fix",
+        "public": false,
+        "summary": "Tester fixes: Rememoir email footer, receipt heading, contact form message, Stripe line names.",
+        "detail": "Every Rememoir email ends with \"rememoir.com \u00b7 Your stories, kept forever.\" (gift, receipt and order emails lacked it); Rememoir email headings are dark (the receipt heading was 2.6:1); the contact form names the empty field; Stripe line names use a colon instead of \"--\".",
+        "td": []
+      }
+    ]
+  },
+  {
     "version": "3.8.94",
     "staged_on": "2026-12-06",
     "entries": [

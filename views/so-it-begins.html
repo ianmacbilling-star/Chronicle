@@ -138,7 +138,7 @@ footer button.lnk{background:none;border:0;font:inherit;color:#6b6860;cursor:poi
     e.preventDefault();err.textContent='';
     var d={email:f.email.value.trim(),subject:f.subject.value.trim(),message:f.message.value.trim(),website:f.website.value};
     if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){err.textContent='Please enter a valid email address.';return;}
-    if(!d.subject||!d.message){err.textContent='Please fill in the subject and message.';return;}
+    if(!d.subject||!d.message){err.textContent=(!d.subject&&!d.message)?'Please fill in the subject and message.':(!d.subject?'Please fill in the subject.':'Please fill in the message.');(!d.subject?f.subject:f.message).focus();return;}
     go.disabled=true;go.textContent='Sending\u2026';
     fetch('/api/public/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
       .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {ok:r.ok,j:j};});})

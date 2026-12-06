@@ -220,7 +220,7 @@ async function createCheckoutSession(opts) {
       price_data: Object.assign({
         currency: 'usd',
         unit_amount: pack.price_cents
-      }, productRef('STRIPE_PRODUCT_TOKENS', 'Campaignia tokens -- ' + pack.name + ' pack (' + pack.tokens + ' tokens)'))
+      }, productRef('STRIPE_PRODUCT_TOKENS', 'Campaignia tokens: ' + pack.name + ' pack (' + pack.tokens + ' tokens)'))
     }],
     success_url: opts.successUrl,
     cancel_url: opts.cancelUrl,
@@ -263,7 +263,7 @@ async function createPassCheckout(opts) {
       price_data: Object.assign({
         currency: 'usd',
         unit_amount: pass.price_cents
-      }, productRef('STRIPE_PRODUCT_PASSES', 'Campaignia -- ' + pass.name + ' (' + pass.tokens + ' tokens)'))
+      }, productRef('STRIPE_PRODUCT_PASSES', 'Campaignia: ' + pass.name + ' (' + pass.tokens + ' tokens)'))
     }],
     success_url: opts.successUrl,
     cancel_url: opts.cancelUrl,
@@ -338,7 +338,7 @@ async function createGiftCheckout(opts) {
     line_items: [{
       quantity: 1,
       price_data: Object.assign({ currency: 'usd', unit_amount: g.price_cents },
-        productRef('STRIPE_PRODUCT_GIFTS', 'Campaignia gift -- ' + g.item_name))
+        productRef('STRIPE_PRODUCT_GIFTS', 'Campaignia gift: ' + g.item_name))
     }],
     success_url: opts.successUrl,
     cancel_url: opts.cancelUrl,
